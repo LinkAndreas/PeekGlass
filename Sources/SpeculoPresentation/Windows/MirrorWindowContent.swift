@@ -14,8 +14,12 @@ struct MirrorWindowContent: View {
     var body: some View {
         DeviceView(mirror: mirror, window: window, settings: settings)
             .ignoresSafeArea()
+            .navigationTitle(mirror.device?.name ?? "Mirror")
             .frame(minWidth: 120, minHeight: 120)
-            .background(WindowAccessor { window.attach($0) })
+            .background(WindowAccessor { attached in
+                window.attach(attached)
+                resize()
+            })
             .focusedSceneValue(\.mirror, MirrorContext(session: mirror, window: window))
             .autoOpenMirrors()
             .onChange(of: manager.devices, initial: true) { syncConnection() }
@@ -26,7 +30,6 @@ struct MirrorWindowContent: View {
             .onChange(of: settings.prefs.playAudio, initial: true) { _, enabled in
                 mirror.setAudioPlayback(enabled)
             }
-            .onAppear { if let deviceID { manager.setMirroring(deviceID, true) } }
             .onDisappear {
                 mirror.stop()
                 if let deviceID { manager.setMirroring(deviceID, false) }
@@ -47,7 +50,6 @@ struct MirrorWindowContent: View {
             let needsStart = mirror.device == nil || mirror.state == .disconnected
             if needsStart, manager.isAuthorized {
                 mirror.start(device)
-                window.setTitle(device.name)
                 resize()
             }
         } else if mirror.device != nil, mirror.state != .disconnected {

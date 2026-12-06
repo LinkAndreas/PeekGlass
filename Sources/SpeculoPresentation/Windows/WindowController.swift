@@ -56,6 +56,9 @@ final class WindowController {
         // A borderless window hosting SwiftUI content doesn't move by its background;
         // a SwiftUI drag gesture moves it instead (see `move()`).
         window.isMovableByWindowBackground = false
+        // Mirror windows are reopened for connected devices at launch; restoring them
+        // as well brings back windows without their device.
+        window.isRestorable = false
         window.tabbingMode = .disallowed
         window.collectionBehavior.insert(.fullScreenPrimary)
         window.contentView?.wantsLayer = true
@@ -92,16 +95,14 @@ final class WindowController {
         moveStart = nil
     }
 
-    func setTitle(_ title: String) {
-        window?.title = title
-    }
-
     /// Locks the aspect ratio and keeps the device at the same real-world scale, so rotating
     /// it rotates the window, and unfolding an iPhone Duo grows the window like the device.
     func resize(layout: DeviceLayout, prefs: Preferences) {
         guard let window, !isFullScreen else { return }
         let device = layout.contentSize(bezel: prefs.showBezel)
         guard device.width > 0, device.height > 0 else { return }
+        // Nothing changed: recomputing from the window's rounded frame would only creep.
+        if let shown, shown.layout == layout, shown.bezel == prefs.showBezel { return }
         let content = Self.windowSize(for: device)
         window.contentAspectRatio = content
         shown = (layout, prefs.showBezel)
@@ -128,8 +129,8 @@ final class WindowController {
         setSize(fitted, of: window)
     }
 
-    /// Follows the pointer while `edge` is dragged, keeping the aspect ratio. The opposite
-    /// edge or corner stays put; dragging a side keeps the window centred along it.
+    /// Follows the pointer while a corner is dragged, keeping the aspect ratio. The opposite
+    /// corner stays put.
     func resize(dragging edge: ResizeEdge) {
         guard let window, !isFullScreen else { return }
         let mouse = pointerLocation(in: window)
@@ -140,9 +141,7 @@ final class WindowController {
         // Screen coordinates grow upwards, so dragging the top edge up grows the window.
         let dx = (mouse.x - origin.x) * CGFloat(edge.horizontal)
         let dy = (origin.y - mouse.y) * CGFloat(edge.vertical)
-        let scales = [edge.horizontal != 0 ? (start.width + dx) / start.width : nil,
-                      edge.vertical != 0 ? (start.height + dy) / start.height : nil].compactMap { $0 }
-        var scale = scales.max() ?? 1
+        var scale = max((start.width + dx) / start.width, (start.height + dy) / start.height)
 
         let longEdge = max(start.width, start.height)
         scale = max(scale, Self.minimumLongEdge / longEdge)
@@ -151,16 +150,8 @@ final class WindowController {
         }
         let size = CGSize(width: start.width * scale, height: start.height * scale)
 
-        let x: CGFloat = switch edge.horizontal {
-        case 1: start.minX
-        case -1: start.maxX - size.width
-        default: start.midX - size.width / 2
-        }
-        let y: CGFloat = switch edge.vertical {
-        case -1: start.minY
-        case 1: start.maxY - size.height
-        default: start.midY - size.height / 2
-        }
+        let x = edge.horizontal > 0 ? start.minX : start.maxX - size.width
+        let y = edge.vertical < 0 ? start.minY : start.maxY - size.height
         window.setFrame(NSRect(origin: CGPoint(x: x, y: y), size: size), display: true)
     }
 

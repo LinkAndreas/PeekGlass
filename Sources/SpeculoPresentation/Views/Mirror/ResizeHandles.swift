@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Lets the device be resized from any side or corner of its outline.
+/// Lets the device be resized from its corners.
 struct ResizeHandles: View {
     let outline: CGRect
     let cornerRadius: CGFloat
