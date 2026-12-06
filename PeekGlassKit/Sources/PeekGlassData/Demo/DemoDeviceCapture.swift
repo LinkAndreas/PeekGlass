@@ -39,7 +39,8 @@ public final class DemoDeviceCapture: DeviceCapturing {
     public func start(deviceID: String, onFailure: @escaping @MainActor (String) -> Void) {
         frames.reset()
         guard let buffer = Self.pixelBuffer(from: screen.image) else {
-            onFailure("The demo screen could not be prepared.")
+            onFailure(String(localized: "error.demo.screen", defaultValue: "The demo screen couldn’t be prepared.",
+                             comment: "Demo mode only"))
             return
         }
         timer?.cancel()

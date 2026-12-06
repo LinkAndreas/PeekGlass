@@ -122,8 +122,10 @@ enum CaptureError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .deviceUnavailable: "The device is no longer available. Reconnect it and try again."
-        case .inputRejected: "The device could not be added to the capture session."
+        case .deviceUnavailable: String(localized: "error.capture.deviceUnavailable", defaultValue: "The device is no longer available. Reconnect it and try again.",
+                                        comment: "Shown when the device disappeared while mirroring started")
+        case .inputRejected: String(localized: "error.capture.inputRejected", defaultValue: "PeekGlass couldn’t use the device. Reconnect it and try again.",
+                                    comment: "Shown when macOS refused the device as a capture source")
         }
     }
 }

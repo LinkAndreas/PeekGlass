@@ -8,17 +8,17 @@ struct SavingSettingsTab: View {
     var body: some View {
         @Bindable var settings = settings
         Form {
-            Section("Screenshots") {
-                FolderSetting(title: "Save to", folder: $settings.prefs.screenshotFolder,
+            Section(L10n.Settings.screenshots) {
+                FolderSetting(title: L10n.Settings.saveTo, folder: $settings.prefs.screenshotFolder,
                               standardURL: HomeFolders.pictures)
                 Toggle(isOn: $settings.prefs.copyScreenshotWhenSaving) {
-                    Text("Copy to clipboard")
-                    Text("Paste it anywhere right after you take it.")
+                    Text(L10n.Settings.copyToClipboard)
+                    Text(L10n.Settings.copyFooter)
                 }
-                Toggle("Play shutter sound", isOn: $settings.prefs.playScreenshotSound)
+                Toggle(L10n.Settings.shutterSound, isOn: $settings.prefs.playScreenshotSound)
             }
-            Section("Recordings") {
-                FolderSetting(title: "Save to", folder: $settings.prefs.recordingFolder,
+            Section(L10n.Settings.recordings) {
+                FolderSetting(title: L10n.Settings.saveTo, folder: $settings.prefs.recordingFolder,
                               standardURL: HomeFolders.movies)
             }
         }

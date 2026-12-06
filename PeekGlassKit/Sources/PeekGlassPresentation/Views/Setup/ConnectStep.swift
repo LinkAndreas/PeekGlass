@@ -8,10 +8,10 @@ struct ConnectStep: View {
     var body: some View {
         VStack(spacing: 24) {
             StepHeader(pose: .waiting,
-                       title: "Connect Your iPhone or iPad",
-                       message: "Plug it in with a cable, unlock it and tap Trust.")
+                       title: L10n.Setup.connectTitle,
+                       message: L10n.Setup.connectMessage)
 
-            Text("Still nothing? Try another cable. Some only charge.")
+            Text(L10n.Setup.connectHint)
                 .font(.callout)
                 .foregroundStyle(.tertiary)
                 .multilineTextAlignment(.center)

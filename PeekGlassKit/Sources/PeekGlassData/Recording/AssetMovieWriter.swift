@@ -4,7 +4,8 @@ import PeekGlassDomain
 
 enum MovieWriterError: LocalizedError {
     case setup
-    var errorDescription: String? { "The video writer could not be configured." }
+    var errorDescription: String? { String(localized: "error.recording.setup", defaultValue: "The recording couldn’t be set up.",
+                                           comment: "Shown when the movie file could not be prepared") }
 }
 
 /// HEVC (optionally with alpha) + AAC writer fed in real time from the capture queue.

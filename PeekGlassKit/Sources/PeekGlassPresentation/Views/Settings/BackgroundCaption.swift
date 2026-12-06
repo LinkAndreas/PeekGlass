@@ -17,13 +17,13 @@ struct BackgroundCaption: View {
             case .gradient(let preset):
                 Text(preset.title).font(.caption).foregroundStyle(.secondary)
             case .color(let rgba):
-                Text(SolidPreset(rgba)?.title ?? "Custom Color").font(.caption).foregroundStyle(.secondary)
+                Text(SolidPreset(rgba)?.title ?? L10n.Background.customColor).font(.caption).foregroundStyle(.secondary)
             case .image(let url):
-                Button("Choose…") {
+                Button(L10n.Background.choose) {
                     if let chosen = ImagePanel.choose(from: url) { background = .image(chosen) }
                 }
                 .controlSize(.small)
-                Text(BackgroundImages.image(at: url) == nil ? "\(url.lastPathComponent) is missing" : url.lastPathComponent)
+                Text(BackgroundImages.image(at: url) == nil ? L10n.Background.missing(url.lastPathComponent) : url.lastPathComponent)
                     .font(.caption)
                     .lineLimit(1)
                     .truncationMode(.middle)

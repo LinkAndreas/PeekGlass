@@ -43,7 +43,6 @@ struct MirrorWindowContent: View {
                 get: { mirror.errorMessage != nil },
                 set: { if !$0 { mirror.errorMessage = nil } }
             )) {
-                Button("OK", role: .cancel) {}
             } message: {
                 Text(mirror.errorMessage ?? "")
             }

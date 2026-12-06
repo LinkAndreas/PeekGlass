@@ -6,7 +6,7 @@ struct CopyScreenshotButton: View {
     let settings: AppSettings
 
     var body: some View {
-        Button("Copy Screenshot") { context?.session.copyScreenshot(prefs: settings.prefs) }
+        Button(L10n.Menu.copyScreenshot) { context?.session.copyScreenshot(prefs: settings.prefs) }
             .keyboardShortcut("c", modifiers: [.command, .shift])
             .disabled(!(context?.session.canCapture ?? false))
     }

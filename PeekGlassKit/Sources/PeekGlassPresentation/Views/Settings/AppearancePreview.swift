@@ -24,6 +24,6 @@ struct AppearancePreview: View {
         .animation(.snappy, value: background)
         .animation(.snappy, value: frameColor)
         .accessibilityElement()
-        .accessibilityLabel("Preview")
+        .accessibilityLabel(L10n.Settings.preview)
     }
 }

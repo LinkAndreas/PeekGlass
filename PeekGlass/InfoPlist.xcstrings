@@ -1,0 +1,148 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass zeigt den Bildschirm deines iPhone oder iPad an, den macOS als Kamera bereitstellt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass shows your iPhone’s or iPad’s screen, which macOS provides as a camera."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass muestra la pantalla de tu iPhone o iPad, que macOS proporciona como si fuera una cámara."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass affiche l’écran de votre iPhone ou iPad, que macOS fournit comme une caméra."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass mostra lo schermo del tuo iPhone o iPad, che macOS fornisce come una fotocamera."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlassは、macOSがカメラとして提供するiPhoneまたはiPadの画面を表示します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass는 macOS가 카메라로 제공하는 iPhone 또는 iPad의 화면을 표시합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass toont het scherm van je iPhone of iPad, dat macOS aanlevert als een camera."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O PeekGlass mostra a tela do seu iPhone ou iPad, que o macOS fornece como uma câmera."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass показывает экран iPhone или iPad, который macOS передает как изображение с камеры."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass 会显示你的 iPhone 或 iPad 屏幕，macOS 会将其作为摄像头提供。"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass gibt den Ton deines iPhone oder iPad auf diesem Mac wieder."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass plays your iPhone’s or iPad’s sound on this Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass reproduce el sonido de tu iPhone o iPad en este Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass lit le son de votre iPhone ou iPad sur ce Mac."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass riproduce l’audio del tuo iPhone o iPad su questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlassは、iPhoneまたはiPadのサウンドをこのMacで再生します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass는 iPhone 또는 iPad의 사운드를 이 Mac에서 재생합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass speelt het geluid van je iPhone of iPad af op deze Mac."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O PeekGlass reproduz o som do seu iPhone ou iPad neste Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass воспроизводит звук iPhone или iPad на этом Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass 会在这台 Mac 上播放你的 iPhone 或 iPad 的声音。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

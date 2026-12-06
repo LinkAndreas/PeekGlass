@@ -12,7 +12,7 @@ struct CaptureMenuItems: View {
         let canCapture = session?.canCapture ?? false
         let isRecording = session?.isRecording ?? false
 
-        Button("Save Screenshot") { session?.saveScreenshot(prefs: settings.prefs) }
+        Button(L10n.Menu.saveScreenshot) { session?.saveScreenshot(prefs: settings.prefs) }
             .keyboardShortcut("s")
             .disabled(!canCapture)
 
@@ -20,7 +20,7 @@ struct CaptureMenuItems: View {
             CopyScreenshotButton(context: context, settings: settings)
         }
 
-        Button(isRecording ? "Stop Recording" : "Start Recording") { session?.toggleRecording(prefs: settings.prefs) }
+        Button(isRecording ? L10n.Menu.stopRecording : L10n.Menu.startRecording) { session?.toggleRecording(prefs: settings.prefs) }
             .keyboardShortcut("r")
             .disabled(!canCapture && !isRecording)
     }

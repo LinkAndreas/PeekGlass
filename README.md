@@ -53,6 +53,8 @@
 - **A native Mac app.** SwiftUI and Liquid Glass, controls that appear only while the pointer is
   over the device, full screen with a background of your choice, keep-on-top, and a menu bar
   trimmed to what a mirroring app needs.
+- **In eleven languages.** English, German, French, Spanish, Italian, Portuguese (Brazil), Dutch,
+  Japanese, Korean, Simplified Chinese and Russian, following each language’s Mac conventions.
 - **Demo mode.** A pretend device for screenshots and recordings, with no iPhone needed.
 - **Private by design.** Everything stays on your Mac, inside the App Sandbox. See [Privacy](#privacy).
 
@@ -271,6 +273,17 @@ in its own format when you change a setting there; convert it again with:
 ```sh
 plutil -convert json -r PeekGlass.xcodeproj/project.pbxproj
 ```
+
+### Localization
+
+Every text has a key such as `status.locked.title`. Code reads texts through the typed `L10n`
+namespace ([`L10n.swift`](PeekGlassKit/Sources/PeekGlassPresentation/Support/L10n.swift)), whose
+English default values are the source texts. The translations live in the app target’s String
+Catalogs: [`Localizable.xcstrings`](PeekGlass/Localizable.xcstrings) and, for the privacy prompts,
+[`InfoPlist.xcstrings`](PeekGlass/InfoPlist.xcstrings). Swift packages don’t take part in Xcode’s
+string extraction, so keys are added to the catalog by hand (marked *manual*). To add a text:
+add an accessor to `L10n` and its key, with a translator comment, to the catalog. To try a
+language, launch with `-AppleLanguages "(de)"`.
 
 ### Deploying to App Store Connect
 

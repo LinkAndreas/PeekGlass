@@ -11,8 +11,8 @@ enum ImagePanel {
         panel.canChooseDirectories = false
         panel.directoryURL = current?.deletingLastPathComponent()
             ?? HomeFolders.pictures
-        panel.prompt = "Choose"
-        panel.message = "Choose a picture for the background."
+        panel.prompt = L10n.Common.choose
+        panel.message = L10n.Background.choosePicture
         guard panel.runModal() == .OK, let url = panel.url else { return nil }
         BackgroundImages.forget(url)
         return url

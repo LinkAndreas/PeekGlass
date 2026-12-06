@@ -26,7 +26,7 @@ struct SavedBadge: View {
         .buttonStyle(.plain)
         // Not disabled without a file: that would dim it. It just isn't clickable.
         .allowsHitTesting(notice.url != nil)
-        .help(notice.url == nil ? "" : "Show in Finder")
-        .accessibilityLabel(notice.url == nil ? notice.text : "\(notice.text). Show in Finder")
+        .help(notice.url == nil ? "" : L10n.Notice.showInFinder)
+        .accessibilityLabel(notice.url == nil ? notice.text : "\(notice.text). \(L10n.Notice.showInFinder)")
     }
 }
