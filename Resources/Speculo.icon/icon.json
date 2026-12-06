@@ -1,86 +1,70 @@
 {
   "groups": [
     {
+      "name": "front",
       "layers": [
         {
-          "name": "iPhone",
-          "image-name-specializations": [
-            {
-              "value": "iphone.svg"
-            },
-            {
-              "appearance": "tinted",
-              "value": "iphone-tinted.svg"
-            }
-          ]
+          "name": "front",
+          "image-name": "front.svg"
         }
       ],
-      "name": "iPhone",
       "shadow": {
-        "kind": "neutral",
-        "opacity": 0.6
+        "kind": "layer-color",
+        "opacity": 0.5
       },
       "specular": true,
       "translucency": {
-        "enabled": false,
-        "value": 0.5
+        "enabled": true,
+        "value": 0.25
       }
     },
     {
+      "name": "ghost",
       "layers": [
         {
-          "name": "Mac Window",
+          "name": "ghost",
           "image-name-specializations": [
             {
-              "value": "window.svg"
-            },
-            {
-              "appearance": "tinted",
-              "value": "window-tinted.svg"
-            }
-          ]
-        }
-      ],
-      "name": "Mac Window",
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.4
-      },
-      "specular": true,
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "layers": [
-        {
-          "image-name-specializations": [
-            {
-              "value": "background.svg"
+              "value": "ghost.svg"
             },
             {
               "appearance": "dark",
-              "value": "background-dark.svg"
-            },
-            {
-              "appearance": "tinted",
-              "value": "background-tinted.svg"
+              "value": "ghost-dark.svg"
             }
-          ],
-          "name": "Background"
+          ]
         }
       ],
-      "name": "Background",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.3
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.6
+      }
+    },
+    {
+      "name": "bg",
+      "layers": [
+        {
+          "name": "bg",
+          "image-name-specializations": [
+            {
+              "value": "bg.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "bg-dark.svg"
+            }
+          ]
+        }
+      ],
       "shadow": {
         "kind": "none",
         "opacity": 0.5
       },
-      "specular": false,
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
+      "specular": false
     }
   ],
   "supported-platforms": {
