@@ -11,9 +11,9 @@ struct AccessStep: View {
         VStack(spacing: 28) {
             StepHeader(
                 pose: .icon,
-                title: undecided ? "Mirror Your iPhone" : "Allow Access",
+                title: undecided ? "Mirror Your iPhone or iPad" : "Allow Access",
                 message: undecided
-                    ? "macOS delivers your iPhone’s screen and sound like a camera and microphone. Your Mac’s own camera stays off."
+                    ? "macOS delivers your device’s screen and sound like a camera and microphone. Your Mac’s own camera stays off."
                     : "Turn on Speculo under Camera and Microphone in Privacy & Security."
             )
 

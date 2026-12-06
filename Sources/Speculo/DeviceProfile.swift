@@ -17,6 +17,9 @@ struct DeviceProfile: Sendable, Equatable {
     let cutout: Cutout
     let homeButton: Bool
 
+    /// The two displays of an iPhone Duo: the window follows when it's folded or unfolded.
+    var isFoldable: Bool { name.hasPrefix("iPhone Duo") }
+
     static func match(_ pixels: CGSize) -> DeviceProfile {
         let key = PixelKey(pixels)
         if let profile = table[key] { return profile }
@@ -43,6 +46,16 @@ struct DeviceProfile: Sendable, Equatable {
         DeviceProfile(name: name, ppi: ppi, screenRadius: 0, side: 0.075, top: 0.29, bottom: 0.29,
                       outerRadius: 0.16, cutout: .none, homeButton: true)
     }
+
+    /// iPhone Duo, from Apple's specs: closed 84.1 × 117.8 mm with a 5.4″ 1398 × 2034 outer display
+    /// and its Dynamic Island; open 164.6 × 117.8 mm with a 7.6″ 1878 × 2670 inner display whose
+    /// FaceTime camera sits under the screen, so the inner display has no cutout.
+    private static let duoOuter = DeviceProfile(name: "iPhone Duo (closed)", ppi: 460, screenRadius: 0.13,
+                                                side: 0.041, top: 0.031, bottom: 0.031,
+                                                outerRadius: 0.175, cutout: .island, homeButton: false)
+    private static let duoInner = DeviceProfile(name: "iPhone Duo (open)", ppi: 430, screenRadius: 0.09,
+                                                side: 0.030, top: 0.030, bottom: 0.030,
+                                                outerRadius: 0.123, cutout: .none, homeButton: false)
 
     private static func iPad(_ name: String, ppi: Double) -> DeviceProfile {
         DeviceProfile(name: name, ppi: ppi, screenRadius: 0.022, side: 0.055, top: 0.055, bottom: 0.055,
@@ -79,6 +92,8 @@ struct DeviceProfile: Sendable, Equatable {
         PixelKey(1242, 2208): homePhone("iPhone 8 Plus", ppi: 401),
         PixelKey(1080, 1920): homePhone("iPhone 8 Plus", ppi: 401),
         PixelKey(640, 1136): homePhone("iPhone SE (1st gen)", ppi: 326),
+        PixelKey(1398, 2034): duoOuter,
+        PixelKey(1878, 2670): duoInner,
         PixelKey(1668, 2388): iPad("iPad Pro 11\"", ppi: 264),
         PixelKey(1668, 2420): iPad("iPad Pro 11\" (M4)", ppi: 264),
         PixelKey(2048, 2732): iPad("iPad Pro 12.9\"", ppi: 264),
@@ -137,6 +152,13 @@ struct DeviceLayout: Sendable, Equatable {
     }
 
     func contentSize(bezel: Bool) -> CGSize { bezel ? outerSize : screenPixels }
+
+    /// Real-world size in inches, so switching between an iPhone Duo's two displays keeps
+    /// the scale of the device on screen.
+    func physicalSize(bezel: Bool) -> CGSize {
+        let pixels = contentSize(bezel: bezel)
+        return CGSize(width: pixels.width / profile.ppi, height: pixels.height / profile.ppi)
+    }
 
     /// Aspect-fits the device into `rect`.
     func geometry(in rect: CGRect, bezel: Bool) -> DeviceGeometry {

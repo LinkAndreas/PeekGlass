@@ -14,7 +14,7 @@ struct StatusOverlay: View {
             StatusMessage(symbol: "cable.connector", title: "Waiting for Device",
                           detail: "Connect it with a cable.")
         case .connecting:
-            StatusMessage(symbol: nil, title: "Unlock \(deviceName ?? "Your iPhone")",
+            StatusMessage(symbol: nil, title: "Unlock \(deviceName ?? "Your Device")",
                           detail: "Tap Trust if asked.")
         case .asleep:
             StatusMessage(symbol: "lock.fill", title: "Screen Locked", detail: nil, dimmed: true)

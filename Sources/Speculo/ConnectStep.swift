@@ -7,7 +7,7 @@ struct ConnectStep: View {
     var body: some View {
         VStack(spacing: 24) {
             StepHeader(pose: .waiting,
-                       title: "Connect Your iPhone",
+                       title: "Connect Your iPhone or iPad",
                        message: "Plug it in with a cable, unlock it and tap Trust.")
 
             Text("Still nothing? Try another cable. Some only charge.")
