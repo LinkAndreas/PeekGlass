@@ -1,5 +1,7 @@
 # PeekGlass
 
+[![Deploy to App Store Connect](https://github.com/LinkAndreas/PeekGlass/actions/workflows/deploy.yml/badge.svg)](https://github.com/LinkAndreas/PeekGlass/actions/workflows/deploy.yml)
+
 Your iPhone or iPad, on your Mac. PeekGlass mirrors iPhones and iPads over USB inside a realistic
 device frame, with framed screenshots and recordings. On iPhone Duo the window follows the device:
 fold it and the mirror shows the outer display, unfold it and the window grows to the inner one,
@@ -29,6 +31,27 @@ folders and pictures the user chooses, kept across launches as security-scoped b
 The project file is stored as JSON. Xcode reads it as is, but writes it back in its own format
 when you change a setting there; `plutil -convert json -r PeekGlass.xcodeproj/project.pbxproj`
 converts it again.
+
+### Deploying to App Store Connect
+
+The [Deploy to App Store Connect](.github/workflows/deploy.yml) workflow runs on every merge into
+`main` and can also be started manually from the Actions tab. On a self-hosted Mac runner with
+Xcode 27 (labels `self-hosted`, `xcode-27`), it runs the tests, archives the app with the run
+number as build number, and uploads the signed `.pkg` to App Store Connect for TestFlight. It
+needs these repository settings:
+
+| Kind     | Name                                                                    | Value                                                     |
+| -------- | ----------------------------------------------------------------------- | --------------------------------------------------------- |
+| Variable | `TEAM_ID`                                                               | Apple Developer team ID                                   |
+| Variable | `BUNDLE_ID_PREFIX`                                                      | Bundle identifier prefix, e.g. `de.linkandreas`           |
+| Secret   | `API_KEY_ID`, `API_KEY_ISSUER_ID`                                       | App Store Connect API key ID and issuer ID                |
+| Secret   | `API_KEY_BASE64`                                                        | The API key's `.p8` file, base64-encoded                  |
+| Secret   | `MAC_SIGNING_CERTIFICATE_BASE64`, `MAC_SIGNING_CERTIFICATE_PASSWORD`     | Apple Distribution certificate as `.p12`, and its password |
+| Secret   | `MAC_INSTALLER_CERTIFICATE_BASE64`, `MAC_INSTALLER_CERTIFICATE_PASSWORD` | Mac Installer Distribution certificate as `.p12`, and its password |
+| Secret   | `KEYCHAIN_PASSWORD`                                                     | Any password for the temporary CI keychain                |
+| Secret   | `PROVISIONING_PROFILE_BASE64`, `PROVISIONING_PROFILE_NAME`              | Mac App Store profile for `<prefix>.peekglass`            |
+
+Encode files with `base64 -i <file> | pbcopy`.
 
 ## Design
 
