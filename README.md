@@ -37,16 +37,62 @@ bare screen with Frame set to None. Screenshots go to the Desktop and the clipbo
 
 ## Architecture
 
-| File | Role |
-|---|---|
-| `DeviceManager` | Enables CoreMediaIO screen-capture devices, discovers devices, permissions, auto-open bookkeeping |
-| `MirrorSession` | `AVCaptureSession` per window: preview, audio, native-format frames → `FrameHub`, off-main screenshots |
-| `DeviceProfile` | Model table and `DeviceLayout`, the single geometry source for the window and all exports |
-| `FrameRenderer` | Core Image compositor; static layers cached, one GPU blend per frame |
-| `Recorder` | `AVAssetWriter` (HEVC / HEVC-alpha + AAC) fed from the capture queue |
-| `WindowController` | Frameless, aspect-locked window; pinning, full screen |
-| `DeviceView` and its parts | Live frame, status, badges, hover controls |
-| `DevicesView` | One state at a time: access → connect → devices |
+Speculo follows clean architecture. Each layer is its own Swift package target, so the compiler
+enforces the dependency rule: a layer can only see the targets it depends on, and only what they
+declare `public`.
+
+```
+App  ──►  Presentation  ──►  Domain  ◄──  Data
+ └───────────────────────────────────────►┘
+            Shared (geometry helpers) is used by Presentation and Data
+```
+
+| Layer | Contents | May import |
+|---|---|---|
+| `SpeculoDomain` | Entities (`MirrorState`, `Preferences`, `RGBA`, `FrameStyle`, `MirrorDevice`), the device catalog and geometry (`DeviceCatalog`, `DeviceLayout`), use-case services (`ConnectionMonitor`, `RecordingRegistry`, `CaptureFileNaming`) and the ports below | Foundation (plus CoreGraphics for `CGRect`/`CGSize`) |
+| `SpeculoData` | Adapters that implement the ports with system frameworks: capture, discovery, permission, recording, screenshots, the Core Image `FrameRenderer`, persistence, Finder, sound, folders | System frameworks, Domain, Shared |
+| `SpeculoPresentation` | View models (`MirrorViewModel`, `DevicesViewModel`, `AppSettings`), SwiftUI views (one per file), menu commands and window management | SwiftUI/AppKit, Domain, Shared |
+| `SpeculoShared` | Turning pure `DeviceGeometry` into paths and colors (continuous corners) | CoreGraphics, SwiftUI `Path`, Domain |
+| `Speculo` (App) | Entry point, app delegate and the composition root | Everything |
+
+**Composition root.** `AppComposition` (owned by `AppDelegate`) is the only place that picks
+concrete implementations and wires the object graph. Each mirror window asks it for a new
+`MirrorViewModel`. Conformances that would make an inner layer know an outer one, such as
+`AVDeviceCapture: CapturePreviewSource`, are declared there too.
+
+**Ports.** The domain defines what it needs; Data supplies it:
+
+| Port | Adapter | System API |
+|---|---|---|
+| `DeviceDiscovery` | `AVDeviceDiscovery` | AVFoundation, CoreMediaIO |
+| `CaptureAuthorizing` | `AVCaptureAuthorization` | Camera and microphone permission |
+| `DeviceCapturing` | `AVDeviceCapture` | `AVCaptureSession` |
+| `Screenshotting` | `FrameScreenshotter` | Core Image, PNG, `NSPasteboard` |
+| `ScreenRecording` | `FrameScreenRecorder` | `AVAssetWriter` (HEVC / HEVC-alpha + AAC) |
+| `FileRevealing` | `FinderRevealer` | Finder |
+| `CaptureFeedback` | `SystemSoundFeedback` | System sound |
+| `CaptureDestinations` | `StandardCaptureDestinations` | Desktop and Movies folders |
+| `PreferencesStore` | `UserDefaultsPreferencesStore` | User defaults |
+
+Presentation adds one port of its own, `CapturePreviewSource`, for the live preview layer.
+
+**Domain and data models are separate.** `Preferences` is a plain value with no storage concerns;
+`PreferencesRecord` is the `Codable` shape written to user defaults and maps to and from it, so
+the stored format can change without touching the domain (and old keys keep loading). Domain
+geometry is pure numbers (`DeviceGeometry`, `RoundedRect`); paths and `CGColor`s are built in
+`Shared`, and SwiftUI colors and titles in `Presentation/Support`.
+
+**Public surface.** Data exposes only its adapters, their initializers and the port methods they
+implement; helpers such as `FrameHub`, `RecordingJob` and `FrameRenderer` stay internal.
+Presentation exposes only what the app entry point needs: the view models, `DevicesView`,
+`MirrorWindow` and `AppCommands`.
+
+**Tests.** `swift test` runs the `SpeculoTests` target: the device catalog, `ConnectionMonitor`
+and the stored preferences format.
+
+**Adding a device** is one line in `DeviceCatalog`. New generations reuse a `DeviceFrame` family, a
+new kind of camera cutout is one case in `Cutout`, and a device with several displays (iPhone Duo)
+lists them all.
 
 ## Limits
 
@@ -58,5 +104,5 @@ bare screen with Frame set to None. Screenshots go to the Desktop and the clipbo
 - **Recordings keep their starting orientation.** If the device rotates mid-recording the frame is
   fitted into the original canvas.
 - **Sleep detection threshold.** If a device stops sending frames on a fully static screen, the
-  "display off" overlay may show early; tune it in `MirrorSession.tick()`.
-- Unknown models fall back to a generic frame; add them to `DeviceProfile.table`.
+  "display off" overlay may show early; tune it in `ConnectionMonitor`.
+- Unknown models fall back to a generic frame; add them to `DeviceCatalog`.

@@ -1,0 +1,25 @@
+import Foundation
+import Testing
+import SpeculoDomain
+@testable import SpeculoData
+
+/// The stored format must keep loading what earlier versions saved.
+struct PreferencesRecordTests {
+    @Test(arguments: [FrameStyle.dark, .light, .none])
+    func roundTrips(_ frame: FrameStyle) throws {
+        let preferences = Preferences(frame: frame, flipLandscape: true, playAudio: false)
+        let data = try JSONEncoder().encode(PreferencesRecord(preferences))
+        #expect(try JSONDecoder().decode(PreferencesRecord.self, from: data).preferences == preferences)
+    }
+
+    @Test func storesStableNames() throws {
+        let data = try JSONEncoder().encode(PreferencesRecord(Preferences(frame: .light)))
+        let json = try #require(String(data: data, encoding: .utf8))
+        #expect(json.contains(#""frame":"light""#))
+    }
+
+    @Test func missingAndUnknownValuesFallBackToDefaults() throws {
+        let json = Data(#"{"frame":"titanium"}"#.utf8)
+        #expect(try JSONDecoder().decode(PreferencesRecord.self, from: json).preferences == Preferences())
+    }
+}
