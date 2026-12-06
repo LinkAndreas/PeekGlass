@@ -7,31 +7,18 @@ import SpeculoPresentation
 final class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor let composition = AppComposition()
 
-    /// The View menu has its own full-screen item, which first gives the borderless window a
-    /// title bar; AppKit's would bypass that.
+    /// Trims what AppKit adds to the menu bar on its own, through its supported switches:
+    /// - View: AppKit's full-screen item, since Speculo's own first gives the borderless window
+    ///   a title bar.
+    /// - Edit: Start Dictation and Emoji & Symbols, as there's no text to edit.
+    /// SwiftUI's own menus are left alone: removing or hiding them makes SwiftUI rebuild the
+    /// menu bar over and over, which swallows clicks and hovers in every window. AutoFill stays
+    /// for the same reason: its undocumented switch breaks pointer events too.
     func applicationWillFinishLaunching(_ notification: Notification) {
-        UserDefaults.standard.set(false, forKey: "NSFullScreenMenuItemEverywhere")
-    }
-
-    /// SwiftUI keeps the File, Edit and Help menus even when empty, and puts them back whenever
-    /// it rebuilds the menu bar. With no documents, no text to edit and no help book there's
-    /// nothing useful in them (Close is in the Window menu), so they're taken out each time.
-    func applicationDidFinishLaunching(_ notification: Notification) {
-        removeUnusedMenus()
-        NotificationCenter.default.addObserver(
-            forName: NSMenu.didAddItemNotification, object: nil, queue: .main
-        ) { [weak self] note in
-            guard (note.object as? NSMenu) === NSApp.mainMenu else { return }
-            MainActor.assumeIsolated { self?.removeUnusedMenus() }
-        }
-    }
-
-    @MainActor private func removeUnusedMenus() {
-        guard let menu = NSApp.mainMenu else { return }
-        for item in menu.items.reversed() where item.submenu === NSApp.helpMenu
-            || ["File", "Edit", "Help"].contains(item.title) {
-            menu.removeItem(item)
-        }
+        let defaults = UserDefaults.standard
+        defaults.set(false, forKey: "NSFullScreenMenuItemEverywhere")
+        defaults.set(true, forKey: "NSDisabledDictationMenuItem")
+        defaults.set(true, forKey: "NSDisabledCharacterPaletteMenuItem")
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {

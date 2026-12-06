@@ -49,11 +49,12 @@ Speculo › Settings… (⌘,) has one topic per tab. Changes apply immediately,
 
 The menu bar keeps only what a mirroring app needs:
 
-- **Device**: Save Screenshot, Copy Screenshot, Start Recording, Play Sound.
+- **Edit**: Copy Screenshot.
+- **Device**: Save Screenshot, Start Recording, Play Sound.
 - **View**: Frame, the size presets, Enter Full Screen.
 - **Window**: Close, Minimize, Keep on Top, and connected devices that have no window open.
 
-There are no documents, no text to edit and no help book, so there are no File, Edit or Help menus.
+There are no documents, so there's no File menu; Help keeps macOS's menu search.
 
 | | |
 |---|---|
