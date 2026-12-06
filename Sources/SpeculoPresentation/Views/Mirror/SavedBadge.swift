@@ -8,23 +8,24 @@ struct SavedBadge: View {
 
     var body: some View {
         Button(action: reveal) {
-            HStack(spacing: 6) {
-                Image(systemName: "checkmark.circle.fill").foregroundStyle(Brand.amberLight)
+            HStack(spacing: 7) {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(Brand.amberLight)
                 Text(notice.text)
                 if notice.url != nil {
                     Image(systemName: "magnifyingglass")
-                        .foregroundStyle(.white.opacity(0.6))
+                        .foregroundStyle(.white.opacity(0.7))
                 }
             }
-            .font(.caption.weight(.semibold))
+            .font(.system(.callout, design: .rounded, weight: .semibold))
             .foregroundStyle(.white)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 5)
-            .background(.black.opacity(0.7), in: Capsule())
+            .lineLimit(1)
+            .modifier(BadgeBackground())
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .disabled(notice.url == nil)
+        // Not disabled without a file: that would dim it. It just isn't clickable.
+        .allowsHitTesting(notice.url != nil)
         .help(notice.url == nil ? "" : "Show in Finder")
         .accessibilityLabel(notice.url == nil ? notice.text : "\(notice.text). Show in Finder")
     }
