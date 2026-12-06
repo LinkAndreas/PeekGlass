@@ -2,7 +2,7 @@ import SwiftUI
 import SpeculoDomain
 
 /// The frame as a preview device above a row of finishes, like the accent colors in System
-/// Settings: none, the real devices' finishes, and a custom color. The choice is named below.
+/// Settings: none, the real devices' finishes, and a custom color. `FrameCaption` names the choice.
 struct FramePicker: View {
     @Binding var frame: FrameStyle
     @Binding var customColor: RGBA
@@ -33,18 +33,6 @@ struct FramePicker: View {
                     AngularGradient(colors: [.red, .yellow, .green, .cyan, .blue, .purple, .red], center: .center)
                 }
             }
-            HStack(spacing: 8) {
-                Text(frame.title)
-                    .foregroundStyle(.secondary)
-                if frame == .custom {
-                    ColorPicker("Frame color", selection: Binding(
-                        get: { customColor.color },
-                        set: { customColor = RGBA($0) }
-                    ), supportsOpacity: false)
-                    .labelsHidden()
-                }
-            }
-            .frame(height: 22)
         }
     }
 }

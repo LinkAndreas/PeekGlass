@@ -12,6 +12,7 @@ struct AppearanceSettingsTab: View {
                 PreviewRow {
                     FramePicker(frame: $settings.prefs.frame, customColor: $settings.prefs.customFrameColor)
                 }
+                FrameCaption(frame: settings.prefs.frame, customColor: $settings.prefs.customFrameColor)
             }
             Section("Landscape") {
                 Picker(selection: $settings.prefs.flipLandscape) {
@@ -30,6 +31,7 @@ struct AppearanceSettingsTab: View {
                         BackgroundPicker(background: $settings.prefs.fullScreenBackground, none: .black)
                     }
                 }
+                BackgroundCaption(background: $settings.prefs.fullScreenBackground, none: .black)
             }
         }
         .modifier(SettingsForm())
