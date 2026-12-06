@@ -22,7 +22,9 @@ struct DeviceView: View {
             let layout = DeviceLayout(screenPixels: mirror.videoSize, flip: prefs.flipLandscape)
             let g = layout.geometry(in: full.insetBy(dx: margin, dy: margin), bezel: prefs.showBezel)
             let shadow = DeviceShadow(margin: margin)
-            let controlInset = max(10, g.screenRadius * 0.3)
+            // Keeps the controls clear of the screen's rounded corner: the curve's deepest
+            // point is 0.29 × the radius in from each edge, plus breathing room.
+            let controlInset = g.screenRadius * 0.29 + 8
 
             ZStack(alignment: .topLeading) {
                 if window.isFullScreen {
@@ -75,10 +77,20 @@ struct DeviceView: View {
                 .frame(width: g.screen.width, height: g.screen.height)
                 .clipShape(RoundedRectangle(cornerRadius: g.screenRadius, style: .continuous))
                 .position(x: g.screen.midX, y: g.screen.midY)
+
+                if !window.isFullScreen {
+                    ResizeHandles(outline: prefs.showBezel ? g.outer : g.screen,
+                                  cornerRadius: prefs.showBezel ? g.outerRadius : g.screenRadius,
+                                  window: window)
+                }
             }
             .frame(width: proxy.size.width, height: proxy.size.height)
         }
-        .gesture(DragGesture(minimumDistance: 1).onChanged { _ in window.beginDrag() })
+        .gesture(
+            DragGesture(minimumDistance: 1)
+                .onChanged { _ in window.move() }
+                .onEnded { _ in window.endMove() }
+        )
         .onTapGesture(count: 2) { window.toggleFullScreen() }
         .onHover { inside in withAnimation(.easeOut(duration: 0.18)) { hovering = inside } }
         .animation(.easeOut(duration: 0.2), value: mirror.notice)

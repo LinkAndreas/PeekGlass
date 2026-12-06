@@ -23,9 +23,10 @@ public final class AVDeviceCapture: DeviceCapturing {
         let frameQueue = DispatchQueue(label: "Speculo.frames", qos: .userInteractive)
         frames = FrameHub(queue: frameQueue)
         videoOutput.alwaysDiscardsLateVideoFrames = true
-        // An empty dictionary keeps the device's native format: no per-frame conversion
-        // for a stream that is only read for screenshots, recordings and sleep detection.
-        videoOutput.videoSettings = [:]
+        // iOS devices send compressed H.264 (`avc1`) samples without a pixel buffer; asking for
+        // BGRA makes the output decode them. Without it no frame is ever seen, and the window
+        // waits for one forever.
+        videoOutput.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
         videoOutput.setSampleBufferDelegate(frames, queue: frameQueue)
         audioDataOutput.setSampleBufferDelegate(frames, queue: frameQueue)
         audioPreview.volume = 1

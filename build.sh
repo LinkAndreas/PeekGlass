@@ -16,6 +16,9 @@ xcrun actool "$PWD/Resources/Speculo.icon" --compile "$PWD/$APP/Contents/Resourc
   --enable-on-demand-resources NO --development-region en --target-device mac --platform macosx \
   --minimum-deployment-target 14.0 --output-partial-info-plist "$(mktemp)" > /dev/null
 
-codesign --force --sign - "$APP"
+# Sign with a stable identity when there is one: macOS ties the camera and microphone
+# permission to the signature, and an ad-hoc signature changes with every build.
+SIGN_ID="${SIGN_ID:-$(security find-identity -v -p codesigning | sed -n 's/.*"\(Apple Development: .*\)"/\1/p' | head -1)}"
+codesign --force --sign "${SIGN_ID:--}" "$APP"
 echo "Built $APP"
 [ "${NO_OPEN:-}" ] || open "$APP"

@@ -39,6 +39,19 @@ struct MirrorMenuItems: View {
 
         Divider()
 
+        Section("Size") {
+            ForEach(SizePreset.allCases) { preset in
+                Toggle(preset.title, isOn: Binding(
+                    get: { context?.window.sizePreset == preset },
+                    set: { _ in context?.window.apply(preset) }
+                ))
+                .keyboardShortcut(preset.shortcut)
+                .disabled(context == nil || context?.window.isFullScreen == true)
+            }
+        }
+
+        Divider()
+
         Toggle("Keep on Top", isOn: Binding(
             get: { context?.window.isPinned ?? false },
             set: { _ in context?.window.togglePin() }

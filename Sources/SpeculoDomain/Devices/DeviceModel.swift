@@ -8,6 +8,15 @@ public enum DeviceKind: Sendable {
         self = name.localizedCaseInsensitiveContains("iPad") ? .tablet : .phone
     }
 
+    /// The picture size assumed until the first frame arrives, so an iPad waiting to be
+    /// unlocked already shows an iPad.
+    public var placeholderPixels: CGSize {
+        switch self {
+        case .phone: CGSize(width: 1179, height: 2556)
+        case .tablet: CGSize(width: 1640, height: 2360)
+        }
+    }
+
     public var symbol: String {
         switch self {
         case .phone: "iphone"

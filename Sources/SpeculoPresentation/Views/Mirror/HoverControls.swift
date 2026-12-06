@@ -1,7 +1,8 @@
 import SwiftUI
 import SpeculoDomain
 
-/// The four things you do with a mirror: record, capture, listen, keep it in view.
+/// The four things you do with a mirror, in two groups: capture (record, screenshot) and
+/// how the mirror behaves (sound, keep on top).
 struct HoverControls: View {
     let mirror: MirrorViewModel
     let window: WindowController
@@ -22,6 +23,8 @@ struct HoverControls: View {
             }
             .disabled(!mirror.canCapture)
 
+            ControlDivider()
+
             HoverButton(symbol: settings.prefs.playAudio ? "speaker.wave.2.fill" : "speaker.slash.fill",
                         label: settings.prefs.playAudio ? "Mute" : "Unmute",
                         help: settings.prefs.playAudio ? "Mute  ⇧⌘M" : "Unmute  ⇧⌘M") {
@@ -34,9 +37,6 @@ struct HoverControls: View {
                 window.togglePin()
             }
         }
-        .padding(4)
-        // A plain translucent fill: a material would re-blur the live video on every frame.
-        .background(Capsule().fill(.black.opacity(0.55)))
-        .overlay(Capsule().strokeBorder(.white.opacity(0.12), lineWidth: 0.5))
+        .modifier(ControlCapsule())
     }
 }
