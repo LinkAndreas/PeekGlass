@@ -6,6 +6,8 @@ enum SettingsTab: String {
     case appearance
     /// How screenshots and recordings look.
     case captures
+    /// The status bar captures show.
+    case statusBar
     /// Where screenshots and recordings go.
     case saving
 }

@@ -9,7 +9,7 @@ struct FolderSetting: View {
     let standard: FileManager.SearchPathDirectory
 
     var body: some View {
-        LabeledContent(title) {
+        LabeledContent {
             HStack(spacing: 6) {
                 if folder != nil {
                     Button("Reset to \(name(of: standardURL))", systemImage: "arrow.uturn.backward") {
@@ -31,6 +31,9 @@ struct FolderSetting: View {
                 .fixedSize()
                 .help(shown.path)
             }
+        } label: {
+            Text(title)
+            Text(folder == nil ? "The standard folder." : "Reset to use \(name(of: standardURL)) again.")
         }
     }
 

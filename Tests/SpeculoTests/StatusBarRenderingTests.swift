@@ -30,12 +30,21 @@ struct StatusBarRenderingTests {
         return pixels
     }
 
-    @Test func coversTheDevicesOwnStatusBar() throws {
+    private static let variants: [(String, StatusBarOverride)] = [
+        ("statusbar", StatusBarOverride()),
+        ("statusbar-low", StatusBarOverride(time: "23:58", cellularBars: 1, network: .fiveG, batteryLevel: 12)),
+        ("statusbar-charging", StatusBarOverride(airplaneMode: true, wifiBars: 2, batteryLevel: 64, charging: true)),
+        ("statusbar-percent", StatusBarOverride(cellularBars: 0, network: .lte, batteryLevel: 81, showsBatteryPercentage: true)),
+    ]
+
+    @Test(arguments: 0..<variants.count)
+    func coversTheDevicesOwnStatusBar(_ index: Int) throws {
+        let (name, bar) = Self.variants[index]
         let renderer = FrameRenderer()
-        let prefs = Preferences(frame: .dark, cleanStatusBar: true, statusBarTime: "9:41")
+        let prefs = Preferences(frame: .dark, overridesStatusBar: true, statusBar: bar)
         let image = try #require(renderer.screenshot(of: try frame(), prefs: prefs))
         if let folder = ProcessInfo.processInfo.environment["SPECULO_RENDER_DIR"] {
-            let url = URL(fileURLWithPath: folder).appendingPathComponent("statusbar.png")
+            let url = URL(fileURLWithPath: folder).appendingPathComponent("\(name).png")
             let dest = try #require(CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil))
             CGImageDestinationAddImage(dest, image, nil)
             CGImageDestinationFinalize(dest)

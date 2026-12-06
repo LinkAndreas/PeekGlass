@@ -5,8 +5,6 @@ import SpeculoDomain
 struct FrameThumbnail: View {
     let color: RGBA?
     var size = CGSize(width: 44, height: 88)
-    /// A tiny time left of the island, for previews of a clean status bar.
-    var statusBarTime: String?
 
     var body: some View {
         let bezel = color == nil ? 0 : size.width * 0.09
@@ -28,15 +26,6 @@ struct FrameThumbnail: View {
                 .frame(width: size.width * 0.3, height: size.width * 0.09)
                 .frame(maxHeight: .infinity, alignment: .top)
                 .padding(.top, bezel + size.width * 0.08)
-            if let statusBarTime {
-                Text(statusBarTime)
-                    .font(.system(size: max(5, size.width * 0.075), weight: .semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: size.width * 0.32)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    .padding(.top, bezel + size.width * 0.075)
-                    .padding(.leading, bezel + size.width * 0.04)
-            }
         }
         .frame(width: size.width, height: size.height)
     }

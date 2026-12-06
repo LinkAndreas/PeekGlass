@@ -2,14 +2,14 @@ import SwiftUI
 import SpeculoDomain
 
 /// The background choices as a row of swatches (none, the gradients, a color and a picture),
-/// with the current choice named below, next to its color well or picture.
+/// centered, with the current choice named below, next to its color well or picture.
 struct BackgroundPicker: View {
     @Binding var background: CaptureBackground
     /// What no background means here: transparent for captures, black for full screen.
     var none = BackgroundNone.transparent
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(spacing: 10) {
             HStack(spacing: 6) {
                 BackgroundSwatch(title: none.title, isSelected: background == .none) {
                     background = .none
@@ -46,7 +46,7 @@ struct BackgroundPicker: View {
             }
             BackgroundCaption(background: $background, none: none)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity)
     }
 
     private var isColor: Bool {

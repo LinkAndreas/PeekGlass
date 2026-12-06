@@ -21,11 +21,14 @@ public struct SettingsView: View {
             CapturesSettingsTab(settings: settings)
                 .tabItem { Label("Captures", systemImage: "camera") }
                 .tag(SettingsTab.captures)
+            StatusBarSettingsTab(settings: settings)
+                .tabItem { Label("Status Bar", systemImage: "cellularbars") }
+                .tag(SettingsTab.statusBar)
             SavingSettingsTab(settings: settings)
                 .tabItem { Label("Saving", systemImage: "folder") }
                 .tag(SettingsTab.saving)
         }
-        .frame(width: 520)
+        .frame(width: 580)
         .fixedSize(horizontal: false, vertical: true)
     }
 }

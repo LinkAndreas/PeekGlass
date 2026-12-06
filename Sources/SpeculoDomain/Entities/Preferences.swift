@@ -8,7 +8,7 @@ public struct Preferences: Equatable, Sendable {
                 openWindowsAutomatically: Bool = true, bringToFrontOnConnect: Bool = true,
                 keepNewWindowsOnTop: Bool = false, quitWhenLastWindowCloses: Bool = true,
                 includeFrameInCaptures: Bool = true, captureStyle: CaptureStyle = CaptureStyle(),
-                cleanStatusBar: Bool = false, statusBarTime: String = Preferences.defaultStatusBarTime,
+                overridesStatusBar: Bool = false, statusBar: StatusBarOverride = StatusBarOverride(),
                 screenshotFolder: URL? = nil, recordingFolder: URL? = nil,
                 copyScreenshotWhenSaving: Bool = true, playScreenshotSound: Bool = true) {
         self.frame = frame
@@ -22,8 +22,8 @@ public struct Preferences: Equatable, Sendable {
         self.quitWhenLastWindowCloses = quitWhenLastWindowCloses
         self.includeFrameInCaptures = includeFrameInCaptures
         self.captureStyle = captureStyle
-        self.cleanStatusBar = cleanStatusBar
-        self.statusBarTime = statusBarTime
+        self.overridesStatusBar = overridesStatusBar
+        self.statusBar = statusBar
         self.screenshotFolder = screenshotFolder
         self.recordingFolder = recordingFolder
         self.copyScreenshotWhenSaving = copyScreenshotWhenSaving
@@ -58,11 +58,9 @@ public struct Preferences: Equatable, Sendable {
     public var includeFrameInCaptures: Bool
     /// Background, padding, shadow and canvas shape of screenshots and recordings.
     public var captureStyle: CaptureStyle
-    /// Captures show a tidy status bar (the chosen time, full signal and battery) instead of
-    /// the device's own.
-    public var cleanStatusBar: Bool
-    public var statusBarTime: String
-    public static let defaultStatusBarTime = "9:41"
+    /// Captures show `statusBar` instead of the device's own status bar.
+    public var overridesStatusBar: Bool
+    public var statusBar: StatusBarOverride
 
     /// Where screenshots are saved; `nil` means the standard place (the Desktop).
     public var screenshotFolder: URL?

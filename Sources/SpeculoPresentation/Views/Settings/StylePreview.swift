@@ -7,7 +7,6 @@ struct StylePreview: View {
     let style: CaptureStyle
     /// The frame's color, or `nil` without a frame.
     let frameColor: RGBA?
-    var statusBarTime: String?
 
     /// Roughly an iPhone, with or without its frame.
     private var device: CGSize { frameColor == nil ? CGSize(width: 46, height: 100) : CGSize(width: 50, height: 104) }
@@ -21,8 +20,7 @@ struct StylePreview: View {
             let rect = composition.device
             ZStack(alignment: .topLeading) {
                 BackgroundFill(background: style.background)
-                FrameThumbnail(color: frameColor, size: CGSize(width: rect.width * scale, height: rect.height * scale),
-                               statusBarTime: statusBarTime)
+                FrameThumbnail(color: frameColor, size: CGSize(width: rect.width * scale, height: rect.height * scale))
                     .shadow(color: .black.opacity(style.shadow && !style.isPlain ? 0.35 : 0),
                             radius: rect.height * scale * 0.04, y: rect.height * scale * 0.012)
                     .offset(x: rect.minX * scale, y: rect.minY * scale)

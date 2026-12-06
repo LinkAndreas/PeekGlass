@@ -59,11 +59,11 @@ final class FrameRenderer: @unchecked Sendable {
         return overlay.composited(over: blended).cropped(to: canvasRect)
     }
 
-    /// The device's picture as captures use it: with a clean status bar if asked for.
+    /// The device's picture as captures use it: with the custom status bar if one is chosen.
     func screen(_ buffer: CVPixelBuffer, layout: DeviceLayout, prefs: Preferences) -> CIImage {
         let screen = CIImage(cvPixelBuffer: buffer)
-        guard prefs.cleanStatusBar else { return screen }
-        return statusBar.clean(screen, buffer: buffer, layout: layout, time: prefs.statusBarTime)
+        guard prefs.overridesStatusBar else { return screen }
+        return statusBar.paint(prefs.statusBar, over: screen, buffer: buffer, layout: layout)
     }
 
     func cgImage(_ image: CIImage, size: CGSize) -> CGImage? {
