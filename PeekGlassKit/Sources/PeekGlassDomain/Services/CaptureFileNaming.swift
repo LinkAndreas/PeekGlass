@@ -1,6 +1,6 @@
 import Foundation
 
-/// File names for captures: "Andreas’s iPhone 2026-12-06 at 11.22.03".
+/// File names for captures: "Alex’s iPhone 2026-12-06 at 11.22.03".
 public struct CaptureFileNaming: Sendable {
     public init() {}
 

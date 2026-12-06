@@ -7,6 +7,6 @@ public struct MirrorDevice: Identifiable, Hashable, Sendable {
 
     /// Stable per device across connections.
     public let id: String
-    /// The name the user gave the device, e.g. "Andreas’s iPhone".
+    /// The name the user gave the device, e.g. "Alex’s iPhone".
     public let name: String
 }

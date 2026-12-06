@@ -146,3 +146,11 @@ lists them all.
 - **Sleep detection threshold.** If a device stops sending frames on a fully static screen, the
   "display off" overlay may show early; tune it in `ConnectionMonitor`.
 - Unknown models fall back to a generic frame; add them to `DeviceCatalog`.
+
+## License
+
+PeekGlass is available under the MIT license. See [LICENSE](LICENSE). The PeekGlass name and app icon
+are not covered by it; see [NOTICE](NOTICE.md).
+
+The name "PeekGlass" and the app icon identify the published app; please use your own name and
+icon if you ship a fork on the App Store.
