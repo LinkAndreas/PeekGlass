@@ -13,14 +13,12 @@ struct AppearanceSettingsTab: View {
                     FramePicker(frame: $settings.prefs.frame, customColor: $settings.prefs.customFrameColor)
                 }
                 FrameCaption(frame: settings.prefs.frame, customColor: $settings.prefs.customFrameColor)
-            }
-            Section("Landscape") {
-                Picker(selection: $settings.prefs.flipLandscape) {
-                    Text("Left").tag(false)
-                    Text("Right").tag(true)
+                LabeledContent {
+                    LandscapeCameraPicker(cameraOnRight: $settings.prefs.flipLandscape,
+                                          frameColor: settings.prefs.frameColor)
                 } label: {
-                    Text("Camera side")
-                    Text("iOS doesn’t report which way the device is turned.")
+                    Text("Camera when turned sideways")
+                    Text("iOS doesn’t tell Speculo which way the device is turned.")
                 }
             }
             Section("Full Screen") {
