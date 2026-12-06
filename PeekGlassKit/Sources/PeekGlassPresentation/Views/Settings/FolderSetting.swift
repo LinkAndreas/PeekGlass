@@ -13,18 +13,18 @@ struct FolderSetting: View {
         LabeledContent {
             HStack(spacing: 6) {
                 if folder != nil {
-                    Button("Reset to \(name(of: standardURL))", systemImage: "arrow.uturn.backward") {
+                    Button(L10n.Folder.resetTo(name(of: standardURL)), systemImage: "arrow.uturn.backward") {
                         folder = nil
                     }
                     .labelStyle(.iconOnly)
                     .buttonStyle(.borderless)
-                    .help("Reset to \(name(of: standardURL))")
+                    .help(L10n.Folder.resetTo(name(of: standardURL)))
                 }
                 Menu {
-                    Button("Choose Folder…", action: choose)
-                    Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([shown]) }
+                    Button(L10n.Folder.choose, action: choose)
+                    Button(L10n.Notice.showInFinder) { NSWorkspace.shared.activateFileViewerSelecting([shown]) }
                     Divider()
-                    Button("Reset to \(name(of: standardURL))") { folder = nil }
+                    Button(L10n.Folder.resetTo(name(of: standardURL))) { folder = nil }
                         .disabled(folder == nil)
                 } label: {
                     Label(name(of: shown), systemImage: "folder")
@@ -35,7 +35,7 @@ struct FolderSetting: View {
         } label: {
             Text(title)
             if isMissing {
-                Text("\(name(of: folder!)) isn’t available, so captures go to \(name(of: standardURL)).")
+                Text(L10n.Folder.unavailable(name(of: folder!), name(of: standardURL)))
             }
         }
     }
@@ -59,7 +59,7 @@ struct FolderSetting: View {
         panel.canChooseFiles = false
         panel.canCreateDirectories = true
         panel.directoryURL = shown
-        panel.prompt = "Choose"
+        panel.prompt = L10n.Common.choose
         guard panel.runModal() == .OK, let url = panel.url else { return }
         folder = url.standardizedFileURL == standardURL.standardizedFileURL ? nil : url
     }

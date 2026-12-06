@@ -8,7 +8,9 @@ public struct CaptureFileNaming: Sendable {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyy-MM-dd 'at' HH.mm.ss"
-        let name = (deviceName ?? "Device").replacingOccurrences(of: "/", with: "-")
+        let unnamed = String(localized: "capture.defaultDeviceName", defaultValue: "Device",
+                             comment: "Used in capture file names when the device has no name")
+        let name = (deviceName ?? unnamed).replacingOccurrences(of: "/", with: "-")
         return "\(name) \(formatter.string(from: date))"
     }
 

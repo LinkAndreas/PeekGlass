@@ -4,8 +4,8 @@ enum BackgroundNone {
 
     var title: String {
         switch self {
-        case .transparent: "None"
-        case .black: "Black"
+        case .transparent: L10n.Background.none
+        case .black: L10n.Background.black
         }
     }
 }

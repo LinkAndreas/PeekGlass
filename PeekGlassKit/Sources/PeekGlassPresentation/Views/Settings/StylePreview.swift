@@ -35,6 +35,6 @@ struct StylePreview: View {
             .animation(.snappy, value: style)
         }
         .accessibilityElement()
-        .accessibilityLabel("Preview")
+        .accessibilityLabel(L10n.Settings.preview)
     }
 }

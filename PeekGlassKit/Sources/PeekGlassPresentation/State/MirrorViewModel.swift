@@ -141,12 +141,15 @@ public final class MirrorViewModel: RecordingStoppable {
             guard let self else { return }
             switch result {
             case .failure(let error):
-                report("Couldn’t Save Screenshot", error.localizedDescription)
+                report(L10n.Errors.saveScreenshotTitle, error.localizedDescription)
             case .success where url != nil:
-                let copied = prefs.copyScreenshotWhenSaving ? " and copied" : ""
-                show(SavedNotice(text: "Saved to \(folderName(of: url!))\(copied)", url: url))
+                let folder = folderName(of: url!)
+                let text = prefs.copyScreenshotWhenSaving
+                    ? L10n.Notice.savedToAndCopied(folder)
+                    : L10n.Notice.savedTo(folder)
+                show(SavedNotice(text: text, url: url))
             case .success:
-                show(SavedNotice(text: "Copied", url: nil))
+                show(SavedNotice(text: L10n.Notice.copied, url: nil))
             }
         }
         guard started else { return }
@@ -186,7 +189,7 @@ public final class MirrorViewModel: RecordingStoppable {
             try services.recorder.start(to: url, pictureSize: videoSize, preferences: prefs.forCapture)
             recordingStartedAt = Date()
         } catch {
-            report("Couldn’t Start Recording", error.localizedDescription)
+            report(L10n.Errors.startRecordingTitle, error.localizedDescription)
         }
     }
 
@@ -207,14 +210,14 @@ public final class MirrorViewModel: RecordingStoppable {
         }
     }
 
-    private static let recordingFailedMessage = "No video was written. Check that the device is unlocked and that the destination folder is writable."
+    private static var recordingFailedMessage: String { L10n.Errors.saveRecordingMessage }
 
     private static func recordingFinishedWithoutWindow(_ url: URL?, revealer: FileRevealing) {
         if let url {
             revealer.reveal(url)
         } else {
             let alert = NSAlert()
-            alert.messageText = "Couldn’t Save Recording"
+            alert.messageText = L10n.Errors.saveRecordingTitle
             alert.informativeText = recordingFailedMessage
             alert.runModal()
         }
@@ -222,13 +225,13 @@ public final class MirrorViewModel: RecordingStoppable {
 
     private func recordingFinished(_ url: URL?, reveal: Bool) {
         guard let url else {
-            report("Couldn’t Save Recording", Self.recordingFailedMessage)
+            report(L10n.Errors.saveRecordingTitle, Self.recordingFailedMessage)
             return
         }
         if reveal {
             services.revealer.reveal(url)
         } else {
-            show(SavedNotice(text: "Recording saved to \(folderName(of: url))", url: url))
+            show(SavedNotice(text: L10n.Notice.recordingSavedTo(folderName(of: url)), url: url))
         }
     }
 

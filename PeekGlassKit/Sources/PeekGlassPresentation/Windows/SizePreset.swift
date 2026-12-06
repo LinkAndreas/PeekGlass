@@ -11,10 +11,10 @@ enum SizePreset: CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .half: "50%"
-        case .threeQuarters: "75%"
-        case .actualPixels: "100% (Pixel for Pixel)"
-        case .realWorld: "Real-World Size"
+        case .half: 0.5.formatted(.percent)
+        case .threeQuarters: 0.75.formatted(.percent)
+        case .actualPixels: L10n.Size.actualPixels(1.0.formatted(.percent))
+        case .realWorld: L10n.Size.realWorld
         }
     }
 

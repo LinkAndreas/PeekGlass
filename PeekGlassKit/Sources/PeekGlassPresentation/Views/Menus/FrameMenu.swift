@@ -7,7 +7,7 @@ struct FrameMenu: View {
 
     var body: some View {
         @Bindable var settings = settings
-        Picker("Frame", selection: $settings.prefs.frame) {
+        Picker(L10n.Menu.frame, selection: $settings.prefs.frame) {
             ForEach(FrameStyle.allCases) { style in
                 Text(style.title).tag(style)
             }

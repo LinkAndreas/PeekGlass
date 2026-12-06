@@ -23,7 +23,8 @@ struct RecordingBadge: View {
             .foregroundStyle(.white)
             .modifier(BadgeBackground(tint: Color(red: 0.92, green: 0.2, blue: 0.2)))
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Recording, \(seconds / 60) minutes \(seconds % 60) seconds")
+            .accessibilityLabel(L10n.Notice.recordingDuration(
+                Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .wide))))
         }
         .allowsHitTesting(false)
     }

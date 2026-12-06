@@ -59,8 +59,10 @@ enum ScreenshotError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .renderingFailed: "The screenshot could not be rendered."
-        case .encodingFailed: "The screenshot could not be encoded as PNG."
+        case .renderingFailed: String(localized: "error.screenshot.rendering", defaultValue: "The screenshot couldn’t be created.",
+                                      comment: "Shown when drawing the screenshot failed")
+        case .encodingFailed: String(localized: "error.screenshot.encoding", defaultValue: "The screenshot couldn’t be saved as a PNG file.",
+                                     comment: "Shown when the PNG could not be written")
         }
     }
 }

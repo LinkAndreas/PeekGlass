@@ -5,7 +5,7 @@ struct KeepOnTopToggle: View {
     let context: MirrorContext?
 
     var body: some View {
-        Toggle("Keep on Top", isOn: Binding(
+        Toggle(L10n.Menu.keepOnTop, isOn: Binding(
             get: { context?.window.isPinned ?? false },
             set: { _ in context?.window.togglePin() }
         ))

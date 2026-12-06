@@ -11,7 +11,7 @@ struct MirrorMenuItems: View {
         Divider()
         SoundToggle(settings: settings)
         FrameMenu(settings: settings)
-        Menu("Size") { SizeMenuItems(context: context) }
+        Menu(L10n.Menu.size) { SizeMenuItems(context: context) }
         Divider()
         KeepOnTopToggle(context: context)
         FullScreenButton(context: context)

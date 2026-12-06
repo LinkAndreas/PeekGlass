@@ -31,7 +31,7 @@ public struct AppCommands: Commands {
         CommandGroup(replacing: .textEditing) {}
         CommandGroup(replacing: .help) {}
 
-        CommandMenu("Device") {
+        CommandMenu(L10n.Menu.device) {
             CaptureMenuItems(context: context, settings: settings, includesCopy: false)
             Divider()
             SoundToggle(settings: settings)
@@ -48,7 +48,7 @@ public struct AppCommands: Commands {
 
         // Zoom fights the locked aspect ratio, so only Minimize stays.
         CommandGroup(replacing: .windowSize) {
-            Button("Minimize") { NSApp.keyWindow?.miniaturize(nil) }
+            Button(L10n.Menu.minimize) { NSApp.keyWindow?.miniaturize(nil) }
                 .keyboardShortcut("m")
                 .disabled(context == nil)
             KeepOnTopToggle(context: context)
@@ -58,7 +58,7 @@ public struct AppCommands: Commands {
         CommandGroup(before: .windowList) {
             let closed = devices.devices.filter { !devices.mirroring.contains($0.id) }
             ForEach(closed) { device in
-                Button("Open \(device.name)") { openWindow(id: "mirror", value: device.id) }
+                Button(L10n.Menu.openDevice(device.name)) { openWindow(id: "mirror", value: device.id) }
             }
             if !closed.isEmpty { Divider() }
         }

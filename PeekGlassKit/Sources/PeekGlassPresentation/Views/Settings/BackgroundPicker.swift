@@ -30,10 +30,10 @@ struct BackgroundPicker: View {
                             }
                         }
                         .modifier(HoverReport(hovered: $hovered, value: CaptureBackground.none))
-                        BackgroundSwatch(title: "Custom Color", isSelected: customColor != nil, select: pickColor) {
+                        BackgroundSwatch(title: L10n.Background.customColor, isSelected: customColor != nil, select: pickColor) {
                             CustomColorFill(color: customColor)
                         }
-                        BackgroundSwatch(title: "Picture", isSelected: isImage) {
+                        BackgroundSwatch(title: L10n.Background.picture, isSelected: isImage) {
                             if !isImage, let url = ImagePanel.choose() { choose(.image(url)) }
                         } content: {
                             ZStack {
@@ -52,7 +52,7 @@ struct BackgroundPicker: View {
             }
             VStack(spacing: 4) {
                 HStack {
-                    Text("Solid")
+                    Text(L10n.Background.solid)
                     Spacer()
                     HStack(spacing: 0) {
                         ForEach(SolidPreset.allCases) { solid in
@@ -66,7 +66,7 @@ struct BackgroundPicker: View {
                     }
                 }
                 HStack {
-                    Text("Gradient")
+                    Text(L10n.Background.gradient)
                     Spacer()
                     HStack(spacing: 0) {
                         ForEach(BackgroundPreset.allCases) { preset in
