@@ -13,7 +13,7 @@ final class WindowController {
     @ObservationIgnored private var keyMonitor: Any?
     /// The device's real-world size at the last resize, to keep its scale when the display changes.
     @ObservationIgnored private var lastPhysical: CGSize?
-    @ObservationIgnored private var lastProfile: DeviceProfile?
+    @ObservationIgnored private var lastDevice: ResolvedDisplay?
 
     /// Transparent margin around the device, relative to its short side, where the
     /// window draws its own soft shadow.
@@ -91,7 +91,7 @@ final class WindowController {
         let target: CGSize
         // Same device, rotated or folded: keep its scale. A different device (or the first
         // picture replacing the placeholder size) keeps the window's long edge instead.
-        let sameDevice = lastProfile == layout.profile || (lastProfile?.isFoldable == true && layout.profile.isFoldable)
+        let sameDevice = lastDevice?.isSameDevice(as: layout.device) ?? false
         if sameDevice, let lastPhysical, lastPhysical.width > 0 {
             let pointsPerInch = window.frame.width / lastPhysical.width
             target = CGSize(width: physical.width * pointsPerInch, height: physical.height * pointsPerInch)
@@ -104,7 +104,7 @@ final class WindowController {
         let fitted = clampToScreen(target, window: window)
         lastPhysical = CGSize(width: physical.width * fitted.width / target.width,
                               height: physical.height * fitted.height / target.height)
-        lastProfile = layout.profile
+        lastDevice = layout.device
         setSize(fitted, of: window)
     }
 
