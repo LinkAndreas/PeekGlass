@@ -34,8 +34,15 @@ final class FrameHub: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate,
         }
     }
 
+    /// Starts with the frame already on screen, so a still screen (a sleeping or unchanging
+    /// device sends no new frames) is recorded too.
     func beginRecording(_ job: RecordingJob) {
-        lock.withLock { self.job = job }
+        let frame = lock.withLock {
+            self.job = job
+            return self.frame
+        }
+        guard let frame else { return }
+        queue.async { job.appendVideo(frame, at: Self.now) }
     }
 
     func endRecording(_ completion: @escaping @Sendable (URL?) -> Void) {
@@ -48,8 +55,18 @@ final class FrameHub: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate,
             return
         }
         // Queued behind any frame being processed, so nothing is appended after finishing.
-        queue.async { job.finish(completion) }
+        // The frame on screen is written once more at the moment of stopping, so a still
+        // ending lasts until Stop rather than ending at the last change.
+        let frame = latestFrame
+        let stoppedAt = Self.now
+        queue.async {
+            if let frame { job.appendVideo(frame, at: stoppedAt) }
+            job.finish(completion)
+        }
     }
+
+    /// The capture clock: sample buffers are stamped with host time.
+    private static var now: CMTime { CMClockGetTime(CMClockGetHostTimeClock()) }
 
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
         if output is AVCaptureAudioDataOutput {

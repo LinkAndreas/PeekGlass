@@ -34,6 +34,7 @@ struct AppearanceSettingsTab: View {
             Section("Full Screen") {
                 LabeledContent {
                     BackgroundPicker(background: $settings.prefs.fullScreenBackground, none: .black,
+                                     lastColor: $settings.prefs.fullScreenBackgroundColor,
                                      hovered: $hoveredBackground)
                 } label: {
                     Text("Background")

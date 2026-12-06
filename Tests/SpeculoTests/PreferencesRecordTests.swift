@@ -9,9 +9,11 @@ struct PreferencesRecordTests {
     func roundTrips(_ frame: FrameStyle) throws {
         let preferences = Preferences(frame: frame, customFrameColor: RGBA(red: 0.5, green: 0.25, blue: 0.75),
                                       flipLandscape: true, playAudio: false, fullScreenBackground: .gradient(.ocean),
+                                      fullScreenBackgroundColor: RGBA(red: 1, green: 0, blue: 0),
                                       openWindowsAutomatically: false, bringToFrontOnConnect: false,
                                       keepNewWindowsOnTop: true, quitWhenLastWindowCloses: false,
                                       includeFrameInCaptures: false, captureStyle: CaptureStyle(background: .gradient(.mint)),
+                                      captureBackgroundColor: RGBA(red: 0, green: 0.5, blue: 1),
                                       screenshotFolder: URL(fileURLWithPath: "/tmp/Shots", isDirectory: true),
                                       recordingFolder: URL(fileURLWithPath: "/tmp/Movies", isDirectory: true),
                                       copyScreenshotWhenSaving: false, playScreenshotSound: false)

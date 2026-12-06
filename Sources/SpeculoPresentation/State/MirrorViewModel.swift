@@ -1,4 +1,4 @@
-import Foundation
+import AppKit
 import Observation
 import SpeculoDomain
 
@@ -44,6 +44,8 @@ public final class MirrorViewModel: RecordingStoppable {
     var errorMessage: String?
     /// Short confirmation shown in the window after a screenshot or recording was saved.
     private(set) var notice: SavedNotice?
+    /// Files handed out for captures still being written, so the next one gets another name.
+    @ObservationIgnored private var pendingCaptures: [URL] = []
 
     public var isRecording: Bool { recordingStartedAt != nil }
     var canCapture: Bool { state == .live || state == .asleep }
@@ -125,9 +127,9 @@ public final class MirrorViewModel: RecordingStoppable {
 
     /// Full-resolution PNG to the chosen folder (the Desktop unless changed in Settings).
     func saveScreenshot(prefs: Preferences) {
-        let url = (prefs.screenshotFolder ?? services.destinations.screenshots)
-            .appendingPathComponent("\(services.naming.stem(deviceName: device?.name)).png")
-        capture(prefs: prefs, saveTo: url)
+        let folder = services.destinations.usableFolder(prefs.screenshotFolder,
+                                                        standard: services.destinations.screenshots)
+        capture(prefs: prefs, saveTo: newCaptureURL(in: folder, fileExtension: "png"))
     }
 
     func copyScreenshot(prefs: Preferences) {
@@ -152,6 +154,18 @@ public final class MirrorViewModel: RecordingStoppable {
         if prefs.playScreenshotSound { services.feedback.play() }
     }
 
+    /// A file name no other capture has: neither one on disk nor one still being written.
+    private func newCaptureURL(in folder: URL, fileExtension: String) -> URL {
+        let destinations = services.destinations
+        let pending = pendingCaptures
+        let url = services.naming.url(in: folder, deviceName: device?.name, fileExtension: fileExtension) {
+            pending.contains($0) || destinations.fileExists($0)
+        }
+        pendingCaptures.append(url)
+        if pendingCaptures.count > 20 { pendingCaptures.removeFirst() }
+        return url
+    }
+
     func revealNotice() {
         if let url = notice?.url { services.revealer.reveal(url) }
         notice = nil
@@ -165,8 +179,9 @@ public final class MirrorViewModel: RecordingStoppable {
 
     private func startRecording(prefs: Preferences) {
         guard canCapture else { return }
-        let url = (prefs.recordingFolder ?? services.destinations.recordings)
-            .appendingPathComponent("\(services.naming.stem(deviceName: device?.name)).mov")
+        let folder = services.destinations.usableFolder(prefs.recordingFolder,
+                                                        standard: services.destinations.recordings)
+        let url = newCaptureURL(in: folder, fileExtension: "mov")
         do {
             try services.recorder.start(to: url, pictureSize: videoSize, preferences: prefs.forCapture)
             recordingStartedAt = Date()
@@ -180,15 +195,34 @@ public final class MirrorViewModel: RecordingStoppable {
         recordingStartedAt = nil
         let recordings = services.recordings
         recordings.recordingWillFinish()
+        let revealer = services.revealer
         services.recorder.stop { [weak self] url in
-            self?.recordingFinished(url, reveal: reveal)
+            if let self {
+                recordingFinished(url, reveal: reveal)
+            } else {
+                // The window closed before the movie was finished: no window to report in.
+                Self.recordingFinishedWithoutWindow(url, revealer: revealer)
+            }
             recordings.recordingDidFinish()
+        }
+    }
+
+    private static let recordingFailedMessage = "No video was written. Check that the device is unlocked and that the destination folder is writable."
+
+    private static func recordingFinishedWithoutWindow(_ url: URL?, revealer: FileRevealing) {
+        if let url {
+            revealer.reveal(url)
+        } else {
+            let alert = NSAlert()
+            alert.messageText = "Couldn’t Save Recording"
+            alert.informativeText = recordingFailedMessage
+            alert.runModal()
         }
     }
 
     private func recordingFinished(_ url: URL?, reveal: Bool) {
         guard let url else {
-            report("Couldn’t Save Recording", "No video was written. Check that the device is unlocked and that the destination folder is writable.")
+            report("Couldn’t Save Recording", Self.recordingFailedMessage)
             return
         }
         if reveal {

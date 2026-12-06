@@ -9,6 +9,8 @@ struct PreferencesRecord: Codable {
     var flipLandscape: Bool?
     var playAudio: Bool?
     var fullScreenBackground: BackgroundRecord?
+    var fullScreenBackgroundColor: [Double]?
+    var captureBackgroundColor: [Double]?
     var openWindowsAutomatically: Bool?
     var keepNewWindowsOnTop: Bool?
     var includeFrameInCaptures: Bool?
@@ -29,6 +31,8 @@ struct PreferencesRecord: Codable {
         flipLandscape = container.lenient(Bool.self, forKey: .flipLandscape)
         playAudio = container.lenient(Bool.self, forKey: .playAudio)
         fullScreenBackground = container.lenient(BackgroundRecord.self, forKey: .fullScreenBackground)
+        fullScreenBackgroundColor = container.lenient([Double].self, forKey: .fullScreenBackgroundColor)
+        captureBackgroundColor = container.lenient([Double].self, forKey: .captureBackgroundColor)
         openWindowsAutomatically = container.lenient(Bool.self, forKey: .openWindowsAutomatically)
         keepNewWindowsOnTop = container.lenient(Bool.self, forKey: .keepNewWindowsOnTop)
         includeFrameInCaptures = container.lenient(Bool.self, forKey: .includeFrameInCaptures)
@@ -47,6 +51,8 @@ struct PreferencesRecord: Codable {
         case flipLandscape
         case playAudio
         case fullScreenBackground
+        case fullScreenBackgroundColor
+        case captureBackgroundColor
         case openWindowsAutomatically
         case keepNewWindowsOnTop
         case includeFrameInCaptures
@@ -66,6 +72,8 @@ struct PreferencesRecord: Codable {
         flipLandscape = preferences.flipLandscape
         playAudio = preferences.playAudio
         fullScreenBackground = BackgroundRecord(preferences.fullScreenBackground)
+        fullScreenBackgroundColor = Self.components(preferences.fullScreenBackgroundColor)
+        captureBackgroundColor = Self.components(preferences.captureBackgroundColor)
         openWindowsAutomatically = preferences.openWindowsAutomatically
         keepNewWindowsOnTop = preferences.keepNewWindowsOnTop
         includeFrameInCaptures = preferences.includeFrameInCaptures
@@ -88,6 +96,8 @@ struct PreferencesRecord: Codable {
         if let flipLandscape { preferences.flipLandscape = flipLandscape }
         if let playAudio { preferences.playAudio = playAudio }
         if let fullScreenBackground { preferences.fullScreenBackground = fullScreenBackground.background }
+        if let color = Self.color(fullScreenBackgroundColor) { preferences.fullScreenBackgroundColor = color }
+        if let color = Self.color(captureBackgroundColor) { preferences.captureBackgroundColor = color }
         if let openWindowsAutomatically { preferences.openWindowsAutomatically = openWindowsAutomatically }
         if let keepNewWindowsOnTop { preferences.keepNewWindowsOnTop = keepNewWindowsOnTop }
         if let includeFrameInCaptures { preferences.includeFrameInCaptures = includeFrameInCaptures }
@@ -106,6 +116,15 @@ struct PreferencesRecord: Codable {
         .dark: "dark", .light: "light", .titanium: "titanium", .gold: "gold", .blue: "blue",
         .orange: "orange", .sage: "sage", .lavender: "lavender", .custom: "custom", .none: "none"
     ]
+
+    private static func components(_ color: RGBA) -> [Double] {
+        [color.red, color.green, color.blue]
+    }
+
+    private static func color(_ components: [Double]?) -> RGBA? {
+        guard let components, components.count == 3 else { return nil }
+        return RGBA(red: components[0], green: components[1], blue: components[2])
+    }
 
     private static func folder(_ path: String?) -> URL? {
         guard let path, !path.isEmpty else { return nil }

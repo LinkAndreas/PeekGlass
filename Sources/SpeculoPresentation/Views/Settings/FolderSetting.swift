@@ -33,11 +33,21 @@ struct FolderSetting: View {
             }
         } label: {
             Text(title)
+            if isMissing {
+                Text("\(name(of: folder!)) isn’t available, so captures go to \(name(of: standardURL)).")
+            }
         }
     }
 
     private var standardURL: URL { FileManager.default.urls(for: standard, in: .userDomainMask)[0] }
     private var shown: URL { folder ?? standardURL }
+
+    /// The chosen folder is gone, for example on a drive that was unplugged.
+    private var isMissing: Bool {
+        guard let folder else { return false }
+        var isFolder: ObjCBool = false
+        return !FileManager.default.fileExists(atPath: folder.path, isDirectory: &isFolder) || !isFolder.boolValue
+    }
 
     private func name(of url: URL) -> String {
         FileManager.default.displayName(atPath: url.path)
