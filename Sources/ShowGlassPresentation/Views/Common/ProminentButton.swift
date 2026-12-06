@@ -1,17 +1,13 @@
 import SwiftUI
 
-/// The one main action on a setup or status screen: a large, rounded, tinted button in
-/// Liquid Glass where available, a capsule-shaped prominent button before macOS 26.
+/// The one main action on a setup or status screen: the system's large prominent Liquid Glass
+/// capsule, which brings the native hover glow and press feedback.
 struct ProminentButton: ViewModifier {
     func body(content: Content) -> some View {
-        let styled = content
-            .font(.title3.weight(.semibold))
-            .controlSize(.extraLarge)
+        content
+            .buttonStyle(.glassProminent)
             .buttonBorderShape(.capsule)
-        if #available(macOS 26, *) {
-            styled.buttonStyle(.glassProminent)
-        } else {
-            styled.buttonStyle(.borderedProminent)
-        }
+            .controlSize(.extraLarge)
+            .tint(Brand.accent)
     }
 }

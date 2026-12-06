@@ -33,13 +33,9 @@ enum ResizeEdge: CaseIterable, Identifiable {
     }
 
     var cursor: NSCursor {
-        if #available(macOS 15, *) {
-            return .frameResize(position: position, directions: .all)
-        }
-        return .crosshair
+        .frameResize(position: position, directions: .all)
     }
 
-    @available(macOS 15, *)
     private var position: NSCursor.FrameResizePosition {
         switch self {
         case .topLeft: .topLeft
