@@ -1,26 +1,29 @@
 import SwiftUI
 import SpeculoDomain
 
-/// The Device menu and the Window menu's Devices item.
+/// The Device menu, and the connected devices in the Window menu to bring back a closed one.
 public struct AppCommands: Commands {
     let settings: AppSettings
+    let devices: DevicesViewModel
     @FocusedValue(\.mirror) private var context
     @Environment(\.openWindow) private var openWindow
 
-    public init(settings: AppSettings) {
+    public init(settings: AppSettings, devices: DevicesViewModel) {
         self.settings = settings
+        self.devices = devices
     }
 
     public var body: some Commands {
-        // A mirror window always belongs to a device, so there's nothing "new" to open.
+        // Windows open for devices as they connect, so there's nothing "new" to open.
         CommandGroup(replacing: .newItem) {}
         CommandMenu("Device") {
             MirrorMenuItems(context: context, settings: settings)
         }
         CommandGroup(before: .windowList) {
-            Button("Devices") { openWindow(id: "devices") }
-                .keyboardShortcut("0")
-            Divider()
+            ForEach(devices.devices) { device in
+                Button(device.name) { openWindow(id: "mirror", value: device.id) }
+            }
+            if !devices.devices.isEmpty { Divider() }
         }
     }
 }

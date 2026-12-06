@@ -74,6 +74,8 @@ struct DeviceView: View {
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                             .padding(controlInset)
                             .transition(.opacity)
+                    }
+                    if hovering, mirror.device != nil {
                         HoverControls(mirror: mirror, window: window, settings: settings)
                             .onHover { onControls = $0 }
                             .frame(maxHeight: .infinity, alignment: .bottom)

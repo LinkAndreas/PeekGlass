@@ -1,8 +1,12 @@
 import SwiftUI
 import SpeculoDomain
 
-/// Opens a mirror window whenever a device is newly connected.
-private struct AutoOpenMirrors: ViewModifier {
+/// Gives every newly connected device a window. A window still waiting for a device takes
+/// the first one itself (`adopt`); while such a window exists, the others leave it to it.
+struct AutoOpenMirrors: ViewModifier {
+    /// Set on a window that has no device yet.
+    let adopt: ((MirrorDevice) -> Void)?
+
     @Environment(DevicesViewModel.self) private var manager
     @Environment(\.openWindow) private var openWindow
 
@@ -14,12 +18,11 @@ private struct AutoOpenMirrors: ViewModifier {
 
     private func openNewDevices() {
         guard manager.isAuthorized else { return }
-        for device in manager.devices where manager.claimAutoOpen(device.id) {
+        if adopt == nil, !manager.waitingWindows.isEmpty { return }
+        var devices = manager.claimNewDevices()
+        if let adopt, !devices.isEmpty { adopt(devices.removeFirst()) }
+        for device in devices {
             openWindow(id: "mirror", value: device.id)
         }
     }
-}
-
-extension View {
-    func autoOpenMirrors() -> some View { modifier(AutoOpenMirrors()) }
 }

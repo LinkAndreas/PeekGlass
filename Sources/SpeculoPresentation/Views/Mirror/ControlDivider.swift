@@ -5,7 +5,7 @@ struct ControlDivider: View {
     var body: some View {
         Rectangle()
             .fill(.white.opacity(0.18))
-            .frame(width: 1, height: 16)
+            .frame(width: 1, height: 18)
             .padding(.horizontal, 4)
     }
 }
