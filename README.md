@@ -29,7 +29,25 @@ kills it on the first camera access. Change `CFBundleIdentifier` in `Resources/I
 One job: show your iPhone or iPad on your Mac. The window is the device and nothing else; controls
 appear when the pointer moves over it and fade once it rests. Drag the device to move it, drag a
 corner to resize it, or pick a size (50%, 75%, 100% pixel for pixel, real-world) in the Device
-menu. There is no Settings window.
+menu.
+
+Speculo › Settings… (⌘,) has one topic per tab. Changes apply immediately, and it reopens on the last tab used.
+
+- **General**, how Speculo behaves:
+  - When a device connects: open its window, and bring Speculo to the front.
+  - Windows: keep new windows on top, and quit when the last window is closed.
+  - Sound: play the device's sound on this Mac.
+- **Appearance**, how the device looks on the Mac:
+  - The frame: none, eight finishes like the real devices', or a custom color.
+  - Which side the camera is on when the device is turned sideways.
+  - The full-screen background. One preview shows all three, and follows the pointer over the swatches.
+- **Captures**, how screenshots and recordings look, with a live preview:
+  - Frame: Same as Window, or None.
+  - Background. Padding, drop shadow and aspect ratio appear once a background is chosen.
+- **Saving**, where captures go (the Desktop unless changed, with a reset), copying saved
+  screenshots to the clipboard, the shutter sound.
+
+Per-window choices (size presets, Keep on Top) stay in the Device menu.
 
 | | |
 |---|---|
@@ -37,9 +55,10 @@ menu. There is no Settings window.
 | Hover, top corner | Close ⌘W · Full Screen ⌃⌘F (or double-click the device) |
 | Right-click / Device menu | Everything above, plus Copy Screenshot ⇧⌘C, Frame (Dark · Light · None), Camera on Right in Landscape |
 
-Captures are exactly what the window shows: the framed device on a transparent background, or the
-bare screen with Frame set to None. Screenshots go to the Desktop and the clipboard; recordings
-(HEVC with alpha when framed) go to Movies.
+By default, captures are exactly what the window shows: the framed device on a transparent
+background, or the bare screen with no frame. With a background they become presentation-ready
+images and videos. By default screenshots go to the Desktop and the clipboard and
+recordings (HEVC with alpha when framed) also go to the Desktop; Settings › Saving can send either somewhere else and reset it to the Desktop.
 
 ## Architecture
 
@@ -77,7 +96,7 @@ concrete implementations and wires the object graph. Each mirror window asks it 
 | `ScreenRecording` | `FrameScreenRecorder` | `AVAssetWriter` (HEVC / HEVC-alpha + AAC) |
 | `FileRevealing` | `FinderRevealer` | Finder |
 | `CaptureFeedback` | `SystemSoundFeedback` | System sound |
-| `CaptureDestinations` | `StandardCaptureDestinations` | Desktop and Movies folders |
+| `CaptureDestinations` | `StandardCaptureDestinations` | The Desktop |
 | `PreferencesStore` | `UserDefaultsPreferencesStore` | User defaults |
 
 Presentation adds one port of its own, `CapturePreviewSource`, for the live preview layer.

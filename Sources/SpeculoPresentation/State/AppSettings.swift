@@ -4,7 +4,7 @@ import SpeculoDomain
 /// The user's preferences, observable by the UI and saved on every change.
 @MainActor @Observable
 public final class AppSettings {
-    var prefs: Preferences {
+    public var prefs: Preferences {
         didSet {
             guard prefs != oldValue else { return }
             store.save(prefs)

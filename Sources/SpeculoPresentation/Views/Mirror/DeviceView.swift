@@ -33,7 +33,7 @@ struct DeviceView: View {
 
             ZStack(alignment: .topLeading) {
                 if window.isFullScreen {
-                    Color.black
+                    FullScreenBackground(background: prefs.fullScreenBackground)
                 }
 
                 if prefs.showBezel {

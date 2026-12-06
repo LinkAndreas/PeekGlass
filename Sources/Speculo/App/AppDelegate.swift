@@ -7,7 +7,14 @@ import SpeculoPresentation
 final class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor let composition = AppComposition()
 
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        MainActor.assumeIsolated { composition.settings.prefs.quitWhenLastWindowCloses }
+    }
+
+    /// Clicking the Dock icon with no windows open brings back a window waiting for a device.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        true
+    }
 
     /// Picks up permission changes made in System Settings and devices plugged in meanwhile.
     func applicationDidBecomeActive(_ notification: Notification) {

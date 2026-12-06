@@ -2,17 +2,83 @@ import Foundation
 
 /// Everything the user can choose. Deliberately small.
 public struct Preferences: Equatable, Sendable {
-    public init(frame: FrameStyle = .dark, flipLandscape: Bool = false, playAudio: Bool = true) {
+    public init(frame: FrameStyle = .dark, customFrameColor: RGBA = Preferences.defaultCustomFrameColor,
+                flipLandscape: Bool = false, playAudio: Bool = true,
+                fullScreenBackground: CaptureBackground = .none,
+                openWindowsAutomatically: Bool = true, bringToFrontOnConnect: Bool = true,
+                keepNewWindowsOnTop: Bool = false, quitWhenLastWindowCloses: Bool = true,
+                includeFrameInCaptures: Bool = true, captureStyle: CaptureStyle = CaptureStyle(),
+                screenshotFolder: URL? = nil, recordingFolder: URL? = nil,
+                copyScreenshotWhenSaving: Bool = true, playScreenshotSound: Bool = true) {
         self.frame = frame
+        self.customFrameColor = customFrameColor
         self.flipLandscape = flipLandscape
         self.playAudio = playAudio
+        self.fullScreenBackground = fullScreenBackground
+        self.openWindowsAutomatically = openWindowsAutomatically
+        self.bringToFrontOnConnect = bringToFrontOnConnect
+        self.keepNewWindowsOnTop = keepNewWindowsOnTop
+        self.quitWhenLastWindowCloses = quitWhenLastWindowCloses
+        self.includeFrameInCaptures = includeFrameInCaptures
+        self.captureStyle = captureStyle
+        self.screenshotFolder = screenshotFolder
+        self.recordingFolder = recordingFolder
+        self.copyScreenshotWhenSaving = copyScreenshotWhenSaving
+        self.playScreenshotSound = playScreenshotSound
     }
 
-    public var frame: FrameStyle = .dark
+    // MARK: Mirroring
+
+    public var frame: FrameStyle
+    /// The frame color when `frame` is `.custom`.
+    public var customFrameColor: RGBA
+    public static let defaultCustomFrameColor = RGBA(hex: 0x6B4E9B)
     /// iOS doesn't report which way the device is turned in landscape.
-    public var flipLandscape = false
-    public var playAudio = true
+    public var flipLandscape: Bool
+    public var playAudio: Bool
+    /// Around the device in full screen; `.none` is black.
+    public var fullScreenBackground: CaptureBackground
+
+    // MARK: Windows
+
+    /// Every device that connects gets its own window. Off: only a window waiting for a
+    /// device takes one; others are opened from the Window menu.
+    public var openWindowsAutomatically: Bool
+    /// Speculo comes to the front when a device's window opens for it.
+    public var bringToFrontOnConnect: Bool
+    public var keepNewWindowsOnTop: Bool
+    public var quitWhenLastWindowCloses: Bool
+
+    // MARK: Capture
+
+    /// Off: screenshots and recordings show the bare screen even when the window has a frame.
+    public var includeFrameInCaptures: Bool
+    /// Background, padding, shadow and canvas shape of screenshots and recordings.
+    public var captureStyle: CaptureStyle
+
+    /// Where screenshots are saved; `nil` means the standard place (the Desktop).
+    public var screenshotFolder: URL?
+    /// Where recordings are saved; `nil` means the standard place (the Desktop).
+    public var recordingFolder: URL?
+    /// A saved screenshot is put on the clipboard too.
+    public var copyScreenshotWhenSaving: Bool
+    public var playScreenshotSound: Bool
 
     public var showBezel: Bool { frame != .none }
-    public var bezelColor: RGBA { frame.color ?? .black }
+
+    /// The preferences screenshots and recordings are rendered with.
+    public var forCapture: Preferences {
+        var capture = self
+        if !includeFrameInCaptures { capture.frame = .none }
+        return capture
+    }
+
+    /// Captures keep transparent areas (corners, padding) only without a background.
+    public var capturesHaveTransparency: Bool {
+        let capture = forCapture
+        return capture.captureStyle.isPlain && capture.showBezel
+    }
+    public var bezelColor: RGBA { frameColor ?? .black }
+    /// The frame's color, or `nil` without a frame.
+    public var frameColor: RGBA? { frame == .custom ? customFrameColor : frame.color }
 }

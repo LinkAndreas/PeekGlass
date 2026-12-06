@@ -43,8 +43,10 @@ final class WindowController {
         min(size.width, size.height) * shadowRatio / (1 + 2 * shadowRatio)
     }
 
-    func attach(_ window: NSWindow) {
-        guard self.window !== window else { return }
+    /// Returns whether `window` is newly attached.
+    @discardableResult
+    func attach(_ window: NSWindow) -> Bool {
+        guard self.window !== window else { return false }
         self.window = window
         // Borderless: a titled window draws a hairline border and a hard-edged system
         // shadow around transparent content. `.resizable` keeps it able to become key.
@@ -80,6 +82,7 @@ final class WindowController {
                 }
             }
         }
+        return true
     }
 
     /// Moves the window with the pointer while the device is dragged.

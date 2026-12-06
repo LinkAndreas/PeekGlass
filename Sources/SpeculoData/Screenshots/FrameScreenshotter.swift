@@ -38,7 +38,9 @@ public final class FrameScreenshotter: Screenshotting, @unchecked Sendable {
                 return image
             }
             Task { @MainActor in
-                if case .success(let image) = result { clipboard.copy(image) }
+                if case .success(let image) = result, url == nil || preferences.copyScreenshotWhenSaving {
+                    clipboard.copy(image)
+                }
                 completion(result.map { _ in () })
             }
         }
