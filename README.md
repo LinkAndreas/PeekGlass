@@ -1,7 +1,7 @@
-# Phone Mirror
+# Speculo
 
-A Bezel-style macOS app that mirrors iPhones and iPads over USB inside a realistic device frame,
-with framed screenshots and recordings.
+Your iPhone, on your Mac. Speculo mirrors iPhones and iPads over USB inside a realistic device
+frame, with framed screenshots and recordings.
 
 ## Build & run
 

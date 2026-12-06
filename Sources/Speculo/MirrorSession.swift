@@ -35,11 +35,11 @@ final class MirrorSession {
     @ObservationIgnored private let videoOutput = AVCaptureVideoDataOutput()
     @ObservationIgnored private let audioDataOutput = AVCaptureAudioDataOutput()
     @ObservationIgnored private let audioPreview = AVCaptureAudioPreviewOutput()
-    @ObservationIgnored private let sessionQueue = DispatchQueue(label: "PhoneMirror.session")
+    @ObservationIgnored private let sessionQueue = DispatchQueue(label: "Speculo.session")
     @ObservationIgnored private let frameQueue: DispatchQueue
     @ObservationIgnored private let hub: FrameHub
     /// Screenshots are rendered and encoded here, so the window never stalls on ⌘S.
-    @ObservationIgnored private let captureQueue = DispatchQueue(label: "PhoneMirror.screenshot", qos: .userInitiated)
+    @ObservationIgnored private let captureQueue = DispatchQueue(label: "Speculo.screenshot", qos: .userInitiated)
     @ObservationIgnored private let renderer = FrameRenderer()
     @ObservationIgnored private var watchdog: Timer?
     @ObservationIgnored private var captureDevice: AVCaptureDevice?
@@ -47,7 +47,7 @@ final class MirrorSession {
     @ObservationIgnored private var sessionObservers: [NSObjectProtocol] = []
 
     init() {
-        let queue = DispatchQueue(label: "PhoneMirror.frames", qos: .userInteractive)
+        let queue = DispatchQueue(label: "Speculo.frames", qos: .userInteractive)
         frameQueue = queue
         hub = FrameHub(queue: queue)
         videoOutput.alwaysDiscardsLateVideoFrames = true
