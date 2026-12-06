@@ -13,15 +13,22 @@ struct HoverControls: View {
             HoverButton(symbol: mirror.isRecording ? "stop.fill" : "record.circle",
                         label: mirror.isRecording ? "Stop Recording" : "Start Recording",
                         help: mirror.isRecording ? "Stop Recording  ⌘R" : "Record  ⌘R",
+                        unavailableHelp: "Available once the screen is showing",
                         tint: mirror.isRecording ? .red : .white) {
                 mirror.toggleRecording(prefs: settings.prefs)
             }
             .disabled(!mirror.canCapture && !mirror.isRecording)
 
-            HoverButton(symbol: "camera", label: "Save Screenshot", help: "Screenshot  ⌘S") {
+            HoverButton(symbol: "camera", label: "Save Screenshot",
+                        help: "Screenshot to Desktop  ⌘S · Right-click to copy",
+                        unavailableHelp: "Available once the screen is showing") {
                 mirror.saveScreenshot(prefs: settings.prefs)
             }
             .disabled(!mirror.canCapture)
+            .contextMenu {
+                Button("Save Screenshot") { mirror.saveScreenshot(prefs: settings.prefs) }
+                Button("Copy Screenshot") { mirror.copyScreenshot(prefs: settings.prefs) }
+            }
 
             ControlDivider()
 

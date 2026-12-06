@@ -7,16 +7,17 @@ struct WindowButtons: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            HoverButton(symbol: "xmark", label: "Close", help: "Close  ⌘W", size: 26) {
+            HoverButton(symbol: "xmark", label: "Close", help: "Close  ⌘W") {
                 window.close()
             }
-            HoverButton(symbol: "minus", label: "Minimize", help: "Minimize  ⌘M", size: 26) {
+            HoverButton(symbol: "minus", label: "Minimize", help: "Minimize  ⌘M",
+                        unavailableHelp: "Exit full screen to minimize") {
                 window.minimize()
             }
             .disabled(window.isFullScreen)
             HoverButton(symbol: window.isFullScreen ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right",
                         label: window.isFullScreen ? "Exit Full Screen" : "Enter Full Screen",
-                        help: "Full Screen  ⌃⌘F", size: 26) {
+                        help: "Full Screen  ⌃⌘F") {
                 window.toggleFullScreen()
             }
         }
