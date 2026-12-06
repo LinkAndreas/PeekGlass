@@ -14,8 +14,12 @@ chmod +x build.sh
 ./build.sh
 ```
 
-The first window asks for access, then for a cable. A mirror window opens on its own for each
-connected device.
+Speculo has one kind of window: the device. On first launch it asks for access on its screen,
+then for a cable, and becomes the mirror of the first device that connects. Each further device
+gets its own window; the Window menu lists connected devices to bring back a closed one.
+
+`build.sh` signs with your Apple Development certificate when there is one, so the camera
+permission survives rebuilds (set `SIGN_ID` to choose another identity).
 
 Use the script rather than `swift run`: the app needs a bundle with `Info.plist`, otherwise macOS
 kills it on the first camera access. Change `CFBundleIdentifier` in `Resources/Info.plist`.
@@ -23,7 +27,9 @@ kills it on the first camera access. Change `CFBundleIdentifier` in `Resources/I
 ## Design
 
 One job: show your iPhone or iPad on your Mac. The window is the device and nothing else; controls
-appear only while the pointer is over it. There is no Settings window.
+appear when the pointer moves over it and fade once it rests. Drag the device to move it, drag a
+corner to resize it, or pick a size (50%, 75%, 100% pixel for pixel, real-world) in the Device
+menu. There is no Settings window.
 
 | | |
 |---|---|
@@ -84,8 +90,8 @@ geometry is pure numbers (`DeviceGeometry`, `RoundedRect`); paths and `CGColor`s
 
 **Public surface.** Data exposes only its adapters, their initializers and the port methods they
 implement; helpers such as `FrameHub`, `RecordingJob` and `FrameRenderer` stay internal.
-Presentation exposes only what the app entry point needs: the view models, `DevicesView`,
-`MirrorWindow` and `AppCommands`.
+Presentation exposes only what the app entry point needs: the view models, `MirrorWindow`
+and `AppCommands`.
 
 **Tests.** `swift test` runs the `SpeculoTests` target: the device catalog, `ConnectionMonitor`
 and the stored preferences format.

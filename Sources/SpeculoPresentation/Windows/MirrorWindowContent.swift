@@ -1,10 +1,13 @@
 import SwiftUI
 import SpeculoDomain
 
-/// One device's window, once its session exists. Survives unplugging and resumes when the
-/// device comes back.
+/// A window's content once its view model exists. Without a device it shows the setup steps
+/// and adopts the next device that connects. Survives unplugging and resumes when the device
+/// comes back.
 struct MirrorWindowContent: View {
-    let deviceID: String?
+    @Binding var deviceID: String?
+    /// Identifies this window while it waits for a device.
+    let token: UUID
     let mirror: MirrorViewModel
 
     @Environment(DevicesViewModel.self) private var manager
@@ -14,10 +17,14 @@ struct MirrorWindowContent: View {
     var body: some View {
         DeviceView(mirror: mirror, window: window, settings: settings)
             .ignoresSafeArea()
+            .navigationTitle(mirror.device?.name ?? "Speculo")
             .frame(minWidth: 120, minHeight: 120)
-            .background(WindowAccessor { window.attach($0) })
+            .background(WindowAccessor { attached in
+                window.attach(attached)
+                resize()
+            })
             .focusedSceneValue(\.mirror, MirrorContext(session: mirror, window: window))
-            .autoOpenMirrors()
+            .modifier(AutoOpenMirrors(adopt: deviceID == nil ? adopt : nil))
             .onChange(of: manager.devices, initial: true) { syncConnection() }
             .onChange(of: manager.access) { syncConnection() }
             .onChange(of: mirror.videoSize) { resize() }
@@ -26,9 +33,9 @@ struct MirrorWindowContent: View {
             .onChange(of: settings.prefs.playAudio, initial: true) { _, enabled in
                 mirror.setAudioPlayback(enabled)
             }
-            .onAppear { if let deviceID { manager.setMirroring(deviceID, true) } }
             .onDisappear {
                 mirror.stop()
+                manager.setWaiting(token, false)
                 if let deviceID { manager.setMirroring(deviceID, false) }
             }
             .alert(mirror.errorTitle, isPresented: Binding(
@@ -41,13 +48,21 @@ struct MirrorWindowContent: View {
             }
     }
 
+    /// Becomes the mirror of `device`: the window's value changes to it, so it is found like
+    /// any other device's window.
+    private func adopt(_ device: MirrorDevice) {
+        manager.setWaiting(token, false)
+        manager.setMirroring(device.id, true)
+        deviceID = device.id
+        syncConnection()
+    }
+
     private func syncConnection() {
         guard let deviceID else { return }
         if let device = manager.device(withID: deviceID) {
             let needsStart = mirror.device == nil || mirror.state == .disconnected
             if needsStart, manager.isAuthorized {
                 mirror.start(device)
-                window.setTitle(device.name)
                 resize()
             }
         } else if mirror.device != nil, mirror.state != .disconnected {

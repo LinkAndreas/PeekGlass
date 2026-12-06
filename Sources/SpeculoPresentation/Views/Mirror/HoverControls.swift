@@ -1,7 +1,8 @@
 import SwiftUI
 import SpeculoDomain
 
-/// The four things you do with a mirror: record, capture, listen, keep it in view.
+/// The four things you do with a mirror, in two groups: capture (record, screenshot) and
+/// how the mirror behaves (sound, keep on top).
 struct HoverControls: View {
     let mirror: MirrorViewModel
     let window: WindowController
@@ -12,15 +13,24 @@ struct HoverControls: View {
             HoverButton(symbol: mirror.isRecording ? "stop.fill" : "record.circle",
                         label: mirror.isRecording ? "Stop Recording" : "Start Recording",
                         help: mirror.isRecording ? "Stop Recording  ⌘R" : "Record  ⌘R",
+                        unavailableHelp: "Available once the screen is showing",
                         tint: mirror.isRecording ? .red : .white) {
                 mirror.toggleRecording(prefs: settings.prefs)
             }
             .disabled(!mirror.canCapture && !mirror.isRecording)
 
-            HoverButton(symbol: "camera", label: "Save Screenshot", help: "Screenshot  ⌘S") {
+            HoverButton(symbol: "camera", label: "Save Screenshot",
+                        help: "Screenshot to Desktop  ⌘S · Right-click to copy",
+                        unavailableHelp: "Available once the screen is showing") {
                 mirror.saveScreenshot(prefs: settings.prefs)
             }
             .disabled(!mirror.canCapture)
+            .contextMenu {
+                Button("Save Screenshot") { mirror.saveScreenshot(prefs: settings.prefs) }
+                Button("Copy Screenshot") { mirror.copyScreenshot(prefs: settings.prefs) }
+            }
+
+            ControlDivider()
 
             HoverButton(symbol: settings.prefs.playAudio ? "speaker.wave.2.fill" : "speaker.slash.fill",
                         label: settings.prefs.playAudio ? "Mute" : "Unmute",
@@ -34,9 +44,6 @@ struct HoverControls: View {
                 window.togglePin()
             }
         }
-        .padding(4)
-        // A plain translucent fill: a material would re-blur the live video on every frame.
-        .background(Capsule().fill(.black.opacity(0.55)))
-        .overlay(Capsule().strokeBorder(.white.opacity(0.12), lineWidth: 0.5))
+        .modifier(ControlCapsule())
     }
 }

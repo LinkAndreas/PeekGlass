@@ -12,8 +12,7 @@ struct StatusOverlay: View {
         case .live:
             Color.clear.allowsHitTesting(false)
         case .idle:
-            StatusMessage(symbol: "cable.connector", title: "Waiting for Device",
-                          detail: "Connect it with a cable.")
+            SetupScreen()
         case .connecting:
             StatusMessage(symbol: nil, title: "Unlock \(deviceName ?? "Your Device")",
                           detail: "Tap Trust if asked.")

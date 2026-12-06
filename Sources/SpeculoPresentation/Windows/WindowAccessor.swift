@@ -1,18 +1,13 @@
 import AppKit
 import SwiftUI
-import SpeculoDomain
 
-/// Hands the hosting NSWindow to a closure.
+/// Hands the hosting NSWindow to a closure, outside of layout.
 struct WindowAccessor: NSViewRepresentable {
     let onWindow: (NSWindow) -> Void
 
-    func makeNSView(context: Context) -> NSView {
-        let view = NSView()
-        DispatchQueue.main.async { if let window = view.window { onWindow(window) } }
-        return view
+    func makeNSView(context: Context) -> WindowObservingView {
+        WindowObservingView(onWindow: onWindow)
     }
 
-    func updateNSView(_ view: NSView, context: Context) {
-        if let window = view.window { onWindow(window) }
-    }
+    func updateNSView(_ view: WindowObservingView, context: Context) {}
 }

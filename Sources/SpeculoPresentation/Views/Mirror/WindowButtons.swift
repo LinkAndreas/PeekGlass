@@ -1,23 +1,26 @@
 import SwiftUI
-import SpeculoDomain
 
-/// Close and full screen in the screen's top corner, like Picture in Picture.
+/// Close, minimize and full screen, in the order of the macOS window buttons, grouped in
+/// one capsule that matches the controls at the bottom.
 struct WindowButtons: View {
     let window: WindowController
 
     var body: some View {
-        HStack(spacing: 6) {
-            HoverButton(symbol: "xmark", label: "Close", help: "Close  ⌘W", size: 24) {
+        HStack(spacing: 0) {
+            HoverButton(symbol: "xmark", label: "Close", help: "Close  ⌘W") {
                 window.close()
             }
-            .background(Circle().fill(.black.opacity(0.55)))
-
+            HoverButton(symbol: "minus", label: "Minimize", help: "Minimize  ⌘M",
+                        unavailableHelp: "Exit full screen to minimize") {
+                window.minimize()
+            }
+            .disabled(window.isFullScreen)
             HoverButton(symbol: window.isFullScreen ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right",
                         label: window.isFullScreen ? "Exit Full Screen" : "Enter Full Screen",
-                        help: "Full Screen  ⌃⌘F", size: 24) {
+                        help: "Full Screen  ⌃⌘F") {
                 window.toggleFullScreen()
             }
-            .background(Circle().fill(.black.opacity(0.55)))
         }
+        .modifier(ControlCapsule())
     }
 }

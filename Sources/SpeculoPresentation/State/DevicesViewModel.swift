@@ -1,3 +1,4 @@
+import Foundation
 import Observation
 import SpeculoDomain
 
@@ -8,6 +9,8 @@ public final class DevicesViewModel {
     private(set) var devices: [MirrorDevice] = []
     /// Devices that currently have a mirror window.
     private(set) var mirroring: Set<String> = []
+    /// Windows that have no device yet and take the next one that connects.
+    private(set) var waitingWindows: Set<UUID> = []
     private(set) var access: CaptureAccess
 
     @ObservationIgnored private let discovery: DeviceDiscovery
@@ -45,8 +48,13 @@ public final class DevicesViewModel {
         if active { mirroring.insert(id) } else { mirroring.remove(id) }
     }
 
-    /// True once per connection, so only one window opens a mirror for a newly plugged device.
-    func claimAutoOpen(_ id: String) -> Bool {
-        autoOpened.insert(id).inserted
+    func setWaiting(_ window: UUID, _ waiting: Bool) {
+        if waiting { waitingWindows.insert(window) } else { waitingWindows.remove(window) }
+    }
+
+    /// Connected devices without a window that haven't had one opened since they connected.
+    /// Each is returned once per connection, so a window closed on purpose stays closed.
+    func claimNewDevices() -> [MirrorDevice] {
+        devices.filter { !mirroring.contains($0.id) && autoOpened.insert($0.id).inserted }
     }
 }

@@ -36,7 +36,7 @@ public final class MirrorViewModel: RecordingStoppable {
     private(set) var state: MirrorState = .idle
     private(set) var device: MirrorDevice?
     /// Pixel size of incoming frames; changes when the device rotates or unfolds.
-    private(set) var videoSize = CGSize(width: 1179, height: 2556)
+    private(set) var videoSize = DeviceKind.phone.placeholderPixels
     private(set) var recordingStartedAt: Date?
     /// Bumped on every screenshot so the view can flash.
     private(set) var flashCount = 0
@@ -65,6 +65,9 @@ public final class MirrorViewModel: RecordingStoppable {
 
     func start(_ device: MirrorDevice) {
         stopCapture()
+        if self.device?.id != device.id {
+            videoSize = DeviceKind(guessingFrom: device.name).placeholderPixels
+        }
         self.device = device
         monitor.didRestart(at: Date())
         state = .connecting

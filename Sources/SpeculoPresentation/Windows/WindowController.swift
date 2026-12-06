@@ -9,6 +9,8 @@ import SpeculoShared
 final class WindowController {
     private(set) var isPinned = false
     private(set) var isFullScreen = false
+    /// The size preset the window was last set to; cleared when it is resized by hand.
+    private(set) var sizePreset: SizePreset?
 
     @ObservationIgnored private weak var window: NSWindow?
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
@@ -16,6 +18,15 @@ final class WindowController {
     /// The device's real-world size at the last resize, to keep its scale when the display changes.
     @ObservationIgnored private var lastPhysical: CGSize?
     @ObservationIgnored private var lastDevice: ResolvedDisplay?
+    /// The window frame and pointer location when the current resize drag began.
+    @ObservationIgnored private var resizeStart: (frame: NSRect, mouse: NSPoint)?
+    /// The window origin and pointer location when the current move drag began.
+    @ObservationIgnored private var moveStart: (origin: NSPoint, mouse: NSPoint)?
+    /// What the window currently shows, for the size presets.
+    @ObservationIgnored private var shown: (layout: DeviceLayout, bezel: Bool)?
+
+    /// The smallest long edge a window can be resized to.
+    static let minimumLongEdge: CGFloat = 180
 
     /// Transparent margin around the device, relative to its short side, where the
     /// window draws its own soft shadow.
@@ -43,8 +54,11 @@ final class WindowController {
         window.backgroundColor = .clear
         window.hasShadow = false
         // A borderless window hosting SwiftUI content doesn't move by its background;
-        // dragging is started explicitly from a SwiftUI gesture (see `beginDrag`).
+        // a SwiftUI drag gesture moves it instead (see `move()`).
         window.isMovableByWindowBackground = false
+        // Mirror windows are reopened for connected devices at launch; restoring them
+        // as well brings back windows without their device.
+        window.isRestorable = false
         window.tabbingMode = .disallowed
         window.collectionBehavior.insert(.fullScreenPrimary)
         window.contentView?.wantsLayer = true
@@ -68,16 +82,17 @@ final class WindowController {
         }
     }
 
-    /// Hands the mouse drag in progress to the window server, which then moves the window.
-    func beginDrag() {
-        guard let window, !isFullScreen, let event = NSApp.currentEvent,
-              event.type == .leftMouseDragged || event.type == .leftMouseDown,
-              event.window === window else { return }
-        window.performDrag(with: event)
+    /// Moves the window with the pointer while the device is dragged.
+    func move() {
+        guard let window, !isFullScreen else { return }
+        let mouse = pointerLocation(in: window)
+        if moveStart == nil { moveStart = (window.frame.origin, mouse) }
+        guard let (origin, start) = moveStart else { return }
+        window.setFrameOrigin(NSPoint(x: origin.x + mouse.x - start.x, y: origin.y + mouse.y - start.y))
     }
 
-    func setTitle(_ title: String) {
-        window?.title = title
+    func endMove() {
+        moveStart = nil
     }
 
     /// Locks the aspect ratio and keeps the device at the same real-world scale, so rotating
@@ -86,8 +101,11 @@ final class WindowController {
         guard let window, !isFullScreen else { return }
         let device = layout.contentSize(bezel: prefs.showBezel)
         guard device.width > 0, device.height > 0 else { return }
+        // Nothing changed: recomputing from the window's rounded frame would only creep.
+        if let shown, shown.layout == layout, shown.bezel == prefs.showBezel { return }
         let content = Self.windowSize(for: device)
         window.contentAspectRatio = content
+        shown = (layout, prefs.showBezel)
 
         let physical = Self.windowSize(for: layout.physicalSize(bezel: prefs.showBezel))
         let target: CGSize
@@ -98,6 +116,7 @@ final class WindowController {
             let pointsPerInch = window.frame.width / lastPhysical.width
             target = CGSize(width: physical.width * pointsPerInch, height: physical.height * pointsPerInch)
         } else {
+            sizePreset = nil
             let longEdge = max(window.frame.width, window.frame.height)
             target = content.width >= content.height
                 ? CGSize(width: longEdge, height: longEdge * content.height / content.width)
@@ -108,6 +127,80 @@ final class WindowController {
                               height: physical.height * fitted.height / target.height)
         lastDevice = layout.device
         setSize(fitted, of: window)
+    }
+
+    /// Follows the pointer while a corner is dragged, keeping the aspect ratio. The opposite
+    /// corner stays put.
+    func resize(dragging edge: ResizeEdge) {
+        guard let window, !isFullScreen else { return }
+        let mouse = pointerLocation(in: window)
+        if resizeStart == nil { resizeStart = (window.frame, mouse) }
+        sizePreset = nil
+        guard let (start, origin) = resizeStart, start.width > 0, start.height > 0 else { return }
+
+        // Screen coordinates grow upwards, so dragging the top edge up grows the window.
+        let dx = (mouse.x - origin.x) * CGFloat(edge.horizontal)
+        let dy = (origin.y - mouse.y) * CGFloat(edge.vertical)
+        var scale = max((start.width + dx) / start.width, (start.height + dy) / start.height)
+
+        let longEdge = max(start.width, start.height)
+        scale = max(scale, Self.minimumLongEdge / longEdge)
+        if let visible = window.screen?.visibleFrame {
+            scale = min(scale, visible.width / start.width, visible.height / start.height)
+        }
+        let size = CGSize(width: start.width * scale, height: start.height * scale)
+
+        let x = edge.horizontal > 0 ? start.minX : start.maxX - size.width
+        let y = edge.vertical < 0 ? start.minY : start.maxY - size.height
+        window.setFrame(NSRect(origin: CGPoint(x: x, y: y), size: size), display: true)
+    }
+
+    /// Sizes the window to `preset`, or as close as the screen allows.
+    func apply(_ preset: SizePreset) {
+        guard let window, !isFullScreen, let shown, let screen = window.screen else { return }
+        let device: CGSize
+        if let scale = preset.pixelScale {
+            let pixels = shown.layout.contentSize(bezel: shown.bezel)
+            let factor = scale / screen.backingScaleFactor
+            device = CGSize(width: pixels.width * factor, height: pixels.height * factor)
+        } else {
+            let inches = shown.layout.physicalSize(bezel: shown.bezel)
+            let pointsPerInch = Self.pointsPerInch(of: screen)
+            device = CGSize(width: inches.width * pointsPerInch, height: inches.height * pointsPerInch)
+        }
+        let target = Self.windowSize(for: device)
+        let fitted = clampToScreen(target, window: window)
+        let physical = Self.windowSize(for: shown.layout.physicalSize(bezel: shown.bezel))
+        lastPhysical = CGSize(width: physical.width * fitted.width / target.width,
+                              height: physical.height * fitted.height / target.height)
+        lastDevice = shown.layout.device
+        sizePreset = preset
+        setSize(fitted, of: window)
+    }
+
+    /// Points per real-world inch on `screen`, from the size the display reports.
+    private static func pointsPerInch(of screen: NSScreen) -> CGFloat {
+        let key = NSDeviceDescriptionKey("NSScreenNumber")
+        guard let id = screen.deviceDescription[key] as? CGDirectDisplayID else { return 110 }
+        let millimetres = CGDisplayScreenSize(id).width
+        guard millimetres > 0 else { return 110 }
+        return screen.frame.width / (millimetres / 25.4)
+    }
+
+    /// Where the drag event being handled happened, in screen coordinates. Taken from the event
+    /// rather than the current pointer so it stays right while the window moves under it.
+    private func pointerLocation(in window: NSWindow) -> NSPoint {
+        guard let event = NSApp.currentEvent, event.window === window,
+              [.leftMouseDown, .leftMouseDragged, .leftMouseUp].contains(event.type),
+              let location = event.cgEvent?.location,
+              let primary = NSScreen.screens.first
+        else { return NSEvent.mouseLocation }
+        // Quartz event coordinates start at the top left of the main display.
+        return NSPoint(x: location.x, y: primary.frame.maxY - location.y)
+    }
+
+    func endResize() {
+        resizeStart = nil
     }
 
     func togglePin() {
