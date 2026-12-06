@@ -20,7 +20,8 @@ struct MirrorWindowContent: View {
             .navigationTitle(mirror.device?.name ?? "Speculo")
             .frame(minWidth: 120, minHeight: 120)
             .background(WindowAccessor { attached in
-                window.attach(attached)
+                let isNew = window.attach(attached)
+                if isNew, settings.prefs.keepNewWindowsOnTop, !window.isPinned { window.togglePin() }
                 resize()
             })
             .focusedSceneValue(\.mirror, MirrorContext(session: mirror, window: window))

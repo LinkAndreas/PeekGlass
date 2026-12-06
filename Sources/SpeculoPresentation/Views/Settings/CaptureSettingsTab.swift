@@ -1,0 +1,23 @@
+import SwiftUI
+
+/// Where screenshots and recordings go, and what happens when one is taken.
+struct CaptureSettingsTab: View {
+    let settings: AppSettings
+
+    var body: some View {
+        @Bindable var settings = settings
+        Form {
+            Section("Screenshots") {
+                FolderSetting(title: "Save to", folder: $settings.prefs.screenshotFolder,
+                              standard: .desktopDirectory)
+                Toggle("Also copy to the clipboard", isOn: $settings.prefs.copyScreenshotWhenSaving)
+                Toggle("Play a sound", isOn: $settings.prefs.playScreenshotSound)
+            }
+            Section("Recordings") {
+                FolderSetting(title: "Save to", folder: $settings.prefs.recordingFolder,
+                              standard: .moviesDirectory)
+            }
+        }
+        .formStyle(.grouped)
+    }
+}

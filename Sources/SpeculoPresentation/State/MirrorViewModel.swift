@@ -123,9 +123,9 @@ public final class MirrorViewModel: RecordingStoppable {
 
     // MARK: Screenshots
 
-    /// Full-resolution PNG to the Desktop and the clipboard.
+    /// Full-resolution PNG to the chosen folder (the Desktop unless changed in Settings).
     func saveScreenshot(prefs: Preferences) {
-        let url = services.destinations.screenshots
+        let url = (prefs.screenshotFolder ?? services.destinations.screenshots)
             .appendingPathComponent("\(services.naming.stem(deviceName: device?.name)).png")
         capture(prefs: prefs, saveTo: url)
     }
@@ -141,14 +141,15 @@ public final class MirrorViewModel: RecordingStoppable {
             case .failure(let error):
                 report("Couldn’t Save Screenshot", error.localizedDescription)
             case .success where url != nil:
-                show(SavedNotice(text: "Saved to \(folderName(of: url!))", url: url))
+                let copied = prefs.copyScreenshotWhenSaving ? " and copied" : ""
+                show(SavedNotice(text: "Saved to \(folderName(of: url!))\(copied)", url: url))
             case .success:
                 show(SavedNotice(text: "Copied", url: nil))
             }
         }
         guard started else { return }
         flashCount += 1
-        services.feedback.play()
+        if prefs.playScreenshotSound { services.feedback.play() }
     }
 
     func revealNotice() {
@@ -164,7 +165,7 @@ public final class MirrorViewModel: RecordingStoppable {
 
     private func startRecording(prefs: Preferences) {
         guard canCapture else { return }
-        let url = services.destinations.recordings
+        let url = (prefs.recordingFolder ?? services.destinations.recordings)
             .appendingPathComponent("\(services.naming.stem(deviceName: device?.name)).mov")
         do {
             try services.recorder.start(to: url, pictureSize: videoSize, preferences: prefs)

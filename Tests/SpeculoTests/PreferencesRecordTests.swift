@@ -7,7 +7,11 @@ import SpeculoDomain
 struct PreferencesRecordTests {
     @Test(arguments: [FrameStyle.dark, .light, .none])
     func roundTrips(_ frame: FrameStyle) throws {
-        let preferences = Preferences(frame: frame, flipLandscape: true, playAudio: false)
+        let preferences = Preferences(frame: frame, flipLandscape: true, playAudio: false,
+                                      openWindowsAutomatically: false, keepNewWindowsOnTop: true,
+                                      screenshotFolder: URL(fileURLWithPath: "/tmp/Shots", isDirectory: true),
+                                      recordingFolder: URL(fileURLWithPath: "/tmp/Movies", isDirectory: true),
+                                      copyScreenshotWhenSaving: false, playScreenshotSound: false)
         let data = try JSONEncoder().encode(PreferencesRecord(preferences))
         #expect(try JSONDecoder().decode(PreferencesRecord.self, from: data).preferences == preferences)
     }
@@ -21,5 +25,12 @@ struct PreferencesRecordTests {
     @Test func missingAndUnknownValuesFallBackToDefaults() throws {
         let json = Data(#"{"frame":"titanium"}"#.utf8)
         #expect(try JSONDecoder().decode(PreferencesRecord.self, from: json).preferences == Preferences())
+    }
+
+    /// Preferences saved before the Settings window existed keep their values and get the new defaults.
+    @Test func earlierFormatLoadsWithNewDefaults() throws {
+        let json = Data(#"{"frame":"none","flipLandscape":true,"playAudio":false}"#.utf8)
+        let loaded = try JSONDecoder().decode(PreferencesRecord.self, from: json).preferences
+        #expect(loaded == Preferences(frame: .none, flipLandscape: true, playAudio: false))
     }
 }

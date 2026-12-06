@@ -20,5 +20,10 @@ struct SpeculoApp: App {
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 320, height: 660)
         .commands { AppCommands(settings: app.settings, devices: app.devices) }
+
+        // Adds Speculo › Settings… (⌘,) and opens a standard settings window.
+        Settings {
+            SettingsView(settings: app.settings)
+        }
     }
 }

@@ -8,6 +8,7 @@ struct AutoOpenMirrors: ViewModifier {
     let adopt: ((MirrorDevice) -> Void)?
 
     @Environment(DevicesViewModel.self) private var manager
+    @Environment(AppSettings.self) private var settings
     @Environment(\.openWindow) private var openWindow
 
     func body(content: Content) -> some View {
@@ -21,6 +22,8 @@ struct AutoOpenMirrors: ViewModifier {
         if adopt == nil, !manager.waitingWindows.isEmpty { return }
         var devices = manager.claimNewDevices()
         if let adopt, !devices.isEmpty { adopt(devices.removeFirst()) }
+        // Unclaimed devices stay listed in the Window menu.
+        guard settings.prefs.openWindowsAutomatically else { return }
         for device in devices {
             openWindow(id: "mirror", value: device.id)
         }

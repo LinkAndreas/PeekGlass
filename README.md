@@ -29,7 +29,13 @@ kills it on the first camera access. Change `CFBundleIdentifier` in `Resources/I
 One job: show your iPhone or iPad on your Mac. The window is the device and nothing else; controls
 appear when the pointer moves over it and fade once it rests. Drag the device to move it, drag a
 corner to resize it, or pick a size (50%, 75%, 100% pixel for pixel, real-world) in the Device
-menu. There is no Settings window.
+menu.
+
+Speculo › Settings… (⌘,) has three tabs:
+
+- **General:** whether each device gets a window when it connects, and whether new windows stay on top.
+- **Mirroring:** the frame, landscape camera side and device sound.
+- **Capture:** where screenshots and recordings are saved, whether a saved screenshot is also copied, and the shutter sound.
 
 | | |
 |---|---|
@@ -38,8 +44,8 @@ menu. There is no Settings window.
 | Right-click / Device menu | Everything above, plus Copy Screenshot ⇧⌘C, Frame (Dark · Light · None), Camera on Right in Landscape |
 
 Captures are exactly what the window shows: the framed device on a transparent background, or the
-bare screen with Frame set to None. Screenshots go to the Desktop and the clipboard; recordings
-(HEVC with alpha when framed) go to Movies.
+bare screen with Frame set to None. By default screenshots go to the Desktop and the clipboard and
+recordings (HEVC with alpha when framed) go to Movies; both folders can be changed in Settings.
 
 ## Architecture
 
