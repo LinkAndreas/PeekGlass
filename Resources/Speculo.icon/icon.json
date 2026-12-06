@@ -3,8 +3,16 @@
     {
       "layers": [
         {
-          "image-name": "iphone.svg",
-          "name": "iPhone"
+          "name": "iPhone",
+          "image-name-specializations": [
+            {
+              "value": "iphone.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "iphone-tinted.svg"
+            }
+          ]
         }
       ],
       "name": "iPhone",
@@ -21,8 +29,16 @@
     {
       "layers": [
         {
-          "image-name": "window.svg",
-          "name": "Mac Window"
+          "name": "Mac Window",
+          "image-name-specializations": [
+            {
+              "value": "window.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "window-tinted.svg"
+            }
+          ]
         }
       ],
       "name": "Mac Window",
@@ -46,6 +62,10 @@
             {
               "appearance": "dark",
               "value": "background-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "background-tinted.svg"
             }
           ],
           "name": "Background"
