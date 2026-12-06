@@ -1,7 +1,11 @@
 import SwiftUI
 import SpeculoDomain
 
-/// The Device menu, and the connected devices in the Window menu to bring back a closed one.
+/// The menu bar, trimmed to what a mirroring app needs:
+/// - Device: captures and sound.
+/// - View: frame, sizes, full screen.
+/// - Window: minimise, Keep on Top, and connected devices without a window.
+/// There's no text to edit and no help book, so Edit and Help are gone (see AppDelegate).
 public struct AppCommands: Commands {
     let settings: AppSettings
     let devices: DevicesViewModel
@@ -14,16 +18,46 @@ public struct AppCommands: Commands {
     }
 
     public var body: some Commands {
-        // Windows open for devices as they connect, so there's nothing "new" to open.
+        // Windows open for devices as they connect, so there's nothing "new" to open,
+        // print or edit.
         CommandGroup(replacing: .newItem) {}
+        CommandGroup(replacing: .importExport) {}
+        CommandGroup(replacing: .printItem) {}
+        CommandGroup(replacing: .undoRedo) {}
+        CommandGroup(replacing: .pasteboard) {}
+        CommandGroup(replacing: .textEditing) {}
+        CommandGroup(replacing: .help) {}
+
         CommandMenu("Device") {
-            MirrorMenuItems(context: context, settings: settings)
+            CaptureMenuItems(context: context, settings: settings)
+            Divider()
+            SoundToggle(settings: settings)
         }
+
+        CommandGroup(replacing: .sidebar) {}
+        CommandGroup(replacing: .toolbar) {
+            FrameMenu(settings: settings)
+            Divider()
+            SizeMenuItems(context: context)
+            Divider()
+            FullScreenButton(context: context)
+        }
+
+        // Zoom fights the locked aspect ratio, so only Minimise stays.
+        CommandGroup(replacing: .windowSize) {
+            Button("Minimize") { NSApp.keyWindow?.miniaturize(nil) }
+                .keyboardShortcut("m")
+                .disabled(context == nil)
+            KeepOnTopToggle(context: context)
+        }
+
+        // Open windows are already in the window list; offer only devices without one.
         CommandGroup(before: .windowList) {
-            ForEach(devices.devices) { device in
-                Button(device.name) { openWindow(id: "mirror", value: device.id) }
+            let closed = devices.devices.filter { !devices.mirroring.contains($0.id) }
+            ForEach(closed) { device in
+                Button("Open \(device.name)") { openWindow(id: "mirror", value: device.id) }
             }
-            if !devices.devices.isEmpty { Divider() }
+            if !closed.isEmpty { Divider() }
         }
     }
 }
