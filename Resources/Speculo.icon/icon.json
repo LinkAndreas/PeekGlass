@@ -1,89 +1,65 @@
 {
-  "groups": [
-    {
-      "layers": [
+    "groups": [
         {
-          "name": "iPhone",
-          "image-name-specializations": [
-            {
-              "value": "iphone.svg"
+            "name": "phone",
+            "layers": [
+                {
+                    "name": "phone",
+                    "image-name": "phone.svg"
+                }
+            ],
+            "shadow": {
+                "kind": "layer-color",
+                "opacity": 0.5
             },
-            {
-              "appearance": "tinted",
-              "value": "iphone-tinted.svg"
+            "specular": true,
+            "translucency": {
+                "enabled": true,
+                "value": 0.25
             }
-          ]
-        }
-      ],
-      "name": "iPhone",
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.6
-      },
-      "specular": true,
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "layers": [
+        },
         {
-          "name": "Mac Window",
-          "image-name-specializations": [
-            {
-              "value": "window.svg"
+            "name": "display",
+            "layers": [
+                {
+                    "name": "display",
+                    "image-name": "display.svg"
+                }
+            ],
+            "shadow": {
+                "kind": "layer-color",
+                "opacity": 0.5
             },
-            {
-              "appearance": "tinted",
-              "value": "window-tinted.svg"
+            "specular": true,
+            "translucency": {
+                "enabled": true,
+                "value": 0.25
             }
-          ]
-        }
-      ],
-      "name": "Mac Window",
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.4
-      },
-      "specular": true,
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "layers": [
+        },
         {
-          "image-name-specializations": [
-            {
-              "value": "background.svg"
+            "name": "bg",
+            "layers": [
+                {
+                    "name": "bg",
+                    "image-name-specializations": [
+                        {
+                            "value": "bg.svg"
+                        },
+                        {
+                            "appearance": "dark",
+                            "value": "bg-dark.svg"
+                        }
+                    ]
+                }
+            ],
+            "shadow": {
+                "kind": "none",
+                "opacity": 0.5
             },
-            {
-              "appearance": "dark",
-              "value": "background-dark.svg"
-            },
-            {
-              "appearance": "tinted",
-              "value": "background-tinted.svg"
-            }
-          ],
-          "name": "Background"
+            "specular": false
         }
-      ],
-      "name": "Background",
-      "shadow": {
-        "kind": "none",
-        "opacity": 0.5
-      },
-      "specular": false,
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
+    ],
+    "supported-platforms": {
+        "squares": "shared"
     }
-  ],
-  "supported-platforms": {
-    "squares": "shared"
-  }
 }
