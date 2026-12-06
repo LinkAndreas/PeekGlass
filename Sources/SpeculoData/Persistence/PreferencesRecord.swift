@@ -19,11 +19,6 @@ struct PreferencesRecord: Codable {
     var copyScreenshotWhenSaving: Bool?
     var playScreenshotSound: Bool?
     var captureStyle: CaptureStyleRecord?
-    /// Stored under its first name, from when the only choice was a clean status bar.
-    var cleanStatusBar: Bool?
-    /// The time, as stored before `statusBar` existed.
-    var statusBarTime: String?
-    var statusBar: StatusBarRecord?
 
     /// Each value is read on its own, so one that can't be read (an older or newer format)
     /// falls back to its default instead of discarding every preference.
@@ -44,9 +39,6 @@ struct PreferencesRecord: Codable {
         copyScreenshotWhenSaving = container.lenient(Bool.self, forKey: .copyScreenshotWhenSaving)
         playScreenshotSound = container.lenient(Bool.self, forKey: .playScreenshotSound)
         captureStyle = container.lenient(CaptureStyleRecord.self, forKey: .captureStyle)
-        cleanStatusBar = container.lenient(Bool.self, forKey: .cleanStatusBar)
-        statusBarTime = container.lenient(String.self, forKey: .statusBarTime)
-        statusBar = container.lenient(StatusBarRecord.self, forKey: .statusBar)
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -65,9 +57,6 @@ struct PreferencesRecord: Codable {
         case copyScreenshotWhenSaving
         case playScreenshotSound
         case captureStyle
-        case cleanStatusBar
-        case statusBarTime
-        case statusBar
     }
 
     init(_ preferences: Preferences) {
@@ -87,8 +76,6 @@ struct PreferencesRecord: Codable {
         copyScreenshotWhenSaving = preferences.copyScreenshotWhenSaving
         playScreenshotSound = preferences.playScreenshotSound
         captureStyle = CaptureStyleRecord(preferences.captureStyle)
-        cleanStatusBar = preferences.overridesStatusBar
-        statusBar = StatusBarRecord(preferences.statusBar)
     }
 
     /// Missing or unknown values fall back to the defaults.
@@ -111,12 +98,6 @@ struct PreferencesRecord: Codable {
         if let copyScreenshotWhenSaving { preferences.copyScreenshotWhenSaving = copyScreenshotWhenSaving }
         if let playScreenshotSound { preferences.playScreenshotSound = playScreenshotSound }
         if let captureStyle { preferences.captureStyle = captureStyle.style }
-        if let cleanStatusBar { preferences.overridesStatusBar = cleanStatusBar }
-        if let statusBar {
-            preferences.statusBar = statusBar.statusBar
-        } else if let statusBarTime, !statusBarTime.isEmpty {
-            preferences.statusBar.time = statusBarTime
-        }
         return preferences
     }
 

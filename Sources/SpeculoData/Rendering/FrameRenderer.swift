@@ -14,7 +14,6 @@ import SpeculoShared
 /// Not thread-safe: use one instance per queue.
 final class FrameRenderer: @unchecked Sendable {
     let context = CIContext(options: [.cacheIntermediates: false])
-    let statusBar = StatusBarPainter()
     static let colorSpace = CGColorSpace(name: CGColorSpace.sRGB)!
 
     private struct Key: Equatable {
@@ -57,13 +56,6 @@ final class FrameRenderer: @unchecked Sendable {
             kCIInputMaskImageKey: mask
         ])
         return overlay.composited(over: blended).cropped(to: canvasRect)
-    }
-
-    /// The device's picture as captures use it: with the custom status bar if one is chosen.
-    func screen(_ buffer: CVPixelBuffer, layout: DeviceLayout, prefs: Preferences) -> CIImage {
-        let screen = CIImage(cvPixelBuffer: buffer)
-        guard prefs.overridesStatusBar else { return screen }
-        return statusBar.paint(prefs.statusBar, over: screen, buffer: buffer, layout: layout)
     }
 
     func cgImage(_ image: CIImage, size: CGSize) -> CGImage? {

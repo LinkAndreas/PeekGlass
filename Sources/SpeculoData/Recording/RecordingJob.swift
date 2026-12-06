@@ -18,7 +18,7 @@ final class RecordingJob: @unchecked Sendable {
     func appendVideo(_ buffer: CVPixelBuffer, at time: CMTime) {
         let size = CGSize(width: CVPixelBufferGetWidth(buffer), height: CVPixelBufferGetHeight(buffer))
         let layout = DeviceLayout(screenPixels: size, flip: prefs.flipLandscape)
-        let screen = renderer.screen(buffer, layout: layout, prefs: prefs)
+        let screen = CIImage(cvPixelBuffer: buffer)
         let image = renderer.render(screen: screen, layout: layout, prefs: prefs, canvas: canvas)
         let bounds = CGRect(origin: .zero, size: canvas)
         writer.appendVideo(at: time) { output in

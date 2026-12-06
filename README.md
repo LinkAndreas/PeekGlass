@@ -44,10 +44,6 @@ Speculo › Settings… (⌘,) has one topic per tab. Changes apply immediately,
 - **Captures**, how screenshots and recordings look, with a live preview:
   - Frame: Same as Window, or None.
   - Background. Padding, shadow and canvas shape appear once a background is chosen.
-- **Status Bar**, the status bar in captures, with a live preview: As on Device, or Custom,
-  with the time, airplane mode, cellular signal, network (Wi‑Fi, 5G, LTE, 4G, 3G, none),
-  Wi‑Fi signal, battery level, charging and the battery percentage. The window always shows
-  the device's own.
 - **Saving**, where captures go (the Desktop unless changed, with a reset), copying saved
   screenshots to the clipboard, the shutter sound.
 

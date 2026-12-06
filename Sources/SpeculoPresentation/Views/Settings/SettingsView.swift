@@ -21,9 +21,6 @@ public struct SettingsView: View {
             CapturesSettingsTab(settings: settings)
                 .tabItem { Label("Captures", systemImage: "camera") }
                 .tag(SettingsTab.captures)
-            StatusBarSettingsTab(settings: settings)
-                .tabItem { Label("Status Bar", systemImage: "cellularbars") }
-                .tag(SettingsTab.statusBar)
             SavingSettingsTab(settings: settings)
                 .tabItem { Label("Saving", systemImage: "folder") }
                 .tag(SettingsTab.saving)

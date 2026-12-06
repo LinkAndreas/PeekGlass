@@ -12,10 +12,6 @@ struct PreferencesRecordTests {
                                       openWindowsAutomatically: false, bringToFrontOnConnect: false,
                                       keepNewWindowsOnTop: true, quitWhenLastWindowCloses: false,
                                       includeFrameInCaptures: false, captureStyle: CaptureStyle(background: .gradient(.mint)),
-                                      overridesStatusBar: true,
-                                      statusBar: StatusBarOverride(time: "10:09", airplaneMode: true, cellularBars: 2,
-                                                                   network: .lte, wifiBars: 1, batteryLevel: 37,
-                                                                   charging: true, showsBatteryPercentage: true),
                                       screenshotFolder: URL(fileURLWithPath: "/tmp/Shots", isDirectory: true),
                                       recordingFolder: URL(fileURLWithPath: "/tmp/Movies", isDirectory: true),
                                       copyScreenshotWhenSaving: false, playScreenshotSound: false)
@@ -60,21 +56,5 @@ struct PreferencesRecordTests {
         #expect(loaded.frame == .light)
         #expect(loaded.playAudio == false)
         #expect(loaded.keepNewWindowsOnTop == false)
-    }
-
-    /// A clean status bar saved before the custom one keeps its time.
-    @Test func earlierStatusBarTimeLoads() throws {
-        let json = Data(#"{"cleanStatusBar":true,"statusBarTime":"12:00"}"#.utf8)
-        let loaded = try JSONDecoder().decode(PreferencesRecord.self, from: json).preferences
-        #expect(loaded.overridesStatusBar)
-        #expect(loaded.statusBar == StatusBarOverride(time: "12:00"))
-    }
-
-    @Test func outOfRangeStatusBarValuesAreClamped() throws {
-        let json = Data(#"{"statusBar":{"batteryLevel":140,"cellularBars":-1,"network":"6G"}}"#.utf8)
-        let bar = try JSONDecoder().decode(PreferencesRecord.self, from: json).preferences.statusBar
-        #expect(bar.batteryLevel == 100)
-        #expect(bar.cellularBars == 0)
-        #expect(bar.network == .wifi)
     }
 }

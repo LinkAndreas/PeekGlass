@@ -8,7 +8,7 @@ extension FrameRenderer {
     func screenshot(of frame: CVPixelBuffer, prefs: Preferences) -> CGImage? {
         let size = CGSize(width: CVPixelBufferGetWidth(frame), height: CVPixelBufferGetHeight(frame))
         let layout = DeviceLayout(screenPixels: size, flip: prefs.flipLandscape)
-        let screen = screen(frame, layout: layout, prefs: prefs)
+        let screen = CIImage(cvPixelBuffer: frame)
         let canvas = Self.canvasSize(layout: layout, prefs: prefs, maxLongEdge: 8192)
         return cgImage(render(screen: screen, layout: layout, prefs: prefs, canvas: canvas), size: canvas)
     }
