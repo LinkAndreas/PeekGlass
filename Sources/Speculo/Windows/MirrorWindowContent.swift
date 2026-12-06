@@ -1,12 +1,13 @@
 import SwiftUI
 
-/// One window per device. Survives unplugging and resumes when the device comes back.
-struct MirrorWindow: View {
+/// One device's window, once its session exists. Survives unplugging and resumes when the
+/// device comes back.
+struct MirrorWindowContent: View {
     let deviceID: String?
+    let mirror: MirrorSession
 
     @Environment(DeviceManager.self) private var manager
     @Environment(AppSettings.self) private var settings
-    @State private var mirror = MirrorSession()
     @State private var window = WindowController()
 
     var body: some View {
@@ -17,7 +18,7 @@ struct MirrorWindow: View {
             .focusedSceneValue(\.mirror, MirrorContext(session: mirror, window: window))
             .autoOpenMirrors()
             .onChange(of: manager.devices, initial: true) { syncConnection() }
-            .onChange(of: manager.authorization) { syncConnection() }
+            .onChange(of: manager.access) { syncConnection() }
             .onChange(of: mirror.videoSize) { resize() }
             .onChange(of: settings.prefs.frame) { resize() }
             .onChange(of: settings.prefs.flipLandscape) { resize() }
@@ -43,8 +44,8 @@ struct MirrorWindow: View {
         guard let deviceID else { return }
         if let device = manager.device(withID: deviceID) {
             let needsStart = mirror.device == nil || mirror.state == .disconnected
-            if needsStart, manager.isAuthorized, let capture = manager.captureDevice(for: device) {
-                mirror.start(device, captureDevice: capture)
+            if needsStart, manager.isAuthorized {
+                mirror.start(device)
                 window.setTitle(device.name)
                 resize()
             }
@@ -58,43 +59,3 @@ struct MirrorWindow: View {
                       prefs: settings.prefs)
     }
 }
-
-struct MirrorContext {
-    let session: MirrorSession
-    let window: WindowController
-}
-
-private struct MirrorContextKey: FocusedValueKey {
-    typealias Value = MirrorContext
-}
-
-extension FocusedValues {
-    var mirror: MirrorContext? {
-        get { self[MirrorContextKey.self] }
-        set { self[MirrorContextKey.self] = newValue }
-    }
-}
-
-/// Opens a mirror window whenever a device is newly connected.
-private struct AutoOpenMirrors: ViewModifier {
-    @Environment(DeviceManager.self) private var manager
-    @Environment(\.openWindow) private var openWindow
-
-    func body(content: Content) -> some View {
-        content
-            .onChange(of: manager.devices, initial: true) { openNewDevices() }
-            .onChange(of: manager.authorization) { openNewDevices() }
-    }
-
-    private func openNewDevices() {
-        guard manager.isAuthorized else { return }
-        for device in manager.devices where manager.claimAutoOpen(device.id) {
-            openWindow(id: "mirror", value: device.id)
-        }
-    }
-}
-
-extension View {
-    func autoOpenMirrors() -> some View { modifier(AutoOpenMirrors()) }
-}
-

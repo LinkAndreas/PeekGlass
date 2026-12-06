@@ -37,7 +37,7 @@ struct DeviceView: View {
                     .shadow(color: .black.opacity(prefs.showBezel ? 0 : shadow.opacity),
                             radius: shadow.radius, y: shadow.offset)
 
-                CapturePreview(session: mirror.session, cornerRadius: g.screenRadius)
+                CapturePreview(source: mirror.preview, cornerRadius: g.screenRadius)
                     .frame(width: g.screen.width, height: g.screen.height)
                     .position(x: g.screen.midX, y: g.screen.midY)
 

@@ -1,12 +1,14 @@
-import AppKit
 import SwiftUI
 
 /// First launch: ask for access, or explain how to grant it after it was declined.
 struct AccessStep: View {
     @Environment(DeviceManager.self) private var manager
+    @Environment(\.openURL) private var openURL
+
+    private static let privacySettings = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Camera")!
 
     var body: some View {
-        let undecided = manager.authorization == .notDetermined
+        let undecided = manager.access == .undecided
 
         VStack(spacing: 28) {
             StepHeader(
@@ -28,7 +30,7 @@ struct AccessStep: View {
                 .keyboardShortcut(.defaultAction)
             } else {
                 Button {
-                    NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Camera")!)
+                    openURL(Self.privacySettings)
                 } label: {
                     Text("Open System Settings").frame(maxWidth: .infinity)
                 }

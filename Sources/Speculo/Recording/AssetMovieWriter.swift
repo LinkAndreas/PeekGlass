@@ -1,14 +1,14 @@
 import AVFoundation
 import CoreImage
 
-enum RecorderError: LocalizedError {
+enum MovieWriterError: LocalizedError {
     case setup
     var errorDescription: String? { "The video writer could not be configured." }
 }
 
 /// HEVC (optionally with alpha) + AAC writer fed in real time from the capture queue.
 /// All calls must come from the same serial queue.
-final class Recorder: @unchecked Sendable {
+final class AssetMovieWriter: MovieWriting, @unchecked Sendable {
     let url: URL
     private let writer: AVAssetWriter
     private let videoInput: AVAssetWriterInput
@@ -36,7 +36,7 @@ final class Recorder: @unchecked Sendable {
         }
         let videoInput = AVAssetWriterInput(mediaType: .video, outputSettings: videoSettings)
         videoInput.expectsMediaDataInRealTime = true
-        guard writer.canAdd(videoInput) else { throw RecorderError.setup }
+        guard writer.canAdd(videoInput) else { throw MovieWriterError.setup }
         writer.add(videoInput)
 
         let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: videoInput, sourcePixelBufferAttributes: [
@@ -112,30 +112,9 @@ final class Recorder: @unchecked Sendable {
     }
 }
 
-/// One recording in progress: renders each captured frame into the device frame and writes it.
-final class RecordingJob: @unchecked Sendable {
-    let recorder: Recorder
-    let prefs: Preferences
-    let canvas: CGSize
-    private let renderer = FrameRenderer()
-
-    init(recorder: Recorder, prefs: Preferences, canvas: CGSize) {
-        self.recorder = recorder
-        self.prefs = prefs
-        self.canvas = canvas
-    }
-
-    func appendVideo(_ buffer: CVPixelBuffer, at time: CMTime) {
-        let screen = CIImage(cvPixelBuffer: buffer)
-        let layout = DeviceLayout(screenPixels: screen.extent.size, flip: prefs.flipLandscape)
-        let image = renderer.render(screen: screen, layout: layout, prefs: prefs, canvas: canvas)
-        let bounds = CGRect(origin: .zero, size: canvas)
-        recorder.appendVideo(at: time) { output in
-            renderer.context.render(image, to: output, bounds: bounds, colorSpace: FrameRenderer.colorSpace)
-        }
-    }
-
-    func appendAudio(_ sample: CMSampleBuffer) {
-        recorder.appendAudio(sample)
+/// Makes HEVC movie writers.
+struct AssetMovieWriterFactory: MovieWriterMaking {
+    func makeWriter(url: URL, size: CGSize, alpha: Bool, audio: Bool) throws -> MovieWriting {
+        try AssetMovieWriter(url: url, size: size, alpha: alpha, audio: audio)
     }
 }
