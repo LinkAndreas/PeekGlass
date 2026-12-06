@@ -18,6 +18,8 @@ struct PreferencesRecord: Codable {
     var bringToFrontOnConnect: Bool?
     var screenshotFolder: String?
     var recordingFolder: String?
+    var screenshotFolderBookmark: Data?
+    var recordingFolderBookmark: Data?
     var copyScreenshotWhenSaving: Bool?
     var playScreenshotSound: Bool?
     var captureStyle: CaptureStyleRecord?
@@ -40,6 +42,8 @@ struct PreferencesRecord: Codable {
         bringToFrontOnConnect = container.lenient(Bool.self, forKey: .bringToFrontOnConnect)
         screenshotFolder = container.lenient(String.self, forKey: .screenshotFolder)
         recordingFolder = container.lenient(String.self, forKey: .recordingFolder)
+        screenshotFolderBookmark = container.lenient(Data.self, forKey: .screenshotFolderBookmark)
+        recordingFolderBookmark = container.lenient(Data.self, forKey: .recordingFolderBookmark)
         copyScreenshotWhenSaving = container.lenient(Bool.self, forKey: .copyScreenshotWhenSaving)
         playScreenshotSound = container.lenient(Bool.self, forKey: .playScreenshotSound)
         captureStyle = container.lenient(CaptureStyleRecord.self, forKey: .captureStyle)
@@ -60,6 +64,8 @@ struct PreferencesRecord: Codable {
         case bringToFrontOnConnect
         case screenshotFolder
         case recordingFolder
+        case screenshotFolderBookmark
+        case recordingFolderBookmark
         case copyScreenshotWhenSaving
         case playScreenshotSound
         case captureStyle
@@ -81,6 +87,8 @@ struct PreferencesRecord: Codable {
         bringToFrontOnConnect = preferences.bringToFrontOnConnect
         screenshotFolder = preferences.screenshotFolder?.path
         recordingFolder = preferences.recordingFolder?.path
+        screenshotFolderBookmark = SecurityScopedBookmarks.data(for: preferences.screenshotFolder)
+        recordingFolderBookmark = SecurityScopedBookmarks.data(for: preferences.recordingFolder)
         copyScreenshotWhenSaving = preferences.copyScreenshotWhenSaving
         playScreenshotSound = preferences.playScreenshotSound
         captureStyle = CaptureStyleRecord(preferences.captureStyle)
@@ -103,8 +111,8 @@ struct PreferencesRecord: Codable {
         if let includeFrameInCaptures { preferences.includeFrameInCaptures = includeFrameInCaptures }
         if let quitWhenLastWindowCloses { preferences.quitWhenLastWindowCloses = quitWhenLastWindowCloses }
         if let bringToFrontOnConnect { preferences.bringToFrontOnConnect = bringToFrontOnConnect }
-        preferences.screenshotFolder = Self.folder(screenshotFolder)
-        preferences.recordingFolder = Self.folder(recordingFolder)
+        preferences.screenshotFolder = Self.folder(screenshotFolderBookmark, path: screenshotFolder)
+        preferences.recordingFolder = Self.folder(recordingFolderBookmark, path: recordingFolder)
         if let copyScreenshotWhenSaving { preferences.copyScreenshotWhenSaving = copyScreenshotWhenSaving }
         if let playScreenshotSound { preferences.playScreenshotSound = playScreenshotSound }
         if let captureStyle { preferences.captureStyle = captureStyle.style }
@@ -126,7 +134,10 @@ struct PreferencesRecord: Codable {
         return RGBA(red: components[0], green: components[1], blue: components[2])
     }
 
-    private static func folder(_ path: String?) -> URL? {
+    /// The bookmark reopens the folder in the App Sandbox; the path is the fallback when it
+    /// can't be resolved, so the choice still shows (as unavailable) in Settings.
+    private static func folder(_ bookmark: Data?, path: String?) -> URL? {
+        if let url = SecurityScopedBookmarks.resolve(bookmark) { return url }
         guard let path, !path.isEmpty else { return nil }
         return URL(fileURLWithPath: path, isDirectory: true)
     }

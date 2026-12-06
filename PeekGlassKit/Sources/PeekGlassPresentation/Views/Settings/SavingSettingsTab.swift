@@ -1,4 +1,5 @@
 import SwiftUI
+import PeekGlassShared
 
 /// Where screenshots and recordings go, and what happens when one is taken.
 struct SavingSettingsTab: View {
@@ -9,7 +10,7 @@ struct SavingSettingsTab: View {
         Form {
             Section("Screenshots") {
                 FolderSetting(title: "Save to", folder: $settings.prefs.screenshotFolder,
-                              standard: .desktopDirectory)
+                              standardURL: HomeFolders.pictures)
                 Toggle(isOn: $settings.prefs.copyScreenshotWhenSaving) {
                     Text("Copy to clipboard")
                     Text("Paste it anywhere right after you take it.")
@@ -18,7 +19,7 @@ struct SavingSettingsTab: View {
             }
             Section("Recordings") {
                 FolderSetting(title: "Save to", folder: $settings.prefs.recordingFolder,
-                              standard: .desktopDirectory)
+                              standardURL: HomeFolders.movies)
             }
         }
         .modifier(SettingsForm())

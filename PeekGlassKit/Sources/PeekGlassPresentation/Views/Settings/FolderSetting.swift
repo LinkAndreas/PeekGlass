@@ -6,7 +6,8 @@ import SwiftUI
 struct FolderSetting: View {
     let title: String
     @Binding var folder: URL?
-    let standard: FileManager.SearchPathDirectory
+    /// The folder used when none is chosen.
+    let standardURL: URL
 
     var body: some View {
         LabeledContent {
@@ -39,7 +40,6 @@ struct FolderSetting: View {
         }
     }
 
-    private var standardURL: URL { FileManager.default.urls(for: standard, in: .userDomainMask)[0] }
     private var shown: URL { folder ?? standardURL }
 
     /// The chosen folder is gone, for example on a drive that was unplugged.
