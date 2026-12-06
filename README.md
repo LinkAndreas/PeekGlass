@@ -40,7 +40,7 @@ Speculo › Settings… (⌘,) has one topic per tab. Changes apply immediately,
 - **Appearance**, how the device looks on the Mac:
   - The frame: none, eight finishes like the real devices', or a custom color.
   - Which side the camera is on in landscape.
-  - The full-screen background, previewed on a small display.
+  - The full-screen background, with a preview.
 - **Captures**, how screenshots and recordings look, with a live preview:
   - Frame: Same as Window, or None.
   - Background. Padding, shadow and canvas shape appear once a background is chosen.
