@@ -1,68 +1,295 @@
-# Phone Mirror
+<p align="center">
+  <img src="Docs/Images/icon.png" width="128" height="128" alt="PeekGlass app icon">
+</p>
 
-A Bezel-style macOS app that mirrors iPhones and iPads over USB inside a realistic device frame,
-with framed screenshots and recordings.
+<h1 align="center">PeekGlass</h1>
 
-## Build & run
+<p align="center">
+  <strong>Your iPhone or iPad, on your Mac.</strong><br>
+  Mirror it over USB inside a realistic device frame, and take presentation-ready screenshots and recordings.
+</p>
 
-Requires macOS 14+ and Xcode 16 (Swift 6 toolchain).
+<p align="center">
+  <a href="https://github.com/LinkAndreas/PeekGlass/actions/workflows/deploy.yml"><img src="https://github.com/LinkAndreas/PeekGlass/actions/workflows/deploy.yml/badge.svg" alt="Deploy to App Store Connect"></a>
+  <img src="https://img.shields.io/badge/macOS-27%2B-black?logo=apple" alt="macOS 27+">
+  <img src="https://img.shields.io/badge/Swift-SwiftUI-F05138?logo=swift&logoColor=white" alt="Swift and SwiftUI">
+  <img src="https://img.shields.io/badge/design-Liquid%20Glass-0A84FF" alt="Liquid Glass">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
+</p>
 
-```sh
-chmod +x build.sh
-./build.sh
-```
+---
 
-The **Devices** window walks through setup: allow camera access (macOS delivers the device screen
-as a camera-class source), connect a cable, unlock and tap **Trust**. A mirror window opens
-automatically for each connected device.
+## Contents
 
-Use the script rather than `swift run`: the app needs a bundle with `Info.plist`, otherwise macOS
-kills it on the first camera access. Change `CFBundleIdentifier` in `Resources/Info.plist`.
+- [Features](#features)
+- [Getting started](#getting-started)
+- [Using PeekGlass](#using-peekglass)
+- [Privacy](#privacy)
+- [Architecture](#architecture)
+- [Development](#development)
+- [Limits](#limits)
+- [License](#license)
 
 ## Features
 
-| Feature | Notes |
-|---|---|
-| USB mirroring | iPhone and iPad, several devices at once (one window each) |
-| Device frames | Per-model profiles: Dynamic Island, notch, home button, iPad; ~25 models by screen resolution |
-| Bezel colors | 12 presets plus custom color, or hide the bezel |
-| Auto-rotate | Window and frame rotate with the device |
-| Framed screenshots ⌘S / ⇧⌘C | Full resolution PNG with bezel and backdrop (or raw) → Desktop + clipboard |
-| Framed recordings ⌘R | HEVC + AAC `.mov` with bezel and backdrop (or raw) → ~/Movies; transparent backdrop uses HEVC with alpha |
-| Backdrops | None / solid / gradient with presets, adjustable padding, live preview in Settings |
-| Frame Image ⌘O | Drop, paste or choose any screenshot and export it framed |
-| Audio | Device audio through the Mac, ⇧⌘M to toggle |
-| Window sizes | Keep size, true to life (physical size via display mm), pixel perfect |
-| Keep on top ⌥⌘T | Floating on all Spaces |
-| Full screen | Device centered on the backdrop for presenting |
-| Hover controls | Record, screenshot, audio, pin, full screen, settings |
-| Sleep / lock detection | Overlay when the device stops sending frames |
-| Disconnect handling | Window stays open and resumes when the device is plugged back in |
+- **Plug in and see it.** Connect an iPhone or iPad with a cable, unlock it, and its screen and
+  sound appear on your Mac. No app on the device, no Wi-Fi, no account.
+- **The window is the device.** A realistic frame with the right Dynamic Island, notch or home
+  button, corner radius and proportions, from iPhone SE to iPhone 18 Pro, iPads and iPhone Duo.
+  Eight finishes like the real devices', a custom color, or no frame at all.
+- **Real-world size.** Show the device at 50%, 75%, pixel for pixel, or at its physical size on
+  your display.
+- **Captures worth sharing.** Screenshots (PNG) and recordings (HEVC, with alpha when framed)
+  exactly as the window shows them, or on one of 16 solid colors, 16 gradients, a custom color or
+  your own picture, with padding, shadow and aspect ratio.
+- **iPhone Duo aware.** Fold it and the mirror shows the outer display; unfold it and the window
+  grows to the inner one, at the same real-world scale.
+- **Several devices at once.** Each device gets its own window; the Window menu brings back one
+  you closed.
+- **A native Mac app.** SwiftUI and Liquid Glass, controls that appear only while the pointer is
+  over the device, full screen with a background of your choice, keep-on-top, and a menu bar
+  trimmed to what a mirroring app needs.
+- **Private by design.** Everything stays on your Mac, inside the App Sandbox. See [Privacy](#privacy).
 
-Everything is in the **Device** menu and the right-click menu too.
+## Getting started
+
+### Requirements
+
+- A Mac with **macOS 27** or later
+- **Xcode 27** to build from source
+- An iPhone or iPad and a USB cable that carries data (some only charge)
+
+### Build and run
+
+```sh
+git clone https://github.com/LinkAndreas/PeekGlass.git
+cd PeekGlass
+open PeekGlass.xcodeproj   # then press ⌘R
+```
+
+Or build a Release app into `build/PeekGlass.app` and launch it:
+
+```sh
+./build.sh
+```
+
+### First launch
+
+1. **Allow access.** macOS delivers the device's screen and sound like a camera and a microphone,
+   so PeekGlass asks for both once. Your Mac's own camera stays off.
+2. **Connect your device**, unlock it and tap **Trust** if it asks.
+3. The window becomes the mirror of the first device that connects.
+
+### Building under your own Apple account
+
+The project signs automatically with its development team, so the camera permission survives
+rebuilds. To build a fork, set your own team in the PeekGlass target's **Signing & Capabilities**
+and change the `BUNDLE_ID_PREFIX` build setting (the bundle identifier is
+`$(BUNDLE_ID_PREFIX).peekglass`).
+
+## Using PeekGlass
+
+The window is the device and nothing else. Controls appear when the pointer moves over it and fade
+once it rests. Drag the device to move it, drag a corner to resize it, or double-click it for full
+screen.
+
+### Keyboard shortcuts
+
+| Action | Shortcut |
+|---|---|
+| Save screenshot | ⌘S |
+| Copy screenshot | ⇧⌘C |
+| Start or stop recording | ⌘R |
+| Play the device's sound | ⇧⌘M |
+| Size: 50% · 75% · pixel for pixel · real-world | ⌘1 · ⌘2 · ⌘3 · ⌘4 |
+| Keep on top | ⌥⌘T |
+| Full screen | ⌃⌘F |
+| Minimize · Close | ⌘M · ⌘W |
+| Settings | ⌘, |
+
+Right-clicking the device offers all of these, plus the frame and size.
+
+### Menus
+
+- **Edit**: Copy Screenshot.
+- **Device**: Save Screenshot, Start Recording, Play Sound.
+- **View**: Frame, the size presets, Enter Full Screen.
+- **Window**: Close, Minimize, Keep on Top, and connected devices that have no window open.
+
+There are no documents, so there's no File menu; Help keeps macOS's menu search.
+
+### Settings
+
+PeekGlass › Settings… has one topic per tab. Changes apply immediately, and it reopens on the last
+tab used.
+
+| Tab | What you decide |
+|---|---|
+| **General** | Open a device's window when it connects and bring PeekGlass to the front; keep new windows on top; quit when the last window closes; play the device's sound |
+| **Appearance** | The frame (none, eight finishes or a custom color), which side the camera is on in landscape, and the full-screen background, with one live preview that follows the pointer over the swatches |
+| **Captures** | Frame (same as the window, or none) and background for screenshots and recordings, with padding, shadow and aspect ratio, and a live preview |
+| **Saving** | Where screenshots and recordings go, copying saved screenshots to the clipboard, and the shutter sound |
+
+Screenshots are saved to **Pictures** and copied to the clipboard; recordings go to **Movies**.
+Settings › Saving can send either to any other folder, the Desktop included, and reset it.
+
+## Privacy
+
+PeekGlass collects nothing and sends nothing.
+
+- It makes **no network connections**: no analytics, no crash reporting, no accounts, no update
+  checks.
+- It runs in the **App Sandbox**. Its entitlements allow only the camera and microphone (which is
+  how macOS delivers the device's screen and sound), Pictures and Movies, and folders or pictures
+  you choose yourself. Those choices are kept across launches as security-scoped bookmarks.
+- Screenshots and recordings are written only where you tell it to, and your preferences stay in
+  the app's own container.
 
 ## Architecture
 
-| File | Role |
+PeekGlass follows clean architecture. The app target in `PeekGlass.xcodeproj` (sources in
+`PeekGlass/`) is the composition root. Each layer is its own target in the local `PeekGlassKit`
+Swift package, so the compiler enforces the dependency rule: a layer can only see the targets it
+depends on, and only what they declare `public`.
+
+```
+App  ──►  Presentation  ──►  Domain  ◄──  Data
+ └───────────────────────────────────────►┘
+            Shared (geometry helpers) is used by Presentation and Data
+```
+
+| Layer | Contents | May import |
+|---|---|---|
+| `PeekGlassDomain` | Entities (`MirrorState`, `Preferences`, `RGBA`, `FrameStyle`, `MirrorDevice`), the device catalog and geometry (`DeviceCatalog`, `DeviceLayout`), use-case services (`ConnectionMonitor`, `RecordingRegistry`, `CaptureFileNaming`) and the ports below | Foundation (plus CoreGraphics for `CGRect`/`CGSize`) |
+| `PeekGlassData` | Adapters that implement the ports with system frameworks: capture, discovery, permission, recording, screenshots, the Core Image `FrameRenderer`, persistence, Finder, sound, folders | System frameworks, Domain, Shared |
+| `PeekGlassPresentation` | View models (`MirrorViewModel`, `DevicesViewModel`, `AppSettings`), SwiftUI views (one per file), menu commands and window management | SwiftUI/AppKit, Domain, Shared |
+| `PeekGlassShared` | Turning pure `DeviceGeometry` into paths and colors (continuous corners), and the user's real home folders | CoreGraphics, SwiftUI `Path`, Domain |
+| `PeekGlass` (App) | Entry point, app delegate and the composition root | Everything |
+
+**Composition root.** `AppComposition` (owned by `AppDelegate`) is the only place that picks
+concrete implementations and wires the object graph. Each mirror window asks it for a new
+`MirrorViewModel`. Conformances that would make an inner layer know an outer one, such as
+`AVDeviceCapture: CapturePreviewSource`, are declared there too.
+
+**Ports.** The domain defines what it needs; Data supplies it:
+
+| Port | Adapter | System API |
+|---|---|---|
+| `DeviceDiscovery` | `AVDeviceDiscovery` | AVFoundation, CoreMediaIO |
+| `CaptureAuthorizing` | `AVCaptureAuthorization` | Camera and microphone permission |
+| `DeviceCapturing` | `AVDeviceCapture` | `AVCaptureSession` |
+| `Screenshotting` | `FrameScreenshotter` | Core Image, PNG, `NSPasteboard` |
+| `ScreenRecording` | `FrameScreenRecorder` | `AVAssetWriter` (HEVC / HEVC-alpha + AAC) |
+| `FileRevealing` | `FinderRevealer` | Finder |
+| `CaptureFeedback` | `SystemSoundFeedback` | System sound |
+| `CaptureDestinations` | `StandardCaptureDestinations` | Pictures and Movies |
+| `PreferencesStore` | `UserDefaultsPreferencesStore` | User defaults, security-scoped bookmarks |
+
+Presentation adds one port of its own, `CapturePreviewSource`, for the live preview layer.
+
+**Domain and data models are separate.** `Preferences` is a plain value with no storage concerns;
+`PreferencesRecord` is the `Codable` shape written to user defaults and maps to and from it, so
+the stored format can change without touching the domain (and old keys keep loading). Domain
+geometry is pure numbers (`DeviceGeometry`, `RoundedRect`); paths and `CGColor`s are built in
+`Shared`, and SwiftUI colors and titles in `Presentation/Support`.
+
+**Public surface.** Data exposes only its adapters, their initializers and the port methods they
+implement; helpers such as `FrameHub`, `RecordingJob` and `FrameRenderer` stay internal.
+Presentation exposes only what the app entry point needs: the view models, `MirrorWindow`
+and `AppCommands`.
+
+**Adding a device** is one line in `DeviceCatalog`. New generations reuse a `DeviceFrame` family, a
+new kind of camera cutout is one case in `Cutout`, and a device with several displays (iPhone Duo)
+lists them all. Unknown models fall back to a generic frame.
+
+### Project structure
+
+| Path | Contents |
 |---|---|
-| `DeviceManager` | Enables CoreMediaIO screen-capture devices, discovers devices, permissions, auto-open bookkeeping |
-| `MirrorSession` | `AVCaptureSession` per window: preview, audio preview, video/audio data → `FrameHub` |
-| `DeviceProfile` | Model table and `DeviceLayout`, the single geometry source for the window and all exports |
-| `FrameRenderer` | Core Image compositor; static layers cached, one GPU blend per frame |
-| `Recorder` | `AVAssetWriter` (HEVC / HEVC-alpha + AAC) fed from the capture queue |
-| `WindowController` | Frameless, aspect-locked window; sizing modes, pinning, full screen |
-| `DeviceView` / `MirrorWindow` | Live frame, overlays, hover controls, menu items |
-| `DevicesView`, `SettingsView`, `FramerView` | Guided setup, preferences, image framer |
+| `PeekGlass/` | The app target: entry point, composition root, app icon and entitlements |
+| `PeekGlassKit/Sources/` | One folder per layer: Domain, Data, Presentation, Shared |
+| `PeekGlassKit/Tests/` | `PeekGlassTests` |
+| `Config/` | Export options for App Store builds |
+| `Docs/Images/` | Images for this README |
+| `.github/workflows/` | The App Store Connect deploy |
+| `build.sh` | Command-line Release build into `build/` |
+
+## Development
+
+### Tests
+
+`PeekGlassTests` covers the device catalog, `ConnectionMonitor`, capture file naming, capture
+styles and their rendering, recording rotation, and the stored preferences format. No device is
+needed.
+
+```sh
+xcodebuild test -project PeekGlass.xcodeproj -scheme PeekGlass -destination 'platform=macOS'
+```
+
+Or press ⌘U in Xcode, or run `swift test` in `PeekGlassKit/`.
+
+### Branches
+
+The repository follows [git-flow](https://nvie.com/posts/a-successful-git-branching-model/):
+
+- `main` holds released versions, each tagged (`1.0.1`, …). Every merge into it deploys.
+- `develop` is where the next release comes together.
+- Work happens on `feature/…` and `bugfix/…` branches off `develop`, merged back with `--no-ff`.
+- `release/…` branches prepare a version; `hotfix/…` branches fix `main` directly.
+
+Pull requests go into `develop`.
+
+### The project file
+
+`PeekGlass.xcodeproj/project.pbxproj` is stored as JSON. Xcode reads it as is, but writes it back
+in its own format when you change a setting there; convert it again with:
+
+```sh
+plutil -convert json -r PeekGlass.xcodeproj/project.pbxproj
+```
+
+### Deploying to App Store Connect
+
+The [Deploy to App Store Connect](.github/workflows/deploy.yml) workflow runs on every merge into
+`main` and can also be started manually from the Actions tab. On a self-hosted Mac runner with
+Xcode 27 (labels `self-hosted`, `xcode-27`), it runs the tests, archives the app with the run
+number as build number, and uploads the signed `.pkg` to App Store Connect for TestFlight. It
+needs these repository settings:
+
+| Kind | Name | Value |
+|---|---|---|
+| Variable | `TEAM_ID` | Apple Developer team ID |
+| Variable | `BUNDLE_ID_PREFIX` | Bundle identifier prefix, e.g. `com.example` |
+| Secret | `API_KEY_ID`, `API_KEY_ISSUER_ID` | App Store Connect API key ID and issuer ID |
+| Secret | `API_KEY_BASE64` | The API key's `.p8` file, base64-encoded |
+| Secret | `MAC_SIGNING_CERTIFICATE_BASE64`, `MAC_SIGNING_CERTIFICATE_PASSWORD` | Apple Distribution certificate as `.p12`, and its password |
+| Secret | `MAC_INSTALLER_CERTIFICATE_BASE64`, `MAC_INSTALLER_CERTIFICATE_PASSWORD` | Mac Installer Distribution certificate as `.p12`, and its password |
+| Secret | `KEYCHAIN_PASSWORD` | Any password for the temporary CI keychain |
+| Secret | `PROVISIONING_PROFILE_BASE64`, `PROVISIONING_PROFILE_NAME` | Mac App Store profile for `<prefix>.peekglass` |
+
+Encode a file and store it as a secret in one step, for example:
+
+```sh
+base64 -i Certificate.p12 | gh secret set MAC_SIGNING_CERTIFICATE_BASE64
+```
 
 ## Limits
 
-- **No wireless (AirPlay) mirroring.** That needs an AirPlay receiver with the FairPlay handshake
-  (as reverse-engineered by UxPlay), which is out of scope here.
-- **No automatic bezel color.** The capture API doesn't expose the device's color; pick it once in Settings.
-- **Landscape side.** iOS doesn't report which way the device is turned, so the cutout defaults to the
-  left; flip it in the Device menu if needed.
-- **Recordings keep their starting orientation.** If the device rotates mid-recording the frame is
+- **No wireless (AirPlay) mirroring.** That needs an AirPlay receiver with the FairPlay handshake,
+  which is out of scope here.
+- **No automatic bezel color.** The capture API doesn't expose the device's color; pick it once in
+  Settings.
+- **Landscape side.** iOS doesn't report which way the device is turned, so the camera cutout
+  defaults to the left; flip it in Settings › Appearance if needed.
+- **Recordings keep their starting orientation.** If the device rotates mid-recording, the frame is
   fitted into the original canvas.
 - **Sleep detection threshold.** If a device stops sending frames on a fully static screen, the
-  "display off" overlay may show early; tune it in `MirrorSession.tick()`.
-- Unknown models fall back to a generic frame; add them to `DeviceProfile.table`.
+  "display off" overlay may show early; tune it in `ConnectionMonitor`.
+
+## License
+
+PeekGlass is available under the MIT license. See [LICENSE](LICENSE). The PeekGlass name and app
+icon are not covered by it; see [NOTICE](NOTICE.md). If you ship a fork on the App Store, please
+use your own name and icon.
+
+Apple, iPhone, iPad, Mac and App Store are trademarks of Apple Inc.

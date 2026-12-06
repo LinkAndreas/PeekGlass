@@ -1,0 +1,73 @@
+{
+  "groups": [
+    {
+      "name": "front",
+      "layers": [
+        {
+          "name": "front",
+          "image-name": "front.svg"
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.5
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.25
+      }
+    },
+    {
+      "name": "ghost",
+      "layers": [
+        {
+          "name": "ghost",
+          "image-name-specializations": [
+            {
+              "value": "ghost.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "ghost-dark.svg"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.3
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.6
+      }
+    },
+    {
+      "name": "bg",
+      "layers": [
+        {
+          "name": "bg",
+          "image-name-specializations": [
+            {
+              "value": "bg.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "bg-dark.svg"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
+      },
+      "specular": false
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}
