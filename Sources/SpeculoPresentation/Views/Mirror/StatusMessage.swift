@@ -19,8 +19,7 @@ struct StatusMessage: View {
                 if let symbol {
                     Image(systemName: symbol)
                         .font(.system(size: 34 * unit, weight: .medium))
-                        .symbolRenderingMode(.hierarchical)
-                        .foregroundStyle(Brand.amberLight)
+                        .foregroundStyle(.white)
                         .padding(.bottom, 4 * unit)
                 } else {
                     ProgressView()

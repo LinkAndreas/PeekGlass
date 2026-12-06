@@ -1,7 +1,8 @@
 import SwiftUI
 import SpeculoDomain
 
-/// Elapsed time while recording, with a softly pulsing dot.
+/// Elapsed time while recording: a red pill like iOS's own recording indicator, with a softly
+/// pulsing dot, legible over any screen.
 struct RecordingBadge: View {
     let start: Date
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -9,23 +10,28 @@ struct RecordingBadge: View {
     var body: some View {
         TimelineView(.periodic(from: start, by: 1)) { context in
             let seconds = Int(context.date.timeIntervalSince(start))
-            HStack(spacing: 6) {
+            HStack(spacing: 7) {
                 Circle()
-                    .fill(.red)
-                    .frame(width: 7, height: 7)
-                    .opacity(reduceMotion || seconds.isMultiple(of: 2) ? 1 : 0.45)
+                    .fill(.white)
+                    .frame(width: 8, height: 8)
+                    .opacity(reduceMotion || seconds.isMultiple(of: 2) ? 1 : 0.4)
                     .animation(.easeInOut(duration: 0.8), value: seconds)
-                Text(String(format: "%d:%02d", seconds / 60, seconds % 60))
+                Text(Self.format(seconds))
                     .monospacedDigit()
             }
-            .font(.caption.weight(.semibold))
+            .font(.system(.callout, design: .rounded, weight: .bold))
             .foregroundStyle(.white)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 5)
-            .background(.black.opacity(0.6), in: Capsule())
+            .modifier(BadgeBackground(tint: Color(red: 0.92, green: 0.2, blue: 0.2)))
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Recording, \(seconds / 60) minutes \(seconds % 60) seconds")
         }
         .allowsHitTesting(false)
+    }
+
+    /// 0:05, 12:34, 1:02:03.
+    static func format(_ seconds: Int) -> String {
+        seconds >= 3600
+            ? String(format: "%d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60)
+            : String(format: "%d:%02d", seconds / 60, seconds % 60)
     }
 }
