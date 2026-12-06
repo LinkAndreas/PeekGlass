@@ -24,7 +24,11 @@ struct AppearanceSettingsTab: View {
             }
             Section("Full Screen") {
                 PreviewRow {
-                    BackgroundPicker(background: $settings.prefs.fullScreenBackground, none: .black)
+                    VStack(spacing: 18) {
+                        FullScreenPreview(background: settings.prefs.fullScreenBackground,
+                                          frameColor: settings.prefs.frameColor)
+                        BackgroundPicker(background: $settings.prefs.fullScreenBackground, none: .black)
+                    }
                 }
             }
         }
