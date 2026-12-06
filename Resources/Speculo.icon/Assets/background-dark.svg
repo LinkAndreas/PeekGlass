@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05071A"/><stop offset="1" stop-color="#1A1B4A"/></linearGradient>
-    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1033"/><stop offset="1" stop-color="#030410"/></linearGradient>
-    <radialGradient id="glow" cx="512" cy="652" r="420" gradientTransform="translate(0 652) scale(1 0.32) translate(0 -652)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8C7CFF" stop-opacity="0.45"/><stop offset="1" stop-color="#8C7CFF" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="1024" height="652" fill="url(#sky)"/>
-  <rect y="652" width="1024" height="372" fill="url(#water)"/>
-  <rect width="1024" height="1024" fill="url(#glow)"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1024" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3A1820"/><stop offset="1" stop-color="#1E0C11"/></linearGradient></defs><rect x="0" y="0" width="1024" height="1024" rx="0" fill="url(#g)" /></svg>

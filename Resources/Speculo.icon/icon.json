@@ -3,41 +3,36 @@
     {
       "layers": [
         {
-          "image-name": "sheen.svg",
-          "name": "Sheen",
-          "blend-mode": "plus-lighter"
-        },
-        {
-          "image-name": "pane.svg",
-          "name": "Pane"
+          "image-name": "iphone.svg",
+          "name": "iPhone"
         }
       ],
-      "name": "Pane",
+      "name": "iPhone",
       "shadow": {
-        "kind": "layer-color",
-        "opacity": 0.5
+        "kind": "neutral",
+        "opacity": 0.6
       },
       "specular": true,
       "translucency": {
-        "enabled": true,
-        "value": 0.2
+        "enabled": false,
+        "value": 0.5
       }
     },
     {
       "layers": [
         {
-          "image-name": "reflection.svg",
-          "name": "Reflection"
+          "image-name": "window.svg",
+          "name": "Mac Window"
         }
       ],
-      "name": "Reflection",
+      "name": "Mac Window",
       "shadow": {
-        "kind": "none",
-        "opacity": 0.5
+        "kind": "neutral",
+        "opacity": 0.4
       },
-      "specular": false,
+      "specular": true,
       "translucency": {
-        "enabled": true,
+        "enabled": false,
         "value": 0.5
       }
     },
