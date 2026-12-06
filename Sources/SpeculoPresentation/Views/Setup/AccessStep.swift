@@ -1,36 +1,49 @@
 import SwiftUI
 import SpeculoDomain
 
-/// First launch: ask for access, or explain how to grant it after it was declined.
+/// Before mirroring: ask for access, or explain how to get it when asking isn't possible.
+/// - Not asked: explain why, and ask.
+/// - Asked, but macOS showed no prompt, or declined: send the user to System Settings.
+/// - Restricted by whoever manages this Mac: say so; there's nothing the user can do here.
+/// Returning from System Settings re-checks access (the app refreshes when it becomes active).
 struct AccessStep: View {
     @Environment(DevicesViewModel.self) private var manager
     @Environment(\.openURL) private var openURL
 
-    private static let privacySettings = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Camera")!
-
     var body: some View {
-        let undecided = manager.access == .undecided
-
         VStack(spacing: 28) {
-            StepHeader(
-                pose: .icon,
-                title: undecided ? "Mirror Your iPhone or iPad" : "Allow Access",
-                message: undecided
-                    ? "macOS delivers your device’s screen and sound like a camera and microphone. Your Mac’s own camera stays off."
-                    : "Turn on Speculo under Camera and Microphone in Privacy & Security."
-            )
-
-            if undecided {
+            switch manager.access {
+            case .undecided where !manager.requestWentUnanswered:
+                StepHeader(
+                    pose: .icon,
+                    title: "Mirror Your iPhone or iPad",
+                    message: "macOS delivers your device’s screen and sound like a camera and microphone. Your Mac’s own camera stays off."
+                )
                 Button {
                     Task { await manager.requestAccess() }
                 } label: {
-                    Text("Continue").frame(maxWidth: .infinity)
+                    Text(manager.isRequestingAccess ? "Waiting for Your Answer…" : "Continue")
+                        .frame(maxWidth: .infinity)
                 }
                 .modifier(ProminentButton())
                 .keyboardShortcut(.defaultAction)
-            } else {
+                .disabled(manager.isRequestingAccess)
+            case .restricted:
+                StepHeader(
+                    pose: .icon,
+                    title: "Access Is Restricted",
+                    message: "This Mac’s settings don’t let apps use the camera. Ask the person who manages it."
+                )
+            default:
+                StepHeader(
+                    pose: .icon,
+                    title: "Allow Access",
+                    message: manager.access == .denied
+                        ? "Turn on Speculo under Camera and Microphone in Privacy & Security."
+                        : "macOS didn’t ask for access. Turn on Speculo under Camera and Microphone in Privacy & Security."
+                )
                 Button {
-                    openURL(Self.privacySettings)
+                    openURL(PrivacySettings.camera)
                 } label: {
                     Text("Open System Settings").frame(maxWidth: .infinity)
                 }

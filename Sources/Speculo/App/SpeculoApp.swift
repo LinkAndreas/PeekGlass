@@ -24,6 +24,7 @@ struct SpeculoApp: App {
         // Adds Speculo › Settings… (⌘,) and opens a standard settings window.
         Settings {
             SettingsView(settings: app.settings)
+                .environment(app.devices)
         }
     }
 }
