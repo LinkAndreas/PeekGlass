@@ -1,6 +1,6 @@
-# ShowGlass
+# PeekGlass
 
-Your iPhone or iPad, on your Mac. ShowGlass mirrors iPhones and iPads over USB inside a realistic
+Your iPhone or iPad, on your Mac. PeekGlass mirrors iPhones and iPads over USB inside a realistic
 device frame, with framed screenshots and recordings. On iPhone Duo the window follows the device:
 fold it and the mirror shows the outer display, unfold it and the window grows to the inner one,
 at the same real-world scale.
@@ -9,23 +9,23 @@ at the same real-world scale.
 
 Requires macOS 27+ and Xcode 27.
 
-Open `ShowGlass.xcodeproj` in Xcode and run the ShowGlass scheme, or build from the command line:
+Open `PeekGlass.xcodeproj` in Xcode and run the PeekGlass scheme, or build from the command line:
 
 ```sh
 ./build.sh
 ```
 
-ShowGlass has one kind of window: the device. On first launch it asks for access on its screen,
+PeekGlass has one kind of window: the device. On first launch it asks for access on its screen,
 then for a cable, and becomes the mirror of the first device that connects. Each further device
 gets its own window; the Window menu lists connected devices without a window, to bring back a closed one.
 
 The project signs automatically with its development team, so the camera permission survives
 rebuilds. To build under your own account, change the team and the bundle identifier in the
-ShowGlass target's Signing & Capabilities. The Info.plist is generated from the target's build
-settings; the camera and microphone entitlements are in `ShowGlass/ShowGlass.entitlements`.
+PeekGlass target's Signing & Capabilities. The Info.plist is generated from the target's build
+settings; the camera and microphone entitlements are in `PeekGlass/PeekGlass.entitlements`.
 
 The project file is stored as JSON. Xcode reads it as is, but writes it back in its own format
-when you change a setting there; `plutil -convert json -r ShowGlass.xcodeproj/project.pbxproj`
+when you change a setting there; `plutil -convert json -r PeekGlass.xcodeproj/project.pbxproj`
 converts it again.
 
 ## Design
@@ -35,10 +35,10 @@ appear when the pointer moves over it and fade once it rests. Drag the device to
 corner to resize it, or pick a size (50%, 75%, 100% pixel for pixel, real-world) in the Device
 menu.
 
-ShowGlass › Settings… (⌘,) has one topic per tab. Changes apply immediately, and it reopens on the last tab used.
+PeekGlass › Settings… (⌘,) has one topic per tab. Changes apply immediately, and it reopens on the last tab used.
 
-- **General**, how ShowGlass behaves:
-  - When a device connects: open its window, and bring ShowGlass to the front.
+- **General**, how PeekGlass behaves:
+  - When a device connects: open its window, and bring PeekGlass to the front.
   - Windows: keep new windows on top, and quit when the last window is closed.
   - Sound: play the device's sound on this Mac.
 - **Appearance**, how the device looks on the Mac:
@@ -73,8 +73,8 @@ recordings (HEVC with alpha when framed) also go to the Desktop; Settings › Sa
 
 ## Architecture
 
-ShowGlass follows clean architecture. The app target in `ShowGlass.xcodeproj` (sources in
-`ShowGlass/`) is the composition root. Each layer is its own target in the local `ShowGlassKit`
+PeekGlass follows clean architecture. The app target in `PeekGlass.xcodeproj` (sources in
+`PeekGlass/`) is the composition root. Each layer is its own target in the local `PeekGlassKit`
 package, so the compiler
 enforces the dependency rule: a layer can only see the targets it depends on, and only what they
 declare `public`.
@@ -87,11 +87,11 @@ App  ──►  Presentation  ──►  Domain  ◄──  Data
 
 | Layer | Contents | May import |
 |---|---|---|
-| `ShowGlassDomain` | Entities (`MirrorState`, `Preferences`, `RGBA`, `FrameStyle`, `MirrorDevice`), the device catalog and geometry (`DeviceCatalog`, `DeviceLayout`), use-case services (`ConnectionMonitor`, `RecordingRegistry`, `CaptureFileNaming`) and the ports below | Foundation (plus CoreGraphics for `CGRect`/`CGSize`) |
-| `ShowGlassData` | Adapters that implement the ports with system frameworks: capture, discovery, permission, recording, screenshots, the Core Image `FrameRenderer`, persistence, Finder, sound, folders | System frameworks, Domain, Shared |
-| `ShowGlassPresentation` | View models (`MirrorViewModel`, `DevicesViewModel`, `AppSettings`), SwiftUI views (one per file), menu commands and window management | SwiftUI/AppKit, Domain, Shared |
-| `ShowGlassShared` | Turning pure `DeviceGeometry` into paths and colors (continuous corners) | CoreGraphics, SwiftUI `Path`, Domain |
-| `ShowGlass` (App) | Entry point, app delegate and the composition root | Everything |
+| `PeekGlassDomain` | Entities (`MirrorState`, `Preferences`, `RGBA`, `FrameStyle`, `MirrorDevice`), the device catalog and geometry (`DeviceCatalog`, `DeviceLayout`), use-case services (`ConnectionMonitor`, `RecordingRegistry`, `CaptureFileNaming`) and the ports below | Foundation (plus CoreGraphics for `CGRect`/`CGSize`) |
+| `PeekGlassData` | Adapters that implement the ports with system frameworks: capture, discovery, permission, recording, screenshots, the Core Image `FrameRenderer`, persistence, Finder, sound, folders | System frameworks, Domain, Shared |
+| `PeekGlassPresentation` | View models (`MirrorViewModel`, `DevicesViewModel`, `AppSettings`), SwiftUI views (one per file), menu commands and window management | SwiftUI/AppKit, Domain, Shared |
+| `PeekGlassShared` | Turning pure `DeviceGeometry` into paths and colors (continuous corners) | CoreGraphics, SwiftUI `Path`, Domain |
+| `PeekGlass` (App) | Entry point, app delegate and the composition root | Everything |
 
 **Composition root.** `AppComposition` (owned by `AppDelegate`) is the only place that picks
 concrete implementations and wires the object graph. Each mirror window asks it for a new
@@ -125,7 +125,7 @@ implement; helpers such as `FrameHub`, `RecordingJob` and `FrameRenderer` stay i
 Presentation exposes only what the app entry point needs: the view models, `MirrorWindow`
 and `AppCommands`.
 
-**Tests.** Test the ShowGlass scheme in Xcode, or run `swift test` in `ShowGlassKit/`. Both run the `ShowGlassTests` target: the device catalog, `ConnectionMonitor`
+**Tests.** Test the PeekGlass scheme in Xcode, or run `swift test` in `PeekGlassKit/`. Both run the `PeekGlassTests` target: the device catalog, `ConnectionMonitor`
 and the stored preferences format.
 
 **Adding a device** is one line in `DeviceCatalog`. New generations reuse a `DeviceFrame` family, a
