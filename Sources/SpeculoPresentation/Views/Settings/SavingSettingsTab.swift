@@ -11,12 +11,12 @@ struct SavingSettingsTab: View {
                 FolderSetting(title: "Save to", folder: $settings.prefs.screenshotFolder,
                               standard: .desktopDirectory)
                 Toggle(isOn: $settings.prefs.copyScreenshotWhenSaving) {
-                    Text("Also copy to the clipboard")
-                    Text("Paste a screenshot anywhere right after taking it.")
+                    Text("Copy to clipboard")
+                    Text("Paste it anywhere right after you take it.")
                 }
                 Toggle("Play shutter sound", isOn: $settings.prefs.playScreenshotSound)
             }
-            Section("Screen Recordings") {
+            Section("Recordings") {
                 FolderSetting(title: "Save to", folder: $settings.prefs.recordingFolder,
                               standard: .desktopDirectory)
             }

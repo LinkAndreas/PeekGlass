@@ -1,8 +1,8 @@
 import SwiftUI
 import SpeculoDomain
 
-/// The chosen background's name in small type under the swatches; a color gets its color well
-/// and a picture its Choose… button.
+/// The chosen background's name in small type under the swatches; a picture gets its Choose…
+/// button.
 struct BackgroundCaption: View {
     @Binding var background: CaptureBackground
     /// A background under the pointer, named instead of the chosen one.
@@ -16,13 +16,7 @@ struct BackgroundCaption: View {
                 Text(none.title).font(.caption).foregroundStyle(.secondary)
             case .gradient(let preset):
                 Text(preset.title).font(.caption).foregroundStyle(.secondary)
-            case .color(let rgba):
-                ColorPicker("Background color", selection: Binding(
-                    get: { rgba.color },
-                    set: { background = .color(RGBA($0)) }
-                ), supportsOpacity: false)
-                .labelsHidden()
-                .controlSize(.small)
+            case .color:
                 Text("Color").font(.caption).foregroundStyle(.secondary)
             case .image(let url):
                 Button("Choose…") {

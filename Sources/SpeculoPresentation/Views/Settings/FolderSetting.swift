@@ -20,7 +20,7 @@ struct FolderSetting: View {
                     .help("Reset to \(name(of: standardURL))")
                 }
                 Menu {
-                    Button("Choose…", action: choose)
+                    Button("Choose Folder…", action: choose)
                     Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([shown]) }
                     Divider()
                     Button("Reset to \(name(of: standardURL))") { folder = nil }
@@ -33,7 +33,6 @@ struct FolderSetting: View {
             }
         } label: {
             Text(title)
-            Text(folder == nil ? "The standard folder." : "Reset to use \(name(of: standardURL)) again.")
         }
     }
 

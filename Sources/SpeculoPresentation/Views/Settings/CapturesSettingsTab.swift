@@ -25,10 +25,13 @@ struct CapturesSettingsTab: View {
                     Text("None").tag(false)
                 } label: {
                     Text("Frame")
-                    Text("None captures the bare screen.")
+                    Text("Choose None to capture only the screen.")
                 }
-                LabeledContent("Background") {
+                LabeledContent {
                     BackgroundPicker(background: $settings.prefs.captureStyle.background, hovered: $hoveredBackground)
+                } label: {
+                    Text("Background")
+                    Text("Makes captures ready to share.")
                 }
             }
             if !style.isPlain {
@@ -38,14 +41,13 @@ struct CapturesSettingsTab: View {
                             .labelsHidden()
                             .frame(width: 220)
                     }
-                    Toggle("Shadow", isOn: $settings.prefs.captureStyle.shadow)
+                    Toggle("Drop shadow", isOn: $settings.prefs.captureStyle.shadow)
                     Picker(selection: $settings.prefs.captureStyle.aspect) {
                         ForEach(CaptureAspect.allCases) { aspect in
                             Text(aspect.title).tag(aspect)
                         }
                     } label: {
-                        Text("Canvas")
-                        Text("Automatic fits the device; the others suit social posts.")
+                        Text("Aspect ratio")
                     }
                 }
             }

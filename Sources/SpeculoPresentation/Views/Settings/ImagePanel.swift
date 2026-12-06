@@ -11,7 +11,7 @@ enum ImagePanel {
         panel.directoryURL = current?.deletingLastPathComponent()
             ?? FileManager.default.urls(for: .picturesDirectory, in: .userDomainMask).first
         panel.prompt = "Choose"
-        panel.message = "Choose a picture for the background of screenshots and recordings."
+        panel.message = "Choose a picture for the background."
         return panel.runModal() == .OK ? panel.url : nil
     }
 }

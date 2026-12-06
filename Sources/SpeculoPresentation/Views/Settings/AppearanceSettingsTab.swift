@@ -1,8 +1,8 @@
 import SwiftUI
 import SpeculoDomain
 
-/// How the device looks on the Mac: its frame, which way it faces, and full screen, all shown
-/// in one preview at the top that also follows the pointer over the swatches.
+/// How the device looks on the Mac: its frame and full screen, shown in one preview at the top
+/// that also follows the pointer over the swatches, and which side the camera is on sideways.
 struct AppearanceSettingsTab: View {
     let settings: AppSettings
     @State private var hoveredFrame: FrameStyle?
@@ -15,8 +15,7 @@ struct AppearanceSettingsTab: View {
             Section {
                 PreviewRow {
                     AppearancePreview(background: hoveredBackground ?? prefs.fullScreenBackground,
-                                      frameColor: previewFrameColor,
-                                      cameraOnRight: prefs.flipLandscape)
+                                      frameColor: previewFrameColor)
                 }
             }
             Section("Frame") {
@@ -28,8 +27,8 @@ struct AppearanceSettingsTab: View {
                     Text("Left").tag(false)
                     Text("Right").tag(true)
                 } label: {
-                    Text("Camera when turned sideways")
-                    Text("iOS doesn’t tell Speculo which way the device is turned.")
+                    Text("Camera in landscape")
+                    Text("Switch sides if the camera cutout shows on the wrong side.")
                 }
             }
             Section("Full Screen") {
@@ -38,7 +37,7 @@ struct AppearanceSettingsTab: View {
                                      hovered: $hoveredBackground)
                 } label: {
                     Text("Background")
-                    Text("Around the device in full screen.")
+                    Text("Shown around the device in full screen.")
                 }
             }
         }

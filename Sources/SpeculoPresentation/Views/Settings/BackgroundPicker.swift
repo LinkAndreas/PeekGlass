@@ -33,10 +33,8 @@ struct BackgroundPicker: View {
                     .modifier(HoverReport(hovered: $hovered, value: CaptureBackground.gradient(preset)))
                 }
                 Divider().frame(height: 16).padding(.horizontal, 3)
-                BackgroundSwatch(title: "Color", isSelected: isColor) {
-                    if !isColor { background = .color(RGBA(hex: 0x1C1C1E)) }
-                } content: {
-                    AngularGradient(colors: [.red, .yellow, .green, .cyan, .blue, .purple, .red], center: .center)
+                BackgroundSwatch(title: "Color", isSelected: isColor, select: pickColor) {
+                    CustomColorFill(color: chosenColor)
                 }
                 BackgroundSwatch(title: "Picture", isSelected: isImage) {
                     if !isImage, let url = ImagePanel.choose() { background = .image(url) }
@@ -50,6 +48,21 @@ struct BackgroundPicker: View {
                 }
         }
         BackgroundCaption(background: $background, hovered: hovered, none: none)
+        }
+    }
+
+    private var chosenColor: RGBA? {
+        if case .color(let rgba) = background { rgba } else { nil }
+    }
+
+    /// Chooses a color background and opens the Colors window to change it.
+    private func pickColor() {
+        let start = chosenColor ?? RGBA(hex: 0x1C1C1E)
+        background = .color(start)
+        let background = $background
+        ColorPanel.shared.edit(start) { color in
+            // Only while a color is still the choice: picking a preset ends the editing.
+            if case .color = background.wrappedValue { background.wrappedValue = .color(color) }
         }
     }
 

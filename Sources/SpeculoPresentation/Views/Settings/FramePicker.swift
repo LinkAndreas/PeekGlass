@@ -27,14 +27,22 @@ struct FramePicker: View {
                     }
                     .modifier(HoverReport(hovered: $hovered, value: finish))
                 }
-                FrameSwatch(title: FrameStyle.custom.title, isSelected: frame == .custom) {
-                    frame = .custom
-                } fill: {
-                    AngularGradient(colors: [.red, .yellow, .green, .cyan, .blue, .purple, .red], center: .center)
+                FrameSwatch(title: FrameStyle.custom.title, isSelected: frame == .custom, select: pickColor) {
+                    CustomColorFill(color: frame == .custom ? customColor : nil)
                 }
                 .modifier(HoverReport(hovered: $hovered, value: FrameStyle.custom))
             }
-            FrameCaption(frame: frame, hovered: hovered, customColor: $customColor)
+            FrameCaption(frame: frame, hovered: hovered)
+        }
+    }
+
+    /// Chooses the custom color and opens the Colors window to change it.
+    private func pickColor() {
+        frame = .custom
+        let frame = $frame, customColor = $customColor
+        ColorPanel.shared.edit(customColor.wrappedValue) { color in
+            // Only while the custom color is still the choice.
+            if frame.wrappedValue == .custom { customColor.wrappedValue = color }
         }
     }
 }
