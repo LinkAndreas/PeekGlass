@@ -18,21 +18,21 @@ struct AppearanceSettingsTab: View {
                                       frameColor: previewFrameColor)
                 }
             }
-            Section("Frame") {
-                LabeledContent("Finish") {
+            Section(L10n.Menu.frame) {
+                LabeledContent(L10n.Settings.finish) {
                     FramePicker(frame: $settings.prefs.frame, customColor: $settings.prefs.customFrameColor,
                                 hovered: $hoveredFrame)
                 }
                 Picker(selection: $settings.prefs.flipLandscape) {
-                    Text("Left").tag(false)
-                    Text("Right").tag(true)
+                    Text(L10n.Settings.left).tag(false)
+                    Text(L10n.Settings.right).tag(true)
                 } label: {
-                    Text("Camera in landscape")
-                    Text("Switch sides if the camera cutout shows on the wrong side.")
+                    Text(L10n.Settings.cameraSide)
+                    Text(L10n.Settings.cameraSideFooter)
                 }
             }
-            Section("Full Screen") {
-                BackgroundPicker(title: "Background", description: "Shown around the device in full screen.",
+            Section(L10n.Settings.fullScreen) {
+                BackgroundPicker(title: L10n.Settings.background, description: L10n.Settings.fullScreenBackgroundFooter,
                                  background: $settings.prefs.fullScreenBackground, none: .black,
                                  lastColor: $settings.prefs.fullScreenBackgroundColor,
                                  hovered: $hoveredBackground)

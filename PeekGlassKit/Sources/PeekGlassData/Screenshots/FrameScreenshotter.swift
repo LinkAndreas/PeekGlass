@@ -19,6 +19,11 @@ public final class FrameScreenshotter: Screenshotting, @unchecked Sendable {
         self.init(frames: capture.frames, exporter: exporter, clipboard: clipboard)
     }
 
+    /// Screenshots demo mode's pictures.
+    public convenience init(capture: DemoDeviceCapture, exporter: ImageExporting, clipboard: ImageClipboard) {
+        self.init(frames: capture.frames, exporter: exporter, clipboard: clipboard)
+    }
+
     init(frames: FrameHub, exporter: ImageExporting, clipboard: ImageClipboard) {
         self.frames = frames
         self.exporter = exporter
@@ -54,8 +59,10 @@ enum ScreenshotError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .renderingFailed: "The screenshot could not be rendered."
-        case .encodingFailed: "The screenshot could not be encoded as PNG."
+        case .renderingFailed: String(localized: "error.screenshot.rendering", defaultValue: "The screenshot couldn’t be created.",
+                                      comment: "Shown when drawing the screenshot failed")
+        case .encodingFailed: String(localized: "error.screenshot.encoding", defaultValue: "The screenshot couldn’t be saved as a PNG file.",
+                                     comment: "Shown when the PNG could not be written")
         }
     }
 }

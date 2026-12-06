@@ -1,3 +1,4 @@
+import Foundation
 import PeekGlassDomain
 import PeekGlassData
 import PeekGlassPresentation
@@ -9,25 +10,50 @@ final class AppComposition {
     let settings: AppSettings
     let devices: DevicesViewModel
     let recordings: RecordingRegistry
+    /// Set in demo mode: a pretend device instead of real ones, for screenshots and recordings.
+    private let demo: DemoScreen?
+    var isDemo: Bool { demo != nil }
 
-    init() {
-        settings = AppSettings(store: UserDefaultsPreferencesStore())
-        devices = DevicesViewModel(discovery: AVDeviceDiscovery(), authorization: AVCaptureAuthorization())
+    init(arguments: UserDefaults = .standard) {
+        demo = Self.demoScreen(from: arguments)
+        settings = AppSettings(store: demo == nil
+            ? UserDefaultsPreferencesStore()
+            : DemoPreferencesStore(json: arguments.string(forKey: "PeekGlassDemoPreferences")))
+        if let demo {
+            devices = DevicesViewModel(discovery: DemoDeviceDiscovery(screen: demo), authorization: DemoCaptureAuthorization())
+        } else {
+            devices = DevicesViewModel(discovery: AVDeviceDiscovery(), authorization: AVCaptureAuthorization())
+        }
         recordings = RecordingRegistry()
     }
 
     /// Each mirror window gets its own view model, with its own capture pipeline.
     func makeMirrorViewModel() -> MirrorViewModel {
+        if let demo {
+            let capture = DemoDeviceCapture(screen: demo)
+            return makeMirrorViewModel(
+                capture: capture, preview: capture,
+                screenshots: FrameScreenshotter(capture: capture, exporter: PNGImageExporter(),
+                                                clipboard: PasteboardImageClipboard()),
+                recorder: FrameScreenRecorder(capture: capture, writers: AssetMovieWriterFactory())
+            )
+        }
         let capture = AVDeviceCapture()
-        return MirrorViewModel(dependencies: MirrorViewModel.Dependencies(
+        return makeMirrorViewModel(
+            capture: capture, preview: capture,
+            screenshots: FrameScreenshotter(capture: capture, exporter: PNGImageExporter(),
+                                            clipboard: PasteboardImageClipboard()),
+            recorder: FrameScreenRecorder(capture: capture, writers: AssetMovieWriterFactory())
+        )
+    }
+
+    private func makeMirrorViewModel(capture: DeviceCapturing, preview: CapturePreviewSource,
+                                     screenshots: Screenshotting, recorder: ScreenRecording) -> MirrorViewModel {
+        MirrorViewModel(dependencies: MirrorViewModel.Dependencies(
             capture: capture,
-            preview: capture,
-            screenshots: FrameScreenshotter(
-                capture: capture,
-                exporter: PNGImageExporter(),
-                clipboard: PasteboardImageClipboard()
-            ),
-            recorder: FrameScreenRecorder(capture: capture, writers: AssetMovieWriterFactory()),
+            preview: preview,
+            screenshots: screenshots,
+            recorder: recorder,
             recordings: recordings,
             feedback: SystemSoundFeedback(),
             revealer: FinderRevealer(),
@@ -35,8 +61,28 @@ final class AppComposition {
             naming: CaptureFileNaming()
         ))
     }
+
+    /// Demo mode is switched on with launch arguments, e.g. from the "PeekGlass Demo" scheme:
+    /// `-PeekGlassDemo "iPhone 17 Pro"` picks a device from the catalog (`YES` for the default),
+    /// and `-PeekGlassDemoScreen <path>` shows a screenshot of your own instead of the generated
+    /// screen. In the App Sandbox the screenshot must be in Pictures or Movies.
+    /// A demo never touches the real preferences: it starts from the defaults, or from
+    /// `-PeekGlassDemoPreferences <json>` in the stored format, and saves nothing. Wrap the JSON
+    /// in a quoted plist string (`'"{\"frame\":\"titanium\"}"'`): bare JSON isn't a valid
+    /// argument value, and macOS drops it.
+    /// For screenshots of the app itself, `-PeekGlassDemoAppearance light|dark` fixes the
+    /// appearance and `-PeekGlassDemoSettings YES` opens Settings, on the tab given with
+    /// `-settings.tab general|appearance|captures|saving` (see AppDelegate).
+    private static func demoScreen(from arguments: UserDefaults) -> DemoScreen? {
+        guard let model = arguments.string(forKey: "PeekGlassDemo") else { return nil }
+        let screenshot = arguments.string(forKey: "PeekGlassDemoScreen").map {
+            URL(fileURLWithPath: ($0 as NSString).expandingTildeInPath)
+        }
+        return DemoScreen(model: model, screenshot: screenshot)
+    }
 }
 
-/// The capture adapter can host its own live preview. Declaring that here keeps the Data layer
-/// unaware of the Presentation port it satisfies.
+/// The capture adapters can host their own live preview. Declaring that here keeps the Data
+/// layer unaware of the Presentation port it satisfies.
 extension AVDeviceCapture: @retroactive CapturePreviewSource {}
+extension DemoDeviceCapture: @retroactive CapturePreviewSource {}

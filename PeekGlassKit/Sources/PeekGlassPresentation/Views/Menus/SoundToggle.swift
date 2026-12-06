@@ -6,7 +6,7 @@ struct SoundToggle: View {
 
     var body: some View {
         @Bindable var settings = settings
-        Toggle("Play Sound", isOn: $settings.prefs.playAudio)
+        Toggle(L10n.Menu.playSound, isOn: $settings.prefs.playAudio)
             .keyboardShortcut("m", modifiers: [.command, .shift])
     }
 }

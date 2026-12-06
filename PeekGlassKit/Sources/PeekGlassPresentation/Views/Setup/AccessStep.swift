@@ -16,13 +16,13 @@ struct AccessStep: View {
             case .undecided where !manager.requestWentUnanswered:
                 StepHeader(
                     pose: .icon,
-                    title: "Mirror Your iPhone or iPad",
-                    message: "macOS delivers your device’s screen and sound like a camera and microphone. Your Mac’s own camera stays off."
+                    title: L10n.Setup.accessTitle,
+                    message: L10n.Setup.accessMessage
                 )
                 Button {
                     Task { await manager.requestAccess() }
                 } label: {
-                    Text(manager.isRequestingAccess ? "Waiting for Your Answer…" : "Continue")
+                    Text(manager.isRequestingAccess ? L10n.Setup.accessWaiting : L10n.Setup.accessContinue)
                         .frame(maxWidth: .infinity)
                 }
                 .modifier(ProminentButton())
@@ -31,21 +31,21 @@ struct AccessStep: View {
             case .restricted:
                 StepHeader(
                     pose: .icon,
-                    title: "Access Is Restricted",
-                    message: "This Mac’s settings don’t let apps use the camera. Ask the person who manages it."
+                    title: L10n.Setup.restrictedTitle,
+                    message: L10n.Setup.restrictedMessage
                 )
             default:
                 StepHeader(
                     pose: .icon,
-                    title: "Allow Access",
+                    title: L10n.Setup.allowTitle,
                     message: manager.access == .denied
-                        ? "Turn on PeekGlass under Camera and Microphone in Privacy & Security."
-                        : "macOS didn’t ask for access. Turn on PeekGlass under Camera and Microphone in Privacy & Security."
+                        ? L10n.Setup.allowDenied
+                        : L10n.Setup.allowNotAsked
                 )
                 Button {
                     openURL(PrivacySettings.camera)
                 } label: {
-                    Text("Open System Settings").frame(maxWidth: .infinity)
+                    Text(L10n.Common.openSystemSettings).frame(maxWidth: .infinity)
                 }
                 .modifier(ProminentButton())
                 .keyboardShortcut(.defaultAction)

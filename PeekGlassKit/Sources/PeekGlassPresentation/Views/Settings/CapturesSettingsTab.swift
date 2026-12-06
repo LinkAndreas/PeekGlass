@@ -21,31 +21,31 @@ struct CapturesSettingsTab: View {
                         .frame(height: 200)
                 }
                 Picker(selection: $settings.prefs.includeFrameInCaptures) {
-                    Text("Same as Window").tag(true)
-                    Text("None").tag(false)
+                    Text(L10n.Settings.sameAsWindow).tag(true)
+                    Text(L10n.Settings.captureFrameNone).tag(false)
                 } label: {
-                    Text("Frame")
-                    Text("Choose None to capture only the screen.")
+                    Text(L10n.Menu.frame)
+                    Text(L10n.Settings.captureFrameFooter)
                 }
-                BackgroundPicker(title: "Background", description: "Makes captures ready to share.",
+                BackgroundPicker(title: L10n.Settings.background, description: L10n.Settings.captureBackgroundFooter,
                                  background: $settings.prefs.captureStyle.background,
                                  lastColor: $settings.prefs.captureBackgroundColor,
                                  hovered: $hoveredBackground)
             }
             if !style.isPlain {
-                Section("Layout") {
-                    LabeledContent("Padding") {
+                Section(L10n.Settings.layout) {
+                    LabeledContent(L10n.Settings.padding) {
                         Slider(value: $settings.prefs.captureStyle.padding, in: CaptureStyle.paddingRange)
                             .labelsHidden()
                             .frame(width: 220)
                     }
-                    Toggle("Drop shadow", isOn: $settings.prefs.captureStyle.shadow)
+                    Toggle(L10n.Settings.dropShadow, isOn: $settings.prefs.captureStyle.shadow)
                     Picker(selection: $settings.prefs.captureStyle.aspect) {
                         ForEach(CaptureAspect.allCases) { aspect in
                             Text(aspect.title).tag(aspect)
                         }
                     } label: {
-                        Text("Aspect ratio")
+                        Text(L10n.Settings.aspectRatio)
                     }
                 }
             }

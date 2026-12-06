@@ -12,6 +12,10 @@ public final class FrameScreenRecorder: ScreenRecording {
         self.init(frames: capture.frames, writers: writers)
     }
 
+    public convenience init(capture: DemoDeviceCapture, writers: MovieWriterMaking) {
+        self.init(frames: capture.frames, writers: writers)
+    }
+
     init(frames: FrameHub, writers: MovieWriterMaking) {
         self.frames = frames
         self.writers = writers

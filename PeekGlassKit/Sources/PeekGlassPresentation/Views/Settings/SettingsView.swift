@@ -16,16 +16,16 @@ public struct SettingsView: View {
     public var body: some View {
         TabView(selection: $tab) {
             GeneralSettingsTab(settings: settings)
-                .tabItem { Label("General", systemImage: "gearshape") }
+                .tabItem { Label(L10n.Settings.tabGeneral, systemImage: "gearshape") }
                 .tag(SettingsTab.general)
             AppearanceSettingsTab(settings: settings)
-                .tabItem { Label("Appearance", systemImage: "iphone") }
+                .tabItem { Label(L10n.Settings.tabAppearance, systemImage: "iphone") }
                 .tag(SettingsTab.appearance)
             CapturesSettingsTab(settings: settings)
-                .tabItem { Label("Captures", systemImage: "camera") }
+                .tabItem { Label(L10n.Settings.tabCaptures, systemImage: "camera") }
                 .tag(SettingsTab.captures)
             SavingSettingsTab(settings: settings)
-                .tabItem { Label("Saving", systemImage: "folder") }
+                .tabItem { Label(L10n.Settings.tabSaving, systemImage: "folder") }
                 .tag(SettingsTab.saving)
         }
         .frame(width: 580)

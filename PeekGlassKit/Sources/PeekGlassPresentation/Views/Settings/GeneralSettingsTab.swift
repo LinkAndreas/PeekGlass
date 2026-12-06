@@ -9,38 +9,38 @@ struct GeneralSettingsTab: View {
     var body: some View {
         @Bindable var settings = settings
         Form {
-            Section("When a Device Connects") {
+            Section(L10n.Settings.whenConnects) {
                 Toggle(isOn: $settings.prefs.openWindowsAutomatically) {
-                    Text("Open a window automatically")
-                    Text("Otherwise, open it from the Window menu.")
+                    Text(L10n.Settings.openAutomatically)
+                    Text(L10n.Settings.openAutomaticallyFooter)
                 }
                 Toggle(isOn: $settings.prefs.bringToFrontOnConnect) {
-                    Text("Bring PeekGlass to the front")
-                    Text("Switch to PeekGlass when the window opens.")
+                    Text(L10n.Settings.bringToFront)
+                    Text(L10n.Settings.bringToFrontFooter)
                 }
             }
-            Section("Windows") {
+            Section(L10n.Settings.windows) {
                 Toggle(isOn: $settings.prefs.keepNewWindowsOnTop) {
-                    Text("Keep new windows on top")
-                    Text("They float above other apps. Change any window in the Window menu.")
+                    Text(L10n.Settings.keepOnTop)
+                    Text(L10n.Settings.keepOnTopFooter)
                 }
                 Toggle(isOn: $settings.prefs.quitWhenLastWindowCloses) {
-                    Text("Quit when the last window closes")
-                    Text("Otherwise, PeekGlass stays open, ready for the next device.")
+                    Text(L10n.Settings.quitWhenClosed)
+                    Text(L10n.Settings.quitWhenClosedFooter)
                 }
             }
-            Section("Sound") {
+            Section(L10n.Settings.sound) {
                 Toggle(isOn: $settings.prefs.playAudio) {
-                    Text("Play sound from the device")
+                    Text(L10n.Settings.playSound)
                     switch devices.soundAccess {
-                    case .denied: Text("Turn on PeekGlass under Microphone in Privacy & Security to hear the device.")
-                    case .restricted: Text("This Mac’s settings don’t let apps use the microphone, so the device stays silent.")
-                    default: Text("Hear music, videos and alerts on this Mac.")
+                    case .denied: Text(L10n.Settings.soundDenied)
+                    case .restricted: Text(L10n.Settings.soundRestricted)
+                    default: Text(L10n.Settings.soundFooter)
                     }
                 }
                 if devices.soundAccess == .denied {
-                    LabeledContent("Microphone access is off") {
-                        Button("Open System Settings") { openURL(PrivacySettings.microphone) }
+                    LabeledContent(L10n.Settings.microphoneOff) {
+                        Button(L10n.Common.openSystemSettings) { openURL(PrivacySettings.microphone) }
                     }
                 }
             }

@@ -39,7 +39,7 @@ struct StatusMessage: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if let retry {
-                    Button("Try Again", action: retry)
+                    Button(L10n.Status.tryAgain, action: retry)
                         .modifier(ProminentButton())
                         .padding(.top, 8 * unit)
                 }

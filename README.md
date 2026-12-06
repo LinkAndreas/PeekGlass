@@ -17,6 +17,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
 </p>
 
+<p align="center">
+  <img src="Docs/Images/demo.png" width="300" alt="A screenshot taken with PeekGlass: an iPhone 17 Pro in its frame, showing a lock screen">
+</p>
+
 ---
 
 ## Contents
@@ -49,6 +53,9 @@
 - **A native Mac app.** SwiftUI and Liquid Glass, controls that appear only while the pointer is
   over the device, full screen with a background of your choice, keep-on-top, and a menu bar
   trimmed to what a mirroring app needs.
+- **In eleven languages.** English, German, French, Spanish, Italian, Portuguese (Brazil), Dutch,
+  Japanese, Korean, Simplified Chinese and Russian, following each language’s Mac conventions.
+- **Demo mode.** A pretend device for screenshots and recordings, with no iPhone needed.
 - **Private by design.** Everything stays on your Mac, inside the App Sandbox. See [Privacy](#privacy).
 
 ## Getting started
@@ -133,6 +140,27 @@ tab used.
 Screenshots are saved to **Pictures** and copied to the clipboard; recordings go to **Movies**.
 Settings › Saving can send either to any other folder, the Desktop included, and reset it.
 
+### Demo mode
+
+Demo mode shows a pretend device so you can take screenshots and recordings without an iPhone,
+for example for the App Store or a presentation (the website's screenshots are captured this way).
+Everything works as with a real device: the frame, the size presets, full screen, and styled
+captures.
+
+In Xcode, run the **PeekGlass Demo** scheme. From the command line:
+
+```sh
+open build/PeekGlass.app --args -PeekGlassDemo "iPhone 17 Pro"
+```
+
+| Argument | Effect |
+|---|---|
+| `-PeekGlassDemo <model>` | Turns demo mode on. `<model>` is a name from `DeviceCatalog`, e.g. `"iPad Pro 13″ (M4, M5)"` or `"iPhone Duo"`; `YES` picks iPhone 17 Pro. The screen is a generated lock screen at that model's exact resolution. |
+| `-PeekGlassDemoScreen <path>` | Shows your own screenshot instead. Its pixel size picks the frame, so a screenshot taken on the device gets its own model's frame. Because of the App Sandbox, it must be in Pictures or Movies. |
+| `-PeekGlassDemoPreferences <json>` | Starts from these preferences instead of the defaults, in the stored format, e.g. `'"{\"frame\":\"titanium\"}"'` (the JSON as a quoted string, since launch arguments are read as property lists). A demo never saves preferences, so it can't change the real app's. |
+| `-PeekGlassDemoAppearance light\|dark` | Fixes the appearance, whatever the system uses. |
+| `-PeekGlassDemoSettings YES` | Opens Settings at launch, on the tab given with `-settings.tab general\|appearance\|captures\|saving`. |
+
 ## Privacy
 
 PeekGlass collects nothing and sends nothing.
@@ -161,13 +189,15 @@ App  ──►  Presentation  ──►  Domain  ◄──  Data
 | Layer | Contents | May import |
 |---|---|---|
 | `PeekGlassDomain` | Entities (`MirrorState`, `Preferences`, `RGBA`, `FrameStyle`, `MirrorDevice`), the device catalog and geometry (`DeviceCatalog`, `DeviceLayout`), use-case services (`ConnectionMonitor`, `RecordingRegistry`, `CaptureFileNaming`) and the ports below | Foundation (plus CoreGraphics for `CGRect`/`CGSize`) |
-| `PeekGlassData` | Adapters that implement the ports with system frameworks: capture, discovery, permission, recording, screenshots, the Core Image `FrameRenderer`, persistence, Finder, sound, folders | System frameworks, Domain, Shared |
+| `PeekGlassData` | Adapters that implement the ports with system frameworks: capture, discovery, permission, recording, screenshots, the Core Image `FrameRenderer`, persistence, Finder, sound, folders, and demo mode's pretend device | System frameworks, Domain, Shared |
 | `PeekGlassPresentation` | View models (`MirrorViewModel`, `DevicesViewModel`, `AppSettings`), SwiftUI views (one per file), menu commands and window management | SwiftUI/AppKit, Domain, Shared |
 | `PeekGlassShared` | Turning pure `DeviceGeometry` into paths and colors (continuous corners), and the user's real home folders | CoreGraphics, SwiftUI `Path`, Domain |
 | `PeekGlass` (App) | Entry point, app delegate and the composition root | Everything |
 
 **Composition root.** `AppComposition` (owned by `AppDelegate`) is the only place that picks
-concrete implementations and wires the object graph. Each mirror window asks it for a new
+concrete implementations and wires the object graph. In demo mode it swaps in
+`DemoDeviceDiscovery`, `DemoCaptureAuthorization` and `DemoDeviceCapture`, which feed the same
+screenshot and recording pipeline as a real device. Each mirror window asks it for a new
 `MirrorViewModel`. Conformances that would make an inner layer know an outer one, such as
 `AVDeviceCapture: CapturePreviewSource`, are declared there too.
 
@@ -247,6 +277,17 @@ in its own format when you change a setting there; convert it again with:
 ```sh
 plutil -convert json -r PeekGlass.xcodeproj/project.pbxproj
 ```
+
+### Localization
+
+Every text has a key such as `status.locked.title`. Code reads texts through the typed `L10n`
+namespace ([`L10n.swift`](PeekGlassKit/Sources/PeekGlassPresentation/Support/L10n.swift)), whose
+English default values are the source texts. The translations live in the app target’s String
+Catalogs: [`Localizable.xcstrings`](PeekGlass/Localizable.xcstrings) and, for the privacy prompts,
+[`InfoPlist.xcstrings`](PeekGlass/InfoPlist.xcstrings). Swift packages don’t take part in Xcode’s
+string extraction, so keys are added to the catalog by hand (marked *manual*). To add a text:
+add an accessor to `L10n` and its key, with a translator comment, to the catalog. To try a
+language, launch with `-AppleLanguages "(de)"`.
 
 ### Deploying to App Store Connect
 
