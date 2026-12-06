@@ -12,10 +12,13 @@ final class AppComposition {
     let recordings: RecordingRegistry
     /// Set in demo mode: a pretend device instead of real ones, for screenshots and recordings.
     private let demo: DemoScreen?
+    var isDemo: Bool { demo != nil }
 
     init(arguments: UserDefaults = .standard) {
         demo = Self.demoScreen(from: arguments)
-        settings = AppSettings(store: UserDefaultsPreferencesStore())
+        settings = AppSettings(store: demo == nil
+            ? UserDefaultsPreferencesStore()
+            : DemoPreferencesStore(json: arguments.string(forKey: "PeekGlassDemoPreferences")))
         if let demo {
             devices = DevicesViewModel(discovery: DemoDeviceDiscovery(screen: demo), authorization: DemoCaptureAuthorization())
         } else {
@@ -63,6 +66,13 @@ final class AppComposition {
     /// `-PeekGlassDemo "iPhone 17 Pro"` picks a device from the catalog (`YES` for the default),
     /// and `-PeekGlassDemoScreen <path>` shows a screenshot of your own instead of the generated
     /// screen. In the App Sandbox the screenshot must be in Pictures or Movies.
+    /// A demo never touches the real preferences: it starts from the defaults, or from
+    /// `-PeekGlassDemoPreferences <json>` in the stored format, and saves nothing. Wrap the JSON
+    /// in a quoted plist string (`'"{\"frame\":\"titanium\"}"'`): bare JSON isn't a valid
+    /// argument value, and macOS drops it.
+    /// For screenshots of the app itself, `-PeekGlassDemoAppearance light|dark` fixes the
+    /// appearance and `-PeekGlassDemoSettings YES` opens Settings, on the tab given with
+    /// `-settings.tab general|appearance|captures|saving` (see AppDelegate).
     private static func demoScreen(from arguments: UserDefaults) -> DemoScreen? {
         guard let model = arguments.string(forKey: "PeekGlassDemo") else { return nil }
         let screenshot = arguments.string(forKey: "PeekGlassDemoScreen").map {

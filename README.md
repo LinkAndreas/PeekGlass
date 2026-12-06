@@ -143,8 +143,9 @@ Settings › Saving can send either to any other folder, the Desktop included, a
 ### Demo mode
 
 Demo mode shows a pretend device so you can take screenshots and recordings without an iPhone,
-for example for the App Store or a presentation. Everything works as with a real device: the
-frame, the size presets, full screen, and styled captures.
+for example for the App Store or a presentation (the website's screenshots are captured this way).
+Everything works as with a real device: the frame, the size presets, full screen, and styled
+captures.
 
 In Xcode, run the **PeekGlass Demo** scheme. From the command line:
 
@@ -156,6 +157,9 @@ open build/PeekGlass.app --args -PeekGlassDemo "iPhone 17 Pro"
 |---|---|
 | `-PeekGlassDemo <model>` | Turns demo mode on. `<model>` is a name from `DeviceCatalog`, e.g. `"iPad Pro 13″ (M4, M5)"` or `"iPhone Duo"`; `YES` picks iPhone 17 Pro. The screen is a generated lock screen at that model's exact resolution. |
 | `-PeekGlassDemoScreen <path>` | Shows your own screenshot instead. Its pixel size picks the frame, so a screenshot taken on the device gets its own model's frame. Because of the App Sandbox, it must be in Pictures or Movies. |
+| `-PeekGlassDemoPreferences <json>` | Starts from these preferences instead of the defaults, in the stored format, e.g. `'"{\"frame\":\"titanium\"}"'` (the JSON as a quoted string, since launch arguments are read as property lists). A demo never saves preferences, so it can't change the real app's. |
+| `-PeekGlassDemoAppearance light\|dark` | Fixes the appearance, whatever the system uses. |
+| `-PeekGlassDemoSettings YES` | Opens Settings at launch, on the tab given with `-settings.tab general\|appearance\|captures\|saving`. |
 
 ## Privacy
 

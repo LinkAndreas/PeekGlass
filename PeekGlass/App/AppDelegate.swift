@@ -21,6 +21,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         defaults.set(true, forKey: "NSDisabledCharacterPaletteMenuItem")
     }
 
+    /// Demo mode only: fixes the appearance and opens Settings when asked to, so screenshots of
+    /// the app come out the same in every language (see AppComposition.demoScreen(from:)).
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        MainActor.assumeIsolated {
+            guard composition.isDemo else { return }
+            let arguments = UserDefaults.standard
+            switch arguments.string(forKey: "PeekGlassDemoAppearance") {
+            case "light": NSApp.appearance = NSAppearance(named: .aqua)
+            case "dark": NSApp.appearance = NSAppearance(named: .darkAqua)
+            default: break
+            }
+            if arguments.bool(forKey: "PeekGlassDemoSettings") {
+                // Through the app menu's Settings… item, as SwiftUI offers no other way from here.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    guard let menu = NSApp.mainMenu?.items.first?.submenu,
+                          let index = menu.items.firstIndex(where: { $0.keyEquivalent == "," }) else { return }
+                    menu.performActionForItem(at: index)
+                }
+            }
+        }
+    }
+
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         MainActor.assumeIsolated { composition.settings.prefs.quitWhenLastWindowCloses }
     }
