@@ -10,6 +10,10 @@ APP="build/ShowGlass.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/ShowGlass"
+# SwiftPM records the deployment target as the SDK version, and macOS then runs the app in
+# its old-design compatibility mode. Record the real SDK so Liquid Glass controls appear.
+xcrun vtool -set-build-version macos 14.0 "$(xcrun --show-sdk-version)" -replace \
+  -output "$APP/Contents/MacOS/ShowGlass" "$APP/Contents/MacOS/ShowGlass"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 # Compile the Icon Composer icon: Assets.car for Liquid Glass, ShowGlass.icns for older macOS.
 xcrun actool "$PWD/Resources/ShowGlass.icon" --compile "$PWD/$APP/Contents/Resources" --app-icon ShowGlass \
