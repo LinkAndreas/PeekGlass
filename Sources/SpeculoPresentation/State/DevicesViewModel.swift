@@ -12,6 +12,13 @@ public final class DevicesViewModel {
     /// Windows that have no device yet and take the next one that connects.
     private(set) var waitingWindows: Set<UUID> = []
     private(set) var access: CaptureAccess
+    private(set) var soundAccess: CaptureAccess
+    /// The access request is waiting for the user's answer.
+    private(set) var isRequestingAccess = false
+    /// Access was asked for but macOS didn't ask the user, so only System Settings can grant
+    /// it. Happens when macOS can't show its prompt, for example for an app started from a
+    /// shell, which macOS attributes to that shell's app.
+    private(set) var requestWentUnanswered = false
 
     @ObservationIgnored private let discovery: DeviceDiscovery
     @ObservationIgnored private let authorization: CaptureAuthorizing
@@ -24,6 +31,7 @@ public final class DevicesViewModel {
         self.discovery = discovery
         self.authorization = authorization
         access = authorization.access
+        soundAccess = authorization.soundAccess
         discovery.observeChanges { [weak self] in self?.refresh() }
         refresh()
     }
@@ -31,13 +39,20 @@ public final class DevicesViewModel {
     var isAuthorized: Bool { access == .granted }
 
     func requestAccess() async {
+        guard !isRequestingAccess else { return }
+        isRequestingAccess = true
         access = await authorization.requestAccess()
+        isRequestingAccess = false
+        requestWentUnanswered = access == .undecided
         refresh()
     }
 
     /// Picks up changes made outside the app, such as permission granted in System Settings.
     public func refresh() {
+        let previous = access
         access = authorization.access
+        soundAccess = authorization.soundAccess
+        if access != previous { requestWentUnanswered = false }
         devices = discovery.connectedDevices()
         // Forget unplugged devices so they auto-open again on their next connection.
         autoOpened.formIntersection(devices.map(\.id))
