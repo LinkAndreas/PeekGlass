@@ -13,12 +13,12 @@ struct StatusMessage: View {
             if let symbol {
                 Image(systemName: symbol)
                     .font(.system(size: 28, weight: .regular))
-                    .foregroundStyle(.white.opacity(0.7))
+                    .foregroundStyle(Brand.phoneGradient)
                     .padding(.bottom, 4)
             } else {
                 ProgressView()
                     .controlSize(.regular)
-                    .tint(.white)
+                    .tint(Brand.amberLight)
                     .padding(.bottom, 4)
             }
             Text(title)
@@ -39,7 +39,8 @@ struct StatusMessage: View {
         .multilineTextAlignment(.center)
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.black.opacity(dimmed ? 0.6 : 1))
+        .background(StatusBackground(dimmed: dimmed))
+        .tint(Brand.accent)
         .allowsHitTesting(retry != nil)
         .accessibilityElement(children: .combine)
         .environment(\.colorScheme, .dark)

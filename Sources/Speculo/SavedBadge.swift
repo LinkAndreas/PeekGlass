@@ -8,7 +8,7 @@ struct SavedBadge: View {
     var body: some View {
         Button(action: reveal) {
             HStack(spacing: 6) {
-                Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(Brand.amberLight)
                 Text(notice.text)
                 if notice.url != nil {
                     Image(systemName: "magnifyingglass")

@@ -3,10 +3,11 @@ import SwiftUI
 /// Connected devices. Mirror windows open on their own; this brings one back if it was closed.
 struct DeviceList: View {
     @Environment(DeviceManager.self) private var manager
+    @State private var docked = false
 
     var body: some View {
         VStack(spacing: 24) {
-            StepHeader(symbol: "iphone.gen3",
+            StepHeader(pose: docked ? .docked : .waiting,
                        title: manager.devices.count == 1 ? "Connected" : "\(manager.devices.count) Devices",
                        message: "Hover over the mirror for controls. Right-click for more.")
 
@@ -17,5 +18,7 @@ struct DeviceList: View {
             }
         }
         .transition(.opacity)
+        // The phone slides into the window: the moment a device connects.
+        .task { docked = true }
     }
 }

@@ -6,10 +6,9 @@ struct ConnectStep: View {
 
     var body: some View {
         VStack(spacing: 24) {
-            StepHeader(symbol: "cable.connector",
+            StepHeader(pose: .waiting,
                        title: "Connect Your iPhone",
-                       message: "Plug it in with a cable, unlock it and tap Trust.",
-                       pulsing: true)
+                       message: "Plug it in with a cable, unlock it and tap Trust.")
 
             Text("Still nothing? Try another cable. Some only charge.")
                 .font(.callout)
