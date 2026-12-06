@@ -6,9 +6,13 @@ public enum DeviceCatalog {
     public static let models: [DeviceModel] = phones + foldables + tablets
 
     public static let phones: [DeviceModel] = [
+        // iPhone 18 Pro's Dynamic Island is narrower, but it outputs the same picture size as the
+        // 17 Pro, so the two can't be told apart and share a frame.
+        .iPhone("iPhone 18 Pro", 1206, 2622, .island(radius: 0.154, side: 0.036)),
         .iPhone("iPhone 17 Pro", 1206, 2622, .island(radius: 0.154, side: 0.036)),
         .iPhone("iPhone 17", 1206, 2622, .island(radius: 0.154, side: 0.036)),
         .iPhone("iPhone 16 Pro", 1206, 2622, .island(radius: 0.154, side: 0.036)),
+        .iPhone("iPhone 18 Pro Max", 1320, 2868, .island(radius: 0.141, side: 0.036)),
         .iPhone("iPhone 17 Pro Max", 1320, 2868, .island(radius: 0.141, side: 0.036)),
         .iPhone("iPhone 16 Pro Max", 1320, 2868, .island(radius: 0.141, side: 0.036)),
         .iPhone("iPhone Air", 1260, 2736, .island(radius: 0.148, side: 0.036)),
@@ -20,6 +24,7 @@ public enum DeviceCatalog {
         .iPhone("iPhone 15 Pro Max", 1290, 2796, .island(radius: 0.128)),
         .iPhone("iPhone 15 Plus", 1290, 2796, .island(radius: 0.128)),
         .iPhone("iPhone 14 Pro Max", 1290, 2796, .island(radius: 0.128)),
+        .iPhone("iPhone 17e", 1170, 2532, .notch(radius: 0.121)),
         .iPhone("iPhone 16e", 1170, 2532, .notch(radius: 0.121)),
         .iPhone("iPhone 14", 1170, 2532, .notch(radius: 0.121)),
         .iPhone("iPhone 13 / 13 Pro", 1170, 2532, .notch(radius: 0.121)),
@@ -54,14 +59,15 @@ public enum DeviceCatalog {
     ]
 
     public static let tablets: [DeviceModel] = [
-        .iPad("iPad Pro 13″ (M4 and later)", 2064, 2752),
+        .iPad("iPad Pro 13″ (M4, M5)", 2064, 2752),
         .iPad("iPad Pro 12.9″", 2048, 2732),
-        .iPad("iPad Air 13″", 2048, 2732),
-        .iPad("iPad Pro 11″ (M4 and later)", 1668, 2420),
+        .iPad("iPad Air 13″ (M2–M4)", 2048, 2732),
+        .iPad("iPad Pro 11″ (M4, M5)", 1668, 2420),
         .iPad("iPad Pro 11″", 1668, 2388),
-        .iPad("iPad Air 11″", 1640, 2360),
-        .iPad("iPad (10th generation and later)", 1640, 2360),
-        .iPad("iPad mini (6th generation and later)", 1488, 2266, .tablet(ppi: 326)),
+        .iPad("iPad Air 11″ (4th generation to M4)", 1640, 2360),
+        .iPad("iPad (10th generation, A16)", 1640, 2360),
+        .iPad("iPad mini (A20 Pro)", 1512, 2316, .tablet(ppi: 326)),
+        .iPad("iPad mini (6th generation, A17 Pro)", 1488, 2266, .tablet(ppi: 326)),
         .iPad("iPad (7th–9th generation)", 1620, 2160, .homeButtonTablet()),
         .iPad("iPad Pro 10.5″ / iPad Air (3rd generation)", 1668, 2224, .homeButtonTablet()),
         .iPad("iPad (5th–6th generation)", 1536, 2048, .homeButtonTablet())
