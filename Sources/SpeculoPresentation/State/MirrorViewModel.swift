@@ -135,7 +135,7 @@ public final class MirrorViewModel: RecordingStoppable {
     }
 
     private func capture(prefs: Preferences, saveTo url: URL?) {
-        let started = services.screenshots.capture(preferences: prefs, saveTo: url) { [weak self] result in
+        let started = services.screenshots.capture(preferences: prefs.forCapture, saveTo: url) { [weak self] result in
             guard let self else { return }
             switch result {
             case .failure(let error):
@@ -168,7 +168,7 @@ public final class MirrorViewModel: RecordingStoppable {
         let url = (prefs.recordingFolder ?? services.destinations.recordings)
             .appendingPathComponent("\(services.naming.stem(deviceName: device?.name)).mov")
         do {
-            try services.recorder.start(to: url, pictureSize: videoSize, preferences: prefs)
+            try services.recorder.start(to: url, pictureSize: videoSize, preferences: prefs.forCapture)
             recordingStartedAt = Date()
         } catch {
             report("Couldn’t Start Recording", error.localizedDescription)

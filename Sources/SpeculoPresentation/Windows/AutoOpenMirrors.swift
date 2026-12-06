@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 import SpeculoDomain
 
@@ -21,11 +22,18 @@ struct AutoOpenMirrors: ViewModifier {
         guard manager.isAuthorized else { return }
         if adopt == nil, !manager.waitingWindows.isEmpty { return }
         var devices = manager.claimNewDevices()
-        if let adopt, !devices.isEmpty { adopt(devices.removeFirst()) }
-        // Unclaimed devices stay listed in the Window menu.
-        guard settings.prefs.openWindowsAutomatically else { return }
-        for device in devices {
-            openWindow(id: "mirror", value: device.id)
+        var opened = false
+        if let adopt, !devices.isEmpty {
+            adopt(devices.removeFirst())
+            opened = true
         }
+        // Unclaimed devices stay listed in the Window menu.
+        if settings.prefs.openWindowsAutomatically {
+            for device in devices {
+                openWindow(id: "mirror", value: device.id)
+                opened = true
+            }
+        }
+        if opened, settings.prefs.bringToFrontOnConnect { NSApp.activate() }
     }
 }

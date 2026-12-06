@@ -31,11 +31,13 @@ appear when the pointer moves over it and fade once it rests. Drag the device to
 corner to resize it, or pick a size (50%, 75%, 100% pixel for pixel, real-world) in the Device
 menu.
 
-Speculo › Settings… (⌘,) has three tabs:
+Speculo › Settings… (⌘,) has three tabs. Changes apply immediately, and the window reopens on the last tab used.
 
-- **General:** whether each device gets a window when it connects, and whether new windows stay on top.
-- **Mirroring:** the frame, landscape camera side and device sound.
-- **Capture:** where screenshots and recordings are saved, whether a saved screenshot is also copied, and the shutter sound.
+- **General:** when a device connects, open its window and bring Speculo to the front. Keep new windows on top. Quit when the last window closes.
+- **Device:** the frame, chosen from thumbnails. Which side the camera is on in landscape. Device audio.
+- **Capture:** whether screenshots and recordings include the frame, which allows bare screens while the window stays framed. Where each is saved. Copying saved screenshots. The shutter sound.
+
+Per-window choices (size presets, Keep on Top) stay in the Device menu.
 
 | | |
 |---|---|

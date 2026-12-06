@@ -9,6 +9,9 @@ struct PreferencesRecord: Codable {
     var playAudio: Bool?
     var openWindowsAutomatically: Bool?
     var keepNewWindowsOnTop: Bool?
+    var includeFrameInCaptures: Bool?
+    var quitWhenLastWindowCloses: Bool?
+    var bringToFrontOnConnect: Bool?
     var screenshotFolder: String?
     var recordingFolder: String?
     var copyScreenshotWhenSaving: Bool?
@@ -20,6 +23,9 @@ struct PreferencesRecord: Codable {
         playAudio = preferences.playAudio
         openWindowsAutomatically = preferences.openWindowsAutomatically
         keepNewWindowsOnTop = preferences.keepNewWindowsOnTop
+        includeFrameInCaptures = preferences.includeFrameInCaptures
+        quitWhenLastWindowCloses = preferences.quitWhenLastWindowCloses
+        bringToFrontOnConnect = preferences.bringToFrontOnConnect
         screenshotFolder = preferences.screenshotFolder?.path
         recordingFolder = preferences.recordingFolder?.path
         copyScreenshotWhenSaving = preferences.copyScreenshotWhenSaving
@@ -34,6 +40,9 @@ struct PreferencesRecord: Codable {
         if let playAudio { preferences.playAudio = playAudio }
         if let openWindowsAutomatically { preferences.openWindowsAutomatically = openWindowsAutomatically }
         if let keepNewWindowsOnTop { preferences.keepNewWindowsOnTop = keepNewWindowsOnTop }
+        if let includeFrameInCaptures { preferences.includeFrameInCaptures = includeFrameInCaptures }
+        if let quitWhenLastWindowCloses { preferences.quitWhenLastWindowCloses = quitWhenLastWindowCloses }
+        if let bringToFrontOnConnect { preferences.bringToFrontOnConnect = bringToFrontOnConnect }
         preferences.screenshotFolder = Self.folder(screenshotFolder)
         preferences.recordingFolder = Self.folder(recordingFolder)
         if let copyScreenshotWhenSaving { preferences.copyScreenshotWhenSaving = copyScreenshotWhenSaving }
