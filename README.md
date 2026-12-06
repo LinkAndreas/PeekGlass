@@ -7,7 +7,7 @@ at the same real-world scale.
 
 ## Build & run
 
-Requires macOS 14+ and Xcode 16 (Swift 6 toolchain).
+Requires macOS 27+ and Xcode 27.
 
 ```sh
 chmod +x build.sh

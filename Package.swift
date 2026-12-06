@@ -8,7 +8,7 @@ let settings: [SwiftSetting] = [.swiftLanguageMode(.v5)]
 // Domain depends on nothing; Data and Presentation depend inward; only App sees everything.
 let package = Package(
     name: "ShowGlass",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS("27.0")],
     targets: [
         .target(name: "ShowGlassDomain", swiftSettings: settings),
         .target(name: "ShowGlassShared", dependencies: ["ShowGlassDomain"], swiftSettings: settings),
