@@ -11,8 +11,11 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/Speculo"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
-cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+# Compile the Icon Composer icon: Assets.car for Liquid Glass, Speculo.icns for older macOS.
+xcrun actool "$PWD/Resources/Speculo.icon" --compile "$PWD/$APP/Contents/Resources" --app-icon Speculo \
+  --enable-on-demand-resources NO --development-region en --target-device mac --platform macosx \
+  --minimum-deployment-target 14.0 --output-partial-info-plist "$(mktemp)" > /dev/null
 
 codesign --force --sign - "$APP"
 echo "Built $APP"
-open "$APP"
+[ "${NO_OPEN:-}" ] || open "$APP"
