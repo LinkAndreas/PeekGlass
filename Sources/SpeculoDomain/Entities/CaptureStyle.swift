@@ -61,22 +61,67 @@ public enum CaptureBackground: Equatable, Sendable {
     case image(URL)
 }
 
-/// Curated gradients, top-left to bottom-right.
+/// Curated gradients, top-left to bottom-right, in the order they're offered: light and warm,
+/// then cool and dark. Raw values are stored, so cases may be added or reordered, never renamed.
 public enum BackgroundPreset: String, CaseIterable, Identifiable, Sendable {
-    case berry, sunset, peach, ocean, mint, lavender, graphite, snow
+    case snow, peach, rose, berry, sunset, citrus, mint, forest
+    case sky, ocean, aurora, lavender, plum, dusk, midnight, graphite
     public var id: Self { self }
 
     public var colors: [RGBA] {
         switch self {
+        case .snow: [RGBA(hex: 0xFFFFFF), RGBA(hex: 0xE6E3DE)]
+        case .peach: [RGBA(hex: 0xFFE3D3), RGBA(hex: 0xF7B4A7)]
+        case .rose: [RGBA(hex: 0xFFD6E0), RGBA(hex: 0xE57FA2)]
         case .berry: [RGBA(hex: 0xF0607F), RGBA(hex: 0x8E1F43)]
         case .sunset: [RGBA(hex: 0xFFC870), RGBA(hex: 0xF2762C), RGBA(hex: 0xE5506F)]
-        case .peach: [RGBA(hex: 0xFFE3D3), RGBA(hex: 0xF7B4A7)]
-        case .ocean: [RGBA(hex: 0x5FB8FF), RGBA(hex: 0x1F4FC9)]
+        case .citrus: [RGBA(hex: 0xFFF27A), RGBA(hex: 0x5CC96B)]
         case .mint: [RGBA(hex: 0xA6EBCB), RGBA(hex: 0x2E9E8F)]
+        case .forest: [RGBA(hex: 0x8CCB7A), RGBA(hex: 0x1D5A3A)]
+        case .sky: [RGBA(hex: 0xD6EEFF), RGBA(hex: 0x7DB6F2)]
+        case .ocean: [RGBA(hex: 0x5FB8FF), RGBA(hex: 0x1F4FC9)]
+        case .aurora: [RGBA(hex: 0x45E3D3), RGBA(hex: 0x6A5ADF)]
         case .lavender: [RGBA(hex: 0xD3C4FA), RGBA(hex: 0x6E5BD8)]
+        case .plum: [RGBA(hex: 0xB76CB8), RGBA(hex: 0x4A1B5E)]
+        case .dusk: [RGBA(hex: 0xF08A8A), RGBA(hex: 0x6B4C9A), RGBA(hex: 0x23264F)]
+        case .midnight: [RGBA(hex: 0x34427A), RGBA(hex: 0x0B0F24)]
         case .graphite: [RGBA(hex: 0x55555B), RGBA(hex: 0x1C1C1E)]
-        case .snow: [RGBA(hex: 0xFFFFFF), RGBA(hex: 0xE6E3DE)]
         }
+    }
+}
+
+/// Curated solid colors: neutrals, then hues. Choosing one sets a `.color` background, so
+/// they need nothing stored of their own.
+public enum SolidPreset: String, CaseIterable, Identifiable, Sendable {
+    case white, cloud, silver, gray, slate, graphite, charcoal, black
+    case red, orange, yellow, green, teal, blue, indigo, pink
+    public var id: Self { self }
+
+    public var color: RGBA {
+        switch self {
+        case .white: RGBA(hex: 0xFFFFFF)
+        case .cloud: RGBA(hex: 0xF2F2F7)
+        case .silver: RGBA(hex: 0xD1D1D6)
+        case .gray: RGBA(hex: 0x8E8E93)
+        case .slate: RGBA(hex: 0x5A6577)
+        case .graphite: RGBA(hex: 0x3A3A3C)
+        case .charcoal: RGBA(hex: 0x1C1C1E)
+        case .black: RGBA(hex: 0x000000)
+        case .red: RGBA(hex: 0xFF453A)
+        case .orange: RGBA(hex: 0xFF9F0A)
+        case .yellow: RGBA(hex: 0xFFD60A)
+        case .green: RGBA(hex: 0x30D158)
+        case .teal: RGBA(hex: 0x40C8E0)
+        case .blue: RGBA(hex: 0x0A84FF)
+        case .indigo: RGBA(hex: 0x5E5CE6)
+        case .pink: RGBA(hex: 0xFF375F)
+        }
+    }
+
+    /// The preset with exactly this color, if any.
+    public init?(_ color: RGBA) {
+        guard let match = Self.allCases.first(where: { $0.color == color }) else { return nil }
+        self = match
     }
 }
 

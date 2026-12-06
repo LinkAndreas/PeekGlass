@@ -13,9 +13,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         UserDefaults.standard.set(false, forKey: "NSFullScreenMenuItemEverywhere")
     }
 
-    /// SwiftUI keeps the Edit and Help menus even when empty, and puts them back whenever it
-    /// rebuilds the menu bar. With no text to edit and no help book there's nothing useful in
-    /// them, so they're taken out each time they appear.
+    /// SwiftUI keeps the File, Edit and Help menus even when empty, and puts them back whenever
+    /// it rebuilds the menu bar. With no documents, no text to edit and no help book there's
+    /// nothing useful in them (Close is in the Window menu), so they're taken out each time.
     func applicationDidFinishLaunching(_ notification: Notification) {
         removeUnusedMenus()
         NotificationCenter.default.addObserver(
@@ -29,7 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor private func removeUnusedMenus() {
         guard let menu = NSApp.mainMenu else { return }
         for item in menu.items.reversed() where item.submenu === NSApp.helpMenu
-            || ["Edit", "Help"].contains(item.title) {
+            || ["File", "Edit", "Help"].contains(item.title) {
             menu.removeItem(item)
         }
     }

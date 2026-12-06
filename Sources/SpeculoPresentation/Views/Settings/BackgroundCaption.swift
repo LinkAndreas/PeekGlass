@@ -16,8 +16,8 @@ struct BackgroundCaption: View {
                 Text(none.title).font(.caption).foregroundStyle(.secondary)
             case .gradient(let preset):
                 Text(preset.title).font(.caption).foregroundStyle(.secondary)
-            case .color:
-                Text("Color").font(.caption).foregroundStyle(.secondary)
+            case .color(let rgba):
+                Text(SolidPreset(rgba)?.title ?? "Custom Color").font(.caption).foregroundStyle(.secondary)
             case .image(let url):
                 Button("Choose…") {
                     if let chosen = ImagePanel.choose(from: url) { background = .image(chosen) }

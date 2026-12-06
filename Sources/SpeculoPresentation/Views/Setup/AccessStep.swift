@@ -26,8 +26,7 @@ struct AccessStep: View {
                 } label: {
                     Text("Continue").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
+                .modifier(ProminentButton())
                 .keyboardShortcut(.defaultAction)
             } else {
                 Button {
@@ -35,8 +34,7 @@ struct AccessStep: View {
                 } label: {
                     Text("Open System Settings").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
+                .modifier(ProminentButton())
                 .keyboardShortcut(.defaultAction)
             }
         }

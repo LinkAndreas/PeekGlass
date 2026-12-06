@@ -41,8 +41,7 @@ struct StatusMessage: View {
                 }
                 if let retry {
                     Button("Try Again", action: retry)
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(unit > 1.4 ? .extraLarge : .large)
+                        .modifier(ProminentButton())
                         .padding(.top, 8 * unit)
                 }
             }
