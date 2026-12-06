@@ -75,7 +75,8 @@ final class WindowController {
         window?.title = title
     }
 
-    /// Locks the aspect ratio and sizes the window for the current sizing mode.
+    /// Locks the aspect ratio and keeps the long edge, so rotating the device rotates the
+    /// window instead of shrinking it.
     func resize(layout: DeviceLayout, prefs: Preferences) {
         guard let window, !isFullScreen else { return }
         let device = layout.contentSize(bezel: prefs.showBezel)
@@ -83,25 +84,10 @@ final class WindowController {
         let content = Self.windowSize(for: device)
         window.contentAspectRatio = content
 
-        let target: CGSize
-        switch prefs.sizing {
-        case .fit:
-            // Keep the long edge, so rotating the phone rotates the window instead of shrinking it.
-            let longEdge = max(window.frame.width, window.frame.height)
-            target = content.width >= content.height
-                ? CGSize(width: longEdge, height: longEdge * content.height / content.width)
-                : CGSize(width: longEdge * content.width / content.height, height: longEdge)
-        case .pixelPerfect:
-            let scale = window.screen?.backingScaleFactor ?? 2
-            target = CGSize(width: content.width / scale, height: content.height / scale)
-        case .trueToLife:
-            if let screen = window.screen, let pointsPerMM = Self.pointsPerMillimeter(screen) {
-                let pointsPerPixel = 25.4 / layout.profile.ppi * pointsPerMM
-                target = CGSize(width: content.width * pointsPerPixel, height: content.height * pointsPerPixel)
-            } else {
-                target = window.frame.size
-            }
-        }
+        let longEdge = max(window.frame.width, window.frame.height)
+        let target = content.width >= content.height
+            ? CGSize(width: longEdge, height: longEdge * content.height / content.width)
+            : CGSize(width: longEdge * content.width / content.height, height: longEdge)
         setSize(clampToScreen(target, window: window), of: window)
     }
 
@@ -147,13 +133,6 @@ final class WindowController {
             }
             return nil
         }
-    }
-
-    private static func pointsPerMillimeter(_ screen: NSScreen) -> CGFloat? {
-        guard let number = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber else { return nil }
-        let millimeters = CGDisplayScreenSize(CGDirectDisplayID(number.uint32Value))
-        guard millimeters.width > 0 else { return nil }
-        return screen.frame.width / millimeters.width
     }
 
     private func clampToScreen(_ size: CGSize, window: NSWindow) -> CGSize {

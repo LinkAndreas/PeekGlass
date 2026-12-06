@@ -12,47 +12,39 @@ chmod +x build.sh
 ./build.sh
 ```
 
-The **Devices** window walks through setup: allow camera access (macOS delivers the device screen
-as a camera-class source), connect a cable, unlock and tap **Trust**. A mirror window opens
-automatically for each connected device.
+The first window asks for access, then for a cable. A mirror window opens on its own for each
+connected device.
 
 Use the script rather than `swift run`: the app needs a bundle with `Info.plist`, otherwise macOS
 kills it on the first camera access. Change `CFBundleIdentifier` in `Resources/Info.plist`.
 
-## Features
+## Design
 
-| Feature | Notes |
+One job: show your iPhone on your Mac. The window is the device and nothing else; controls
+appear only while the pointer is over it. There is no Settings window.
+
+| | |
 |---|---|
-| USB mirroring | iPhone and iPad, several devices at once (one window each) |
-| Device frames | Per-model profiles: Dynamic Island, notch, home button, iPad; ~25 models by screen resolution |
-| Bezel colors | 12 presets plus custom color, or hide the bezel |
-| Auto-rotate | Window and frame rotate with the device |
-| Framed screenshots ⌘S / ⇧⌘C | Full resolution PNG with bezel and backdrop (or raw) → Desktop + clipboard |
-| Framed recordings ⌘R | HEVC + AAC `.mov` with bezel and backdrop (or raw) → ~/Movies; transparent backdrop uses HEVC with alpha |
-| Backdrops | None / solid / gradient with presets, adjustable padding, live preview in Settings |
-| Frame Image ⌘O | Drop, paste or choose any screenshot and export it framed |
-| Audio | Device audio through the Mac, ⇧⌘M to toggle |
-| Window sizes | Keep size, true to life (physical size via display mm), pixel perfect |
-| Keep on top ⌥⌘T | Floating on all Spaces |
-| Full screen | Device centered on the backdrop for presenting |
-| Hover controls | Record, screenshot, audio, pin, full screen, settings |
-| Sleep / lock detection | Overlay when the device stops sending frames |
-| Disconnect handling | Window stays open and resumes when the device is plugged back in |
+| Hover, bottom | Record ⌘R · Screenshot ⌘S · Sound ⇧⌘M · Keep on Top ⌥⌘T |
+| Hover, top corner | Close ⌘W · Full Screen ⌃⌘F (or double-click the device) |
+| Right-click / Device menu | Everything above, plus Copy Screenshot ⇧⌘C, Frame (Dark · Light · None), Camera on Right in Landscape |
 
-Everything is in the **Device** menu and the right-click menu too.
+Captures are exactly what the window shows: the framed device on a transparent background, or the
+bare screen with Frame set to None. Screenshots go to the Desktop and the clipboard; recordings
+(HEVC with alpha when framed) go to Movies.
 
 ## Architecture
 
 | File | Role |
 |---|---|
 | `DeviceManager` | Enables CoreMediaIO screen-capture devices, discovers devices, permissions, auto-open bookkeeping |
-| `MirrorSession` | `AVCaptureSession` per window: preview, audio preview, video/audio data → `FrameHub` |
+| `MirrorSession` | `AVCaptureSession` per window: preview, audio, native-format frames → `FrameHub`, off-main screenshots |
 | `DeviceProfile` | Model table and `DeviceLayout`, the single geometry source for the window and all exports |
 | `FrameRenderer` | Core Image compositor; static layers cached, one GPU blend per frame |
 | `Recorder` | `AVAssetWriter` (HEVC / HEVC-alpha + AAC) fed from the capture queue |
-| `WindowController` | Frameless, aspect-locked window; sizing modes, pinning, full screen |
-| `DeviceView` / `MirrorWindow` | Live frame, overlays, hover controls, menu items |
-| `DevicesView`, `SettingsView`, `FramerView` | Guided setup, preferences, image framer |
+| `WindowController` | Frameless, aspect-locked window; pinning, full screen |
+| `DeviceView` and its parts | Live frame, status, badges, hover controls |
+| `DevicesView` | One state at a time: access → connect → devices |
 
 ## Limits
 

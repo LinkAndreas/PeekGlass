@@ -38,6 +38,8 @@ final class MirrorSession {
     @ObservationIgnored private let sessionQueue = DispatchQueue(label: "PhoneMirror.session")
     @ObservationIgnored private let frameQueue: DispatchQueue
     @ObservationIgnored private let hub: FrameHub
+    /// Screenshots are rendered and encoded here, so the window never stalls on ⌘S.
+    @ObservationIgnored private let captureQueue = DispatchQueue(label: "PhoneMirror.screenshot", qos: .userInitiated)
     @ObservationIgnored private let renderer = FrameRenderer()
     @ObservationIgnored private var watchdog: Timer?
     @ObservationIgnored private var captureDevice: AVCaptureDevice?
@@ -49,7 +51,9 @@ final class MirrorSession {
         frameQueue = queue
         hub = FrameHub(queue: queue)
         videoOutput.alwaysDiscardsLateVideoFrames = true
-        videoOutput.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
+        // An empty dictionary keeps the device's native format: no per-frame conversion
+        // for a stream that is only read for screenshots, recordings and sleep detection.
+        videoOutput.videoSettings = [:]
         videoOutput.setSampleBufferDelegate(hub, queue: frameQueue)
         audioDataOutput.setSampleBufferDelegate(hub, queue: frameQueue)
         audioPreview.volume = 1
@@ -179,42 +183,51 @@ final class MirrorSession {
 
     // MARK: Screenshots
 
-    func screenshot(prefs: Preferences) -> CGImage? {
-        guard let buffer = hub.lastFrame else { return nil }
+    /// Exactly what the window shows: the framed device on a transparent background,
+    /// or the bare screen when the frame is off.
+    nonisolated private static func render(_ buffer: CVPixelBuffer, prefs: Preferences, renderer: FrameRenderer) -> CGImage? {
         let screen = CIImage(cvPixelBuffer: buffer)
-        guard prefs.screenshotStyle == .framed else {
-            return renderer.cgImage(screen, size: screen.extent.size)
-        }
         let layout = DeviceLayout(screenPixels: screen.extent.size, flip: prefs.flipLandscape)
         let canvas = FrameRenderer.canvasSize(layout: layout, prefs: prefs, maxLongEdge: 8192)
-        let image = renderer.render(screen: screen, layout: layout, prefs: prefs, canvas: canvas)
-        return renderer.cgImage(image, size: canvas)
+        return renderer.cgImage(renderer.render(screen: screen, layout: layout, prefs: prefs, canvas: canvas), size: canvas)
     }
 
-    /// Full-resolution PNG to the Desktop (and the clipboard, if enabled).
-    @discardableResult
-    func saveScreenshot(prefs: Preferences) -> URL? {
-        guard let image = screenshot(prefs: prefs),
-              let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])
-        else { return nil }
-        let url = prefs.screenshotDirectory.appendingPathComponent("\(fileStem()).png")
-        do {
-            try png.write(to: url)
-        } catch {
-            report("Couldn’t Save Screenshot", error.localizedDescription)
-            return nil
-        }
-        if prefs.copyScreenshots { Self.copy(image) }
-        feedback()
-        show(SavedNotice(text: "Saved to \(Self.displayName(url.deletingLastPathComponent()))", url: url))
-        return url
+    /// Full-resolution PNG to the Desktop and the clipboard.
+    func saveScreenshot(prefs: Preferences) {
+        capture(prefs: prefs, save: true)
     }
 
     func copyScreenshot(prefs: Preferences) {
-        guard let image = screenshot(prefs: prefs) else { return }
-        Self.copy(image)
+        capture(prefs: prefs, save: false)
+    }
+
+    private func capture(prefs: Preferences, save: Bool) {
+        guard let buffer = hub.lastFrame else { return }
         feedback()
-        show(SavedNotice(text: "Copied to Clipboard", url: nil))
+        let renderer = renderer
+        let url = prefs.screenshotDirectory.appendingPathComponent("\(fileStem()).png")
+        captureQueue.async { [weak self] in
+            let image = Self.render(buffer, prefs: prefs, renderer: renderer)
+            var failure: String?
+            if save {
+                if let image, let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) {
+                    do { try png.write(to: url) } catch { failure = error.localizedDescription }
+                } else {
+                    failure = "The screenshot could not be rendered."
+                }
+            }
+            Task { @MainActor in
+                guard let self else { return }
+                if let failure {
+                    self.report("Couldn’t Save Screenshot", failure)
+                    return
+                }
+                if let image { Self.copy(image) }
+                self.show(save
+                    ? SavedNotice(text: "Saved to \(Self.displayName(url.deletingLastPathComponent()))", url: url)
+                    : SavedNotice(text: "Copied", url: nil))
+            }
+        }
     }
 
     func revealNotice() {
@@ -255,15 +268,15 @@ final class MirrorSession {
 
     private func startRecording(prefs: Preferences) {
         guard canCapture else { return }
-        let style = prefs.recordingStyle == .raw ? prefs.rawVariant : prefs
         let layout = DeviceLayout(screenPixels: videoSize, flip: prefs.flipLandscape)
-        let canvas = FrameRenderer.canvasSize(layout: layout, prefs: style, maxLongEdge: 3840)
-        let alpha = !style.isRaw && style.backdrop == .transparent
+        let canvas = FrameRenderer.canvasSize(layout: layout, prefs: prefs, maxLongEdge: 3840)
+        // A framed recording keeps the transparent corners, like the window and screenshots.
+        let alpha = prefs.showBezel
         let url = prefs.recordingDirectory.appendingPathComponent("\(fileStem()).mov")
 
         do {
-            let recorder = try Recorder(url: url, size: canvas, alpha: alpha, audio: prefs.recordAudio)
-            hub.begin(RecordingJob(recorder: recorder, prefs: style, canvas: canvas))
+            let recorder = try Recorder(url: url, size: canvas, alpha: alpha, audio: true)
+            hub.begin(RecordingJob(recorder: recorder, prefs: prefs, canvas: canvas))
             recordingStartedAt = Date()
         } catch {
             report("Couldn’t Start Recording", error.localizedDescription)
@@ -294,7 +307,8 @@ final class MirrorSession {
     private func fileStem() -> String {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd 'at' HH.mm.ss"
-        return "\(device?.name ?? "iPhone") \(formatter.string(from: Date()))"
+        let name = (device?.name ?? "iPhone").replacingOccurrences(of: "/", with: "-")
+        return "\(name) \(formatter.string(from: Date()))"
     }
 
     private static func displayName(_ folder: URL) -> String {
@@ -340,7 +354,13 @@ final class FrameHub: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate,
     private var frameDate = Date.distantPast
     private var size = CGSize.zero
     private var job: RecordingJob?
-    var onSizeChange: ((CGSize) -> Void)?
+    private var sizeHandler: (@Sendable (CGSize) -> Void)?
+
+    /// Set from the main actor, called on the frame queue.
+    var onSizeChange: (@Sendable (CGSize) -> Void)? {
+        get { lock.withLock { sizeHandler } }
+        set { lock.withLock { sizeHandler = newValue } }
+    }
 
     init(queue: DispatchQueue) {
         self.queue = queue
@@ -381,13 +401,13 @@ final class FrameHub: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate,
         }
         guard let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         let newSize = CGSize(width: CVPixelBufferGetWidth(buffer), height: CVPixelBufferGetHeight(buffer))
-        let (changed, job): (Bool, RecordingJob?) = lock.withLock {
+        let (changed, job, handler): (Bool, RecordingJob?, (@Sendable (CGSize) -> Void)?) = lock.withLock {
             frame = buffer
             frameDate = Date()
             defer { size = newSize }
-            return (newSize != size, self.job)
+            return (newSize != size, self.job, sizeHandler)
         }
-        if changed { onSizeChange?(newSize) }
+        if changed { handler?(newSize) }
         job?.appendVideo(buffer, at: CMSampleBufferGetPresentationTimeStamp(sampleBuffer))
     }
 }
