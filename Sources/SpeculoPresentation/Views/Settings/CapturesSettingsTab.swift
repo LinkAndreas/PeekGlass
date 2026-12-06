@@ -23,14 +23,12 @@ struct CapturesSettingsTab: View {
                     Text("Frame")
                     Text("None captures the bare screen.")
                 }
-            }
-            Section("Background") {
-                PreviewRow {
+                LabeledContent("Background") {
                     BackgroundPicker(background: $settings.prefs.captureStyle.background)
-                } caption: {
-                    BackgroundCaption(background: $settings.prefs.captureStyle.background, none: .transparent)
                 }
-                if !style.isPlain {
+            }
+            if !style.isPlain {
+                Section("Layout") {
                     LabeledContent("Padding") {
                         Slider(value: $settings.prefs.captureStyle.padding, in: CaptureStyle.paddingRange)
                             .labelsHidden()

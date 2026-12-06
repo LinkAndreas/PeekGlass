@@ -1,26 +1,26 @@
 import SwiftUI
 import SpeculoDomain
 
-/// A line, inside the picker's row, naming the chosen frame, with a color well for a custom color.
+/// The chosen frame's name in small type under the swatches, with a color well for a custom color.
 struct FrameCaption: View {
     let frame: FrameStyle
     @Binding var customColor: RGBA
 
     var body: some View {
-        HStack(spacing: 8) {
-            Text("Finish")
-            Spacer()
-            HStack(spacing: 8) {
-                Text(frame.title)
-                    .foregroundStyle(.secondary)
-                if frame == .custom {
-                    ColorPicker("Frame color", selection: Binding(
-                        get: { customColor.color },
-                        set: { customColor = RGBA($0) }
-                    ), supportsOpacity: false)
-                    .labelsHidden()
-                }
+        HStack(spacing: 6) {
+            if frame == .custom {
+                ColorPicker("Frame color", selection: Binding(
+                    get: { customColor.color },
+                    set: { customColor = RGBA($0) }
+                ), supportsOpacity: false)
+                .labelsHidden()
+                .controlSize(.small)
             }
+            Text(frame.title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
+        .frame(minHeight: 18)
+        .padding(.trailing, 3)
     }
 }

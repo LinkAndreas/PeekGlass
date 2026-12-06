@@ -1,41 +1,41 @@
 import SwiftUI
 import SpeculoDomain
 
-/// A line, inside the picker's row, naming the chosen background; a color gets its color well and a picture its
-/// Choose… button.
+/// The chosen background's name in small type under the swatches; a color gets its color well
+/// and a picture its Choose… button.
 struct BackgroundCaption: View {
-    var title = "Background"
     @Binding var background: CaptureBackground
     let none: BackgroundNone
 
     var body: some View {
-        HStack(spacing: 8) {
-            Text(title)
-            Spacer()
-            HStack(spacing: 8) {
+        HStack(spacing: 6) {
             switch background {
             case .none:
-                Text(none.title).foregroundStyle(.secondary)
+                Text(none.title).font(.caption).foregroundStyle(.secondary)
             case .gradient(let preset):
-                Text(preset.title).foregroundStyle(.secondary)
+                Text(preset.title).font(.caption).foregroundStyle(.secondary)
             case .color(let rgba):
-                Text("Color").foregroundStyle(.secondary)
                 ColorPicker("Background color", selection: Binding(
                     get: { rgba.color },
                     set: { background = .color(RGBA($0)) }
                 ), supportsOpacity: false)
                 .labelsHidden()
+                .controlSize(.small)
+                Text("Color").font(.caption).foregroundStyle(.secondary)
             case .image(let url):
-                Text(url.lastPathComponent)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-                    .foregroundStyle(.secondary)
                 Button("Choose…") {
                     if let chosen = ImagePanel.choose(from: url) { background = .image(chosen) }
                 }
                 .controlSize(.small)
+                Text(url.lastPathComponent)
+                    .font(.caption)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .frame(maxWidth: 160, alignment: .trailing)
+                    .foregroundStyle(.secondary)
             }
         }
+        .frame(minHeight: 18)
+        .padding(.trailing, 3)
     }
-}
 }
