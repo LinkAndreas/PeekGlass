@@ -65,9 +65,9 @@ public struct Preferences: Equatable, Sendable {
     /// The color last picked for the capture background, kept while another is chosen.
     public var captureBackgroundColor: RGBA
 
-    /// Where screenshots are saved; `nil` means the standard place (the Desktop).
+    /// Where screenshots are saved; `nil` means the standard place (Pictures).
     public var screenshotFolder: URL?
-    /// Where recordings are saved; `nil` means the standard place (the Desktop).
+    /// Where recordings are saved; `nil` means the standard place (Movies).
     public var recordingFolder: URL?
     /// A saved screenshot is put on the clipboard too.
     public var copyScreenshotWhenSaving: Bool

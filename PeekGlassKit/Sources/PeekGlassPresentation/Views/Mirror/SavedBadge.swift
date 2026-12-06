@@ -1,7 +1,7 @@
 import SwiftUI
 import PeekGlassDomain
 
-/// "Saved to Desktop" confirmation; clicking it shows the file in Finder.
+/// "Saved to Pictures" confirmation; clicking it shows the file in Finder.
 struct SavedBadge: View {
     let notice: SavedNotice
     let reveal: () -> Void

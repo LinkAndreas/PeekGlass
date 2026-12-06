@@ -20,7 +20,7 @@ struct HoverControls: View {
             .disabled(!mirror.canCapture && !mirror.isRecording)
 
             HoverButton(symbol: "camera", label: "Save Screenshot",
-                        help: "Screenshot to Desktop  ⌘S · Right-click to copy",
+                        help: "Save Screenshot  ⌘S · Right-click to copy",
                         unavailableHelp: "Available once the screen is showing") {
                 mirror.saveScreenshot(prefs: settings.prefs)
             }

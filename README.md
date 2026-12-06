@@ -22,7 +22,9 @@ gets its own window; the Window menu lists connected devices without a window, t
 The project signs automatically with its development team, so the camera permission survives
 rebuilds. To build under your own account, change the team and the bundle identifier in the
 PeekGlass target's Signing & Capabilities. The Info.plist is generated from the target's build
-settings; the camera and microphone entitlements are in `PeekGlass/PeekGlass.entitlements`.
+settings. The app runs in the App Sandbox; its entitlements (`PeekGlass/PeekGlass.entitlements`)
+allow the camera and microphone (the device's screen and sound), Pictures and Movies, and
+folders and pictures the user chooses, kept across launches as security-scoped bookmarks.
 
 The project file is stored as JSON. Xcode reads it as is, but writes it back in its own format
 when you change a setting there; `plutil -convert json -r PeekGlass.xcodeproj/project.pbxproj`
@@ -48,7 +50,7 @@ PeekGlass › Settings… (⌘,) has one topic per tab. Changes apply immediatel
 - **Captures**, how screenshots and recordings look, with a live preview:
   - Frame: Same as Window, or None.
   - Background: 16 solid colors, 16 gradients, a custom color or a picture. Padding, drop shadow and aspect ratio appear once a background is chosen.
-- **Saving**, where captures go (the Desktop unless changed, with a reset), copying saved
+- **Saving**, where captures go (Pictures and Movies unless changed, with a reset), copying saved
   screenshots to the clipboard, the shutter sound.
 
 The menu bar keeps only what a mirroring app needs:
@@ -68,8 +70,8 @@ There are no documents, so there's no File menu; Help keeps macOS's menu search.
 
 By default, captures are exactly what the window shows: the framed device on a transparent
 background, or the bare screen with no frame. With a background they become presentation-ready
-images and videos. By default screenshots go to the Desktop and the clipboard and
-recordings (HEVC with alpha when framed) also go to the Desktop; Settings › Saving can send either somewhere else and reset it to the Desktop.
+images and videos. By default screenshots go to Pictures and the clipboard, and
+recordings (HEVC with alpha when framed) go to Movies; Settings › Saving can send either somewhere else, the Desktop included, and reset it.
 
 ## Architecture
 
@@ -109,7 +111,7 @@ concrete implementations and wires the object graph. Each mirror window asks it 
 | `ScreenRecording` | `FrameScreenRecorder` | `AVAssetWriter` (HEVC / HEVC-alpha + AAC) |
 | `FileRevealing` | `FinderRevealer` | Finder |
 | `CaptureFeedback` | `SystemSoundFeedback` | System sound |
-| `CaptureDestinations` | `StandardCaptureDestinations` | The Desktop |
+| `CaptureDestinations` | `StandardCaptureDestinations` | Pictures and Movies |
 | `PreferencesStore` | `UserDefaultsPreferencesStore` | User defaults |
 
 Presentation adds one port of its own, `CapturePreviewSource`, for the live preview layer.

@@ -1,12 +1,14 @@
 import Foundation
 import PeekGlassDomain
+import PeekGlassShared
 
-/// Screenshots and recordings both land on the Desktop, where the system puts its own captures.
+/// Screenshots go to Pictures and recordings to Movies: the App Sandbox can open those
+/// without asking, unlike the Desktop, which the user can still choose in Settings.
 public struct StandardCaptureDestinations: CaptureDestinations {
     public init() {}
 
-    public var screenshots: URL { FileManager.default.urls(for: .desktopDirectory, in: .userDomainMask)[0] }
-    public var recordings: URL { FileManager.default.urls(for: .desktopDirectory, in: .userDomainMask)[0] }
+    public var screenshots: URL { HomeFolders.pictures }
+    public var recordings: URL { HomeFolders.movies }
 
     public func displayName(of folder: URL) -> String {
         FileManager.default.displayName(atPath: folder.path)

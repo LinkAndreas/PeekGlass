@@ -125,7 +125,7 @@ public final class MirrorViewModel: RecordingStoppable {
 
     // MARK: Screenshots
 
-    /// Full-resolution PNG to the chosen folder (the Desktop unless changed in Settings).
+    /// Full-resolution PNG to the chosen folder (Pictures unless changed in Settings).
     func saveScreenshot(prefs: Preferences) {
         let folder = services.destinations.usableFolder(prefs.screenshotFolder,
                                                         standard: services.destinations.screenshots)
