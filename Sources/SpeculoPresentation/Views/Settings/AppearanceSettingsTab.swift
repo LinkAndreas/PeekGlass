@@ -32,14 +32,10 @@ struct AppearanceSettingsTab: View {
                 }
             }
             Section("Full Screen") {
-                LabeledContent {
-                    BackgroundPicker(background: $settings.prefs.fullScreenBackground, none: .black,
-                                     lastColor: $settings.prefs.fullScreenBackgroundColor,
-                                     hovered: $hoveredBackground)
-                } label: {
-                    Text("Background")
-                    Text("Shown around the device in full screen.")
-                }
+                BackgroundPicker(title: "Background", description: "Shown around the device in full screen.",
+                                 background: $settings.prefs.fullScreenBackground, none: .black,
+                                 lastColor: $settings.prefs.fullScreenBackgroundColor,
+                                 hovered: $hoveredBackground)
             }
         }
         .modifier(SettingsForm())

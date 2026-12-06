@@ -40,10 +40,10 @@ Speculo › Settings… (⌘,) has one topic per tab. Changes apply immediately,
 - **Appearance**, how the device looks on the Mac:
   - The frame: none, eight finishes like the real devices', or a custom color.
   - Which side the camera is on when the device is turned sideways.
-  - The full-screen background. One preview shows all three, and follows the pointer over the swatches.
+  - The full-screen background, from the same solids and gradients. One preview shows all three, and follows the pointer over the swatches.
 - **Captures**, how screenshots and recordings look, with a live preview:
   - Frame: Same as Window, or None.
-  - Background. Padding, drop shadow and aspect ratio appear once a background is chosen.
+  - Background: 16 solid colors, 16 gradients, a custom color or a picture. Padding, drop shadow and aspect ratio appear once a background is chosen.
 - **Saving**, where captures go (the Desktop unless changed, with a reset), copying saved
   screenshots to the clipboard, the shutter sound.
 
@@ -51,9 +51,9 @@ The menu bar keeps only what a mirroring app needs:
 
 - **Device**: Save Screenshot, Copy Screenshot, Start Recording, Play Sound.
 - **View**: Frame, the size presets, Enter Full Screen.
-- **Window**: Minimize, Keep on Top, and connected devices that have no window open.
+- **Window**: Close, Minimize, Keep on Top, and connected devices that have no window open.
 
-There's no text to edit and no help book, so there are no Edit or Help menus.
+There are no documents, no text to edit and no help book, so there are no File, Edit or Help menus.
 
 | | |
 |---|---|

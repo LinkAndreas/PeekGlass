@@ -4,8 +4,9 @@ import SpeculoDomain
 /// The menu bar, trimmed to what a mirroring app needs:
 /// - Device: captures and sound.
 /// - View: frame, sizes, full screen.
-/// - Window: minimise, Keep on Top, and connected devices without a window.
-/// There's no text to edit and no help book, so Edit and Help are gone (see AppDelegate).
+/// - Window: Close, Minimize, Keep on Top, and connected devices without a window.
+/// There are no documents, no text to edit and no help book, so File, Edit and Help are gone
+/// (see AppDelegate).
 public struct AppCommands: Commands {
     let settings: AppSettings
     let devices: DevicesViewModel
@@ -43,7 +44,8 @@ public struct AppCommands: Commands {
             FullScreenButton(context: context)
         }
 
-        // Zoom fights the locked aspect ratio, so only Minimise stays.
+        // Zoom fights the locked aspect ratio, so only Minimize stays. Without a File menu,
+        // macOS lists Close and Close All here itself.
         CommandGroup(replacing: .windowSize) {
             Button("Minimize") { NSApp.keyWindow?.miniaturize(nil) }
                 .keyboardShortcut("m")

@@ -21,6 +21,11 @@ final class ColorPanel: NSObject {
         panel.orderFront(nil)
     }
 
+    /// Stops reporting changes, for when another choice replaces the color being edited.
+    func stopEditing() {
+        onChange = nil
+    }
+
     @objc private func colorChanged(_ panel: NSColorPanel) {
         guard let color = panel.color.usingColorSpace(.sRGB) else { return }
         onChange?(RGBA(red: color.redComponent, green: color.greenComponent, blue: color.blueComponent))

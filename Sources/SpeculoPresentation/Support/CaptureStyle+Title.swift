@@ -15,3 +15,7 @@ extension CaptureAspect {
 extension BackgroundPreset {
     var title: String { rawValue.capitalized }
 }
+
+extension SolidPreset {
+    var title: String { rawValue.capitalized }
+}

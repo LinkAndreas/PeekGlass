@@ -49,3 +49,18 @@ struct CaptureStyleTests {
         #expect(!Preferences(frame: .dark, captureStyle: CaptureStyle(background: .gradient(.mint))).capturesHaveTransparency)
     }
 }
+
+@Suite struct BackgroundPresetTests {
+    @Test func solidsAreDistinctAndFoundByColor() {
+        let colors = SolidPreset.allCases.map(\.color)
+        #expect(Set(colors).count == colors.count)
+        for solid in SolidPreset.allCases {
+            #expect(SolidPreset(solid.color) == solid)
+        }
+        #expect(SolidPreset(RGBA(hex: 0x123456)) == nil)
+    }
+
+    @Test func gradientsHaveAtLeastTwoStops() {
+        #expect(BackgroundPreset.allCases.allSatisfy { $0.colors.count >= 2 })
+    }
+}
