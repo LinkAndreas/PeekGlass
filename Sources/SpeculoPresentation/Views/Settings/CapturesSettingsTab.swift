@@ -27,8 +27,9 @@ struct CapturesSettingsTab: View {
             Section("Background") {
                 PreviewRow {
                     BackgroundPicker(background: $settings.prefs.captureStyle.background)
+                } caption: {
+                    BackgroundCaption(background: $settings.prefs.captureStyle.background, none: .transparent)
                 }
-                BackgroundCaption(background: $settings.prefs.captureStyle.background, none: .transparent)
                 if !style.isPlain {
                     LabeledContent("Padding") {
                         Slider(value: $settings.prefs.captureStyle.padding, in: CaptureStyle.paddingRange)

@@ -1,7 +1,7 @@
 import SwiftUI
 import SpeculoDomain
 
-/// A row naming the chosen background; a color gets its color well and a picture its
+/// A line, inside the picker's row, naming the chosen background; a color gets its color well and a picture its
 /// Choose… button.
 struct BackgroundCaption: View {
     var title = "Background"
@@ -9,7 +9,9 @@ struct BackgroundCaption: View {
     let none: BackgroundNone
 
     var body: some View {
-        LabeledContent(title) {
+        HStack(spacing: 8) {
+            Text(title)
+            Spacer()
             HStack(spacing: 8) {
             switch background {
             case .none:

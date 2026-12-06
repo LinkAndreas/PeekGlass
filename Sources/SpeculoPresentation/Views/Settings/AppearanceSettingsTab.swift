@@ -11,8 +11,9 @@ struct AppearanceSettingsTab: View {
             Section("Frame") {
                 PreviewRow {
                     FramePicker(frame: $settings.prefs.frame, customColor: $settings.prefs.customFrameColor)
+                } caption: {
+                    FrameCaption(frame: settings.prefs.frame, customColor: $settings.prefs.customFrameColor)
                 }
-                FrameCaption(frame: settings.prefs.frame, customColor: $settings.prefs.customFrameColor)
                 LabeledContent {
                     LandscapeCameraPicker(cameraOnRight: $settings.prefs.flipLandscape,
                                           frameColor: settings.prefs.frameColor)
@@ -28,8 +29,9 @@ struct AppearanceSettingsTab: View {
                                           frameColor: settings.prefs.frameColor)
                         BackgroundPicker(background: $settings.prefs.fullScreenBackground, none: .black)
                     }
+                } caption: {
+                    BackgroundCaption(background: $settings.prefs.fullScreenBackground, none: .black)
                 }
-                BackgroundCaption(background: $settings.prefs.fullScreenBackground, none: .black)
             }
         }
         .modifier(SettingsForm())

@@ -1,13 +1,15 @@
 import SwiftUI
 import SpeculoDomain
 
-/// A row naming the chosen frame, with a color well for a custom color.
+/// A line, inside the picker's row, naming the chosen frame, with a color well for a custom color.
 struct FrameCaption: View {
     let frame: FrameStyle
     @Binding var customColor: RGBA
 
     var body: some View {
-        LabeledContent("Finish") {
+        HStack(spacing: 8) {
+            Text("Finish")
+            Spacer()
             HStack(spacing: 8) {
                 Text(frame.title)
                     .foregroundStyle(.secondary)
