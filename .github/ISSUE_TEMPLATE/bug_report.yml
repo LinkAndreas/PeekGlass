@@ -1,0 +1,45 @@
+name: Bug report
+description: Something in PeekGlass doesn’t work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Connect the device
+        2. …
+  - type: input
+    id: peekglass-version
+    attributes:
+      label: PeekGlass version
+      description: PeekGlass › About PeekGlass
+      placeholder: 1.0.0 (1)
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      placeholder: macOS 27.2
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and its iOS or iPadOS version
+      placeholder: iPhone 17 Pro, iOS 27.2
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recordings
+      description: Drag them in here if they help. Please hide anything personal on the device’s screen.
