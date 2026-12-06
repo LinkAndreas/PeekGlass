@@ -1,3 +1,7 @@
+import SpeculoDomain
+import SpeculoData
+import SpeculoPresentation
+
 /// The composition root: the one place that chooses concrete implementations and wires the
 /// object graph. Everything else receives its dependencies; nothing reaches for a global.
 @MainActor
@@ -19,11 +23,11 @@ final class AppComposition {
             capture: capture,
             preview: capture,
             screenshots: FrameScreenshotter(
-                frames: capture.frames,
+                capture: capture,
                 exporter: PNGImageExporter(),
                 clipboard: PasteboardImageClipboard()
             ),
-            recorder: FrameScreenRecorder(frames: capture.frames, writers: AssetMovieWriterFactory()),
+            recorder: FrameScreenRecorder(capture: capture, writers: AssetMovieWriterFactory()),
             recordings: recordings,
             feedback: SystemSoundFeedback(),
             revealer: FinderRevealer(),

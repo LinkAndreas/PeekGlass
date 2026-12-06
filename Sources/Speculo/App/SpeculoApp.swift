@@ -1,4 +1,7 @@
 import SwiftUI
+import SpeculoDomain
+import SpeculoData
+import SpeculoPresentation
 
 @main
 struct SpeculoApp: App {

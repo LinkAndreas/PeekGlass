@@ -1,4 +1,7 @@
 import AppKit
+import SpeculoDomain
+import SpeculoData
+import SpeculoPresentation
 
 /// Owns the composition root for the app's lifetime and forwards app lifecycle events to it.
 final class AppDelegate: NSObject, NSApplicationDelegate {

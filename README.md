@@ -37,7 +37,9 @@ bare screen with Frame set to None. Screenshots go to the Desktop and the clipbo
 
 ## Architecture
 
-Speculo follows clean architecture: four layers, each depending only on the ones inside it.
+Speculo follows clean architecture. Each layer is its own Swift package target, so the compiler
+enforces the dependency rule: a layer can only see the targets it depends on, and only what they
+declare `public`.
 
 ```
 App  ──►  Presentation  ──►  Domain  ◄──  Data
@@ -47,11 +49,11 @@ App  ──►  Presentation  ──►  Domain  ◄──  Data
 
 | Layer | Contents | May import |
 |---|---|---|
-| `Domain` | Entities (`MirrorState`, `Preferences`, `RGBA`, `FrameStyle`, `MirrorDevice`), the device catalog and geometry (`DeviceCatalog`, `DeviceLayout`), use-case services (`ConnectionMonitor`, `RecordingRegistry`, `CaptureFileNaming`) and the ports below | Foundation only |
-| `Data` | Adapters that implement the ports with system frameworks: capture, discovery, permission, recording, screenshots, the Core Image `FrameRenderer`, persistence, Finder, sound, folders | System frameworks, Domain, Shared |
-| `Presentation` | View models (`MirrorViewModel`, `DevicesViewModel`, `AppSettings`), SwiftUI views (one per file) and window management | SwiftUI/AppKit, Domain, Shared |
-| `Shared` | Turning pure `DeviceGeometry` into paths and colors (continuous corners) | CoreGraphics, SwiftUI `Path` |
-| `App` | Entry point, app delegate, menus and the composition root | Everything |
+| `SpeculoDomain` | Entities (`MirrorState`, `Preferences`, `RGBA`, `FrameStyle`, `MirrorDevice`), the device catalog and geometry (`DeviceCatalog`, `DeviceLayout`), use-case services (`ConnectionMonitor`, `RecordingRegistry`, `CaptureFileNaming`) and the ports below | Foundation (plus CoreGraphics for `CGRect`/`CGSize`) |
+| `SpeculoData` | Adapters that implement the ports with system frameworks: capture, discovery, permission, recording, screenshots, the Core Image `FrameRenderer`, persistence, Finder, sound, folders | System frameworks, Domain, Shared |
+| `SpeculoPresentation` | View models (`MirrorViewModel`, `DevicesViewModel`, `AppSettings`), SwiftUI views (one per file), menu commands and window management | SwiftUI/AppKit, Domain, Shared |
+| `SpeculoShared` | Turning pure `DeviceGeometry` into paths and colors (continuous corners) | CoreGraphics, SwiftUI `Path`, Domain |
+| `Speculo` (App) | Entry point, app delegate and the composition root | Everything |
 
 **Composition root.** `AppComposition` (owned by `AppDelegate`) is the only place that picks
 concrete implementations and wires the object graph. Each mirror window asks it for a new
@@ -79,6 +81,14 @@ Presentation adds one port of its own, `CapturePreviewSource`, for the live prev
 the stored format can change without touching the domain (and old keys keep loading). Domain
 geometry is pure numbers (`DeviceGeometry`, `RoundedRect`); paths and `CGColor`s are built in
 `Shared`, and SwiftUI colors and titles in `Presentation/Support`.
+
+**Public surface.** Data exposes only its adapters, their initializers and the port methods they
+implement; helpers such as `FrameHub`, `RecordingJob` and `FrameRenderer` stay internal.
+Presentation exposes only what the app entry point needs: the view models, `DevicesView`,
+`MirrorWindow` and `AppCommands`.
+
+**Tests.** `swift test` runs the `SpeculoTests` target: the device catalog, `ConnectionMonitor`
+and the stored preferences format.
 
 **Adding a device** is one line in `DeviceCatalog`. New generations reuse a `DeviceFrame` family, a
 new kind of camera cutout is one case in `Cutout`, and a device with several displays (iPhone Duo)
