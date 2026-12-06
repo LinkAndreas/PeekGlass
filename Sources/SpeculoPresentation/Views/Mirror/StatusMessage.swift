@@ -1,7 +1,8 @@
 import SwiftUI
 import SpeculoDomain
 
-/// A calm, centered message on the device screen.
+/// A calm, centered message on the device screen. Its type scales with the screen, so it reads
+/// as clearly on a large window as on a small one, like the device's own lock screen text.
 struct StatusMessage: View {
     let symbol: String?
     let title: String
@@ -10,36 +11,45 @@ struct StatusMessage: View {
     var retry: (() -> Void)?
 
     var body: some View {
-        VStack(spacing: 10) {
-            if let symbol {
-                Image(systemName: symbol)
-                    .font(.system(size: 28, weight: .regular))
-                    .foregroundStyle(Brand.phoneGradient)
-                    .padding(.bottom, 4)
-            } else {
-                ProgressView()
-                    .controlSize(.regular)
-                    .tint(Brand.amberLight)
-                    .padding(.bottom, 4)
+        GeometryReader { proxy in
+            // 1 at the width of a small window's screen; never smaller than the system's
+            // regular sizes, and capped so a full-screen iPad doesn't shout.
+            let unit = min(max(min(proxy.size.width, proxy.size.height * 0.6) / 300, 1), 2.4)
+            VStack(spacing: 10 * unit) {
+                if let symbol {
+                    Image(systemName: symbol)
+                        .font(.system(size: 34 * unit, weight: .medium))
+                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(Brand.amberLight)
+                        .padding(.bottom, 4 * unit)
+                } else {
+                    ProgressView()
+                        .controlSize(.regular)
+                        .scaleEffect(unit)
+                        .tint(Brand.amberLight)
+                        .frame(height: 30 * unit)
+                        .padding(.bottom, 4 * unit)
+                }
+                Text(title)
+                    .font(.system(size: 21 * unit, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white)
+                if let detail {
+                    Text(detail)
+                        .font(.system(size: 15 * unit))
+                        .foregroundStyle(.white.opacity(0.78))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if let retry {
+                    Button("Try Again", action: retry)
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(unit > 1.4 ? .extraLarge : .large)
+                        .padding(.top, 8 * unit)
+                }
             }
-            Text(title)
-                .font(.system(.headline, design: .rounded))
-                .foregroundStyle(.white)
-            if let detail {
-                Text(detail)
-                    .font(.callout)
-                    .foregroundStyle(.white.opacity(0.6))
-            }
-            if let retry {
-                Button("Try Again", action: retry)
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.regular)
-                    .padding(.top, 6)
-            }
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 24 * unit)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .multilineTextAlignment(.center)
-        .padding(24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(StatusBackground(dimmed: dimmed))
         .tint(Brand.accent)
         .allowsHitTesting(retry != nil)

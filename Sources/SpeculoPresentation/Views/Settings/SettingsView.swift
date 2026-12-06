@@ -18,11 +18,14 @@ public struct SettingsView: View {
             DeviceSettingsTab(settings: settings)
                 .tabItem { Label("Device", systemImage: "iphone") }
                 .tag(SettingsTab.device)
-            CaptureSettingsTab(settings: settings)
-                .tabItem { Label("Capture", systemImage: "camera.viewfinder") }
-                .tag(SettingsTab.capture)
+            CapturesSettingsTab(settings: settings)
+                .tabItem { Label("Captures", systemImage: "photo.on.rectangle") }
+                .tag(SettingsTab.captures)
+            SavingSettingsTab(settings: settings)
+                .tabItem { Label("Saving", systemImage: "folder") }
+                .tag(SettingsTab.saving)
         }
-        .frame(width: 500)
+        .frame(width: 520)
         .fixedSize(horizontal: false, vertical: true)
     }
 }

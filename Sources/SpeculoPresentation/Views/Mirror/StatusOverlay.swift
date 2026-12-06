@@ -15,12 +15,13 @@ struct StatusOverlay: View {
             SetupScreen()
         case .connecting:
             StatusMessage(symbol: nil, title: "Unlock \(deviceName ?? "Your Device")",
-                          detail: "Tap Trust if asked.")
+                          detail: "If asked, tap Trust on the device.")
         case .asleep:
-            StatusMessage(symbol: "lock.fill", title: "Screen Locked", detail: nil, dimmed: true)
+            StatusMessage(symbol: "lock.fill", title: "Screen Locked",
+                          detail: "Unlock \(deviceName ?? "your device") to see its screen.", dimmed: true)
         case .disconnected:
             StatusMessage(symbol: "cable.connector.slash", title: "Disconnected",
-                          detail: "Reconnect to continue.")
+                          detail: "Connect it with a cable to continue.")
         case .failed(let error):
             StatusMessage(symbol: "exclamationmark.triangle.fill", title: "Couldn’t Start Mirroring",
                           detail: error, retry: retry)

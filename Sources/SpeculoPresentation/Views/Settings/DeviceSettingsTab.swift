@@ -8,14 +8,8 @@ struct DeviceSettingsTab: View {
     var body: some View {
         @Bindable var settings = settings
         Form {
-            Section {
-                FramePicker(selection: $settings.prefs.frame)
-            } header: {
-                Text("Frame")
-            } footer: {
-                Text("Screenshots and recordings use the same frame unless you change it under Capture.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+            Section("Frame") {
+                FramePicker(frame: $settings.prefs.frame, customColor: $settings.prefs.customFrameColor)
             }
             Section {
                 LabeledContent {
@@ -28,9 +22,15 @@ struct DeviceSettingsTab: View {
                     .fixedSize()
                 } label: {
                     Text("Camera in landscape")
-                    Text("iOS doesn’t report which side it’s on.")
+                    Text("The side of the screen the camera is on.")
                 }
-                Toggle("Play device audio", isOn: $settings.prefs.playAudio)
+                Toggle("Play device sound", isOn: $settings.prefs.playAudio)
+            }
+            Section {
+                BackgroundPicker(background: $settings.prefs.fullScreenBackground, none: .black)
+                BackgroundDetail(background: $settings.prefs.fullScreenBackground)
+            } header: {
+                Text("Full-Screen Background")
             }
         }
         .formStyle(.grouped)

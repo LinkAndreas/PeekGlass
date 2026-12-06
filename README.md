@@ -31,11 +31,19 @@ appear when the pointer moves over it and fade once it rests. Drag the device to
 corner to resize it, or pick a size (50%, 75%, 100% pixel for pixel, real-world) in the Device
 menu.
 
-Speculo › Settings… (⌘,) has three tabs. Changes apply immediately, and the window reopens on the last tab used.
+Speculo › Settings… (⌘,) follows the system's own settings windows. Changes apply immediately, and it reopens on the last tab used.
 
-- **General:** when a device connects, open its window and bring Speculo to the front. Keep new windows on top. Quit when the last window closes.
-- **Device:** the frame, chosen from thumbnails. Which side the camera is on in landscape. Device audio.
-- **Capture:** whether screenshots and recordings include the frame, which allows bare screens while the window stays framed. Where each is saved. Copying saved screenshots. The shutter sound.
+- **General:** when a device connects, open its window and bring Speculo to the front. Keep new windows on top. Quit when the last window is closed.
+- **Device:**
+  - The frame finish: none, eight finishes like the real devices', or any custom color.
+  - Which side the camera is on in landscape.
+  - Device sound.
+  - The full-screen background: black, a gradient, a color or a picture.
+- **Captures,** with a live preview:
+  - Whether the device frame is included.
+  - A clean status bar (the time you choose, full signal and battery).
+  - A background (none, gradients, a color or a picture), padding, shadow and canvas shape (Automatic, 1:1, 4:5, 16:9, 9:16).
+- **Saving:** folders for screenshots and recordings, copying saved screenshots to the clipboard, the shutter sound.
 
 Per-window choices (size presets, Keep on Top) stay in the Device menu.
 
@@ -45,8 +53,9 @@ Per-window choices (size presets, Keep on Top) stay in the Device menu.
 | Hover, top corner | Close ⌘W · Full Screen ⌃⌘F (or double-click the device) |
 | Right-click / Device menu | Everything above, plus Copy Screenshot ⇧⌘C, Frame (Dark · Light · None), Camera on Right in Landscape |
 
-Captures are exactly what the window shows: the framed device on a transparent background, or the
-bare screen with Frame set to None. By default screenshots go to the Desktop and the clipboard and
+By default, captures are exactly what the window shows: the framed device on a transparent
+background, or the bare screen with no frame. With a background they become presentation-ready
+images and videos. By default screenshots go to the Desktop and the clipboard and
 recordings (HEVC with alpha when framed) go to Movies; both folders can be changed in Settings.
 
 ## Architecture

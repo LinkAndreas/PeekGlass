@@ -5,12 +5,14 @@ import SpeculoDomain
 
 /// The stored format must keep loading what earlier versions saved.
 struct PreferencesRecordTests {
-    @Test(arguments: [FrameStyle.dark, .light, .none])
+    @Test(arguments: FrameStyle.allCases)
     func roundTrips(_ frame: FrameStyle) throws {
-        let preferences = Preferences(frame: frame, flipLandscape: true, playAudio: false,
+        let preferences = Preferences(frame: frame, customFrameColor: RGBA(red: 0.5, green: 0.25, blue: 0.75),
+                                      flipLandscape: true, playAudio: false, fullScreenBackground: .gradient(.ocean),
                                       openWindowsAutomatically: false, bringToFrontOnConnect: false,
                                       keepNewWindowsOnTop: true, quitWhenLastWindowCloses: false,
-                                      includeFrameInCaptures: false,
+                                      includeFrameInCaptures: false, captureStyle: CaptureStyle(background: .gradient(.mint)),
+                                      cleanStatusBar: true, statusBarTime: "10:09",
                                       screenshotFolder: URL(fileURLWithPath: "/tmp/Shots", isDirectory: true),
                                       recordingFolder: URL(fileURLWithPath: "/tmp/Movies", isDirectory: true),
                                       copyScreenshotWhenSaving: false, playScreenshotSound: false)
@@ -25,7 +27,7 @@ struct PreferencesRecordTests {
     }
 
     @Test func missingAndUnknownValuesFallBackToDefaults() throws {
-        let json = Data(#"{"frame":"titanium"}"#.utf8)
+        let json = Data(#"{"frame":"chrome"}"#.utf8)
         #expect(try JSONDecoder().decode(PreferencesRecord.self, from: json).preferences == Preferences())
     }
 
@@ -39,5 +41,21 @@ struct PreferencesRecordTests {
     @Test func capturesCanLeaveTheFrameOut() {
         #expect(Preferences(frame: .light, includeFrameInCaptures: false).forCapture.frame == .none)
         #expect(Preferences(frame: .light).forCapture.frame == .light)
+    }
+
+    @Test func customFrameUsesItsColor() {
+        let color = RGBA(red: 0.1, green: 0.2, blue: 0.3)
+        #expect(Preferences(frame: .custom, customFrameColor: color).bezelColor == color)
+        #expect(Preferences(frame: .none).frameColor == nil)
+        #expect(FrameStyle.allCases.filter { $0 != .custom && $0 != .none }.allSatisfy { $0.color != nil })
+    }
+
+    /// A value in an unexpected shape loses only itself, not the other preferences.
+    @Test func unreadableValueKeepsTheOthers() throws {
+        let json = Data(#"{"frame":"light","playAudio":false,"captureStyle":{"background":"gradient"},"keepNewWindowsOnTop":"yes"}"#.utf8)
+        let loaded = try JSONDecoder().decode(PreferencesRecord.self, from: json).preferences
+        #expect(loaded.frame == .light)
+        #expect(loaded.playAudio == false)
+        #expect(loaded.keepNewWindowsOnTop == false)
     }
 }

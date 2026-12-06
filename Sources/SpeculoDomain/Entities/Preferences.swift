@@ -2,20 +2,28 @@ import Foundation
 
 /// Everything the user can choose. Deliberately small.
 public struct Preferences: Equatable, Sendable {
-    public init(frame: FrameStyle = .dark, flipLandscape: Bool = false, playAudio: Bool = true,
+    public init(frame: FrameStyle = .dark, customFrameColor: RGBA = Preferences.defaultCustomFrameColor,
+                flipLandscape: Bool = false, playAudio: Bool = true,
+                fullScreenBackground: CaptureBackground = .none,
                 openWindowsAutomatically: Bool = true, bringToFrontOnConnect: Bool = true,
                 keepNewWindowsOnTop: Bool = false, quitWhenLastWindowCloses: Bool = true,
-                includeFrameInCaptures: Bool = true,
+                includeFrameInCaptures: Bool = true, captureStyle: CaptureStyle = CaptureStyle(),
+                cleanStatusBar: Bool = false, statusBarTime: String = Preferences.defaultStatusBarTime,
                 screenshotFolder: URL? = nil, recordingFolder: URL? = nil,
                 copyScreenshotWhenSaving: Bool = true, playScreenshotSound: Bool = true) {
         self.frame = frame
+        self.customFrameColor = customFrameColor
         self.flipLandscape = flipLandscape
         self.playAudio = playAudio
+        self.fullScreenBackground = fullScreenBackground
         self.openWindowsAutomatically = openWindowsAutomatically
         self.bringToFrontOnConnect = bringToFrontOnConnect
         self.keepNewWindowsOnTop = keepNewWindowsOnTop
         self.quitWhenLastWindowCloses = quitWhenLastWindowCloses
         self.includeFrameInCaptures = includeFrameInCaptures
+        self.captureStyle = captureStyle
+        self.cleanStatusBar = cleanStatusBar
+        self.statusBarTime = statusBarTime
         self.screenshotFolder = screenshotFolder
         self.recordingFolder = recordingFolder
         self.copyScreenshotWhenSaving = copyScreenshotWhenSaving
@@ -25,9 +33,14 @@ public struct Preferences: Equatable, Sendable {
     // MARK: Mirroring
 
     public var frame: FrameStyle
+    /// The frame color when `frame` is `.custom`.
+    public var customFrameColor: RGBA
+    public static let defaultCustomFrameColor = RGBA(hex: 0x6B4E9B)
     /// iOS doesn't report which way the device is turned in landscape.
     public var flipLandscape: Bool
     public var playAudio: Bool
+    /// Around the device in full screen; `.none` is black.
+    public var fullScreenBackground: CaptureBackground
 
     // MARK: Windows
 
@@ -43,6 +56,13 @@ public struct Preferences: Equatable, Sendable {
 
     /// Off: screenshots and recordings show the bare screen even when the window has a frame.
     public var includeFrameInCaptures: Bool
+    /// Background, padding, shadow and canvas shape of screenshots and recordings.
+    public var captureStyle: CaptureStyle
+    /// Captures show a tidy status bar (the chosen time, full signal and battery) instead of
+    /// the device's own.
+    public var cleanStatusBar: Bool
+    public var statusBarTime: String
+    public static let defaultStatusBarTime = "9:41"
 
     /// Where screenshots are saved; `nil` means the standard place (the Desktop).
     public var screenshotFolder: URL?
@@ -60,5 +80,13 @@ public struct Preferences: Equatable, Sendable {
         if !includeFrameInCaptures { capture.frame = .none }
         return capture
     }
-    public var bezelColor: RGBA { frame.color ?? .black }
+
+    /// Captures keep transparent areas (corners, padding) only without a background.
+    public var capturesHaveTransparency: Bool {
+        let capture = forCapture
+        return capture.captureStyle.isPlain && capture.showBezel
+    }
+    public var bezelColor: RGBA { frameColor ?? .black }
+    /// The frame's color, or `nil` without a frame.
+    public var frameColor: RGBA? { frame == .custom ? customFrameColor : frame.color }
 }

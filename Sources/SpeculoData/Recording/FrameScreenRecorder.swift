@@ -20,8 +20,10 @@ public final class FrameScreenRecorder: ScreenRecording {
     public func start(to url: URL, pictureSize: CGSize, preferences: Preferences) throws {
         let layout = DeviceLayout(screenPixels: pictureSize, flip: preferences.flipLandscape)
         let canvas = FrameRenderer.canvasSize(layout: layout, prefs: preferences, maxLongEdge: 3840)
-        // A framed recording keeps the transparent corners, like the window and screenshots.
-        let writer = try writers.makeWriter(url: url, size: canvas, alpha: preferences.showBezel, audio: true)
+        // A framed recording without a background keeps the transparent corners, like the
+        // window and screenshots.
+        let writer = try writers.makeWriter(url: url, size: canvas, alpha: preferences.capturesHaveTransparency,
+                                            audio: true)
         frames.beginRecording(RecordingJob(writer: writer, prefs: preferences, canvas: canvas))
     }
 

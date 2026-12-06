@@ -10,19 +10,16 @@ struct GeneralSettingsTab: View {
             Section("When a Device Connects") {
                 Toggle(isOn: $settings.prefs.openWindowsAutomatically) {
                     Text("Open its window")
-                    Text("When off, open it from the Window menu.")
+                    Text("If this is off, open it from the Window menu.")
                 }
                 Toggle("Bring Speculo to the front", isOn: $settings.prefs.bringToFrontOnConnect)
             }
             Section("Windows") {
                 Toggle(isOn: $settings.prefs.keepNewWindowsOnTop) {
                     Text("Keep new windows on top")
-                    Text("Change it for one window with Device › Keep on Top (⌥⌘T).")
+                    Text("To change this for one window, choose Device > Keep on Top.")
                 }
-                Toggle(isOn: $settings.prefs.quitWhenLastWindowCloses) {
-                    Text("Quit when the last window closes")
-                    Text("When off, Speculo keeps running and opens a window when a device connects.")
-                }
+                Toggle("Quit when the last window is closed", isOn: $settings.prefs.quitWhenLastWindowCloses)
             }
         }
         .formStyle(.grouped)
