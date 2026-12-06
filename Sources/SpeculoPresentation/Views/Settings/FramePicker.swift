@@ -2,10 +2,13 @@ import SwiftUI
 import SpeculoDomain
 
 /// The frame finishes as a row of swatches, like Accent color in System Settings: none, the
-/// real devices' finishes, and a custom color, with the choice named underneath.
+/// real devices' finishes, and a custom color, with the choice named underneath. Hovering a finish names it
+/// and reports it, so a preview can show it before it is chosen.
 struct FramePicker: View {
     @Binding var frame: FrameStyle
     @Binding var customColor: RGBA
+    /// The finish under the pointer, for previews.
+    @Binding var hovered: FrameStyle?
 
     var body: some View {
         VStack(alignment: .trailing, spacing: 4) {
@@ -15,20 +18,23 @@ struct FramePicker: View {
                 } fill: {
                     NoFrameSymbol()
                 }
+                .modifier(HoverReport(hovered: $hovered, value: FrameStyle.none))
                 ForEach(FrameStyle.finishes) { finish in
                     FrameSwatch(title: finish.title, isSelected: frame == finish) {
                         frame = finish
                     } fill: {
                         (finish.color ?? .black).color
                     }
+                    .modifier(HoverReport(hovered: $hovered, value: finish))
                 }
                 FrameSwatch(title: FrameStyle.custom.title, isSelected: frame == .custom) {
                     frame = .custom
                 } fill: {
                     AngularGradient(colors: [.red, .yellow, .green, .cyan, .blue, .purple, .red], center: .center)
                 }
+                .modifier(HoverReport(hovered: $hovered, value: FrameStyle.custom))
             }
-            FrameCaption(frame: frame, customColor: $customColor)
+            FrameCaption(frame: frame, hovered: hovered, customColor: $customColor)
         }
     }
 }

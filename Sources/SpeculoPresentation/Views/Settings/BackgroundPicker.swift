@@ -3,10 +3,13 @@ import SpeculoDomain
 
 /// The background choices as a row of swatches (none, the gradients, a color and a picture),
 /// centered, named underneath, like Accent color in System Settings.
+/// Hovering a preset names it and reports it, so a preview can show it before it is chosen.
 struct BackgroundPicker: View {
     @Binding var background: CaptureBackground
     /// What no background means here: transparent for captures, black for full screen.
     var none = BackgroundNone.transparent
+    /// The background under the pointer, for previews.
+    @Binding var hovered: CaptureBackground?
 
     var body: some View {
         VStack(alignment: .trailing, spacing: 4) {
@@ -19,6 +22,7 @@ struct BackgroundPicker: View {
                     case .black: Color.black
                     }
                 }
+                .modifier(HoverReport(hovered: $hovered, value: CaptureBackground.none))
                 Divider().frame(height: 16).padding(.horizontal, 3)
                 ForEach(BackgroundPreset.allCases) { preset in
                     BackgroundSwatch(title: preset.title, isSelected: background == .gradient(preset)) {
@@ -26,6 +30,7 @@ struct BackgroundPicker: View {
                     } content: {
                         BackgroundFill(background: .gradient(preset))
                     }
+                    .modifier(HoverReport(hovered: $hovered, value: CaptureBackground.gradient(preset)))
                 }
                 Divider().frame(height: 16).padding(.horizontal, 3)
                 BackgroundSwatch(title: "Color", isSelected: isColor) {
@@ -44,7 +49,7 @@ struct BackgroundPicker: View {
                     }
                 }
         }
-        BackgroundCaption(background: $background, none: none)
+        BackgroundCaption(background: $background, hovered: hovered, none: none)
         }
     }
 

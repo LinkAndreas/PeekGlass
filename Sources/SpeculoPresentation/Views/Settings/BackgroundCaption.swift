@@ -5,11 +5,13 @@ import SpeculoDomain
 /// and a picture its Choose… button.
 struct BackgroundCaption: View {
     @Binding var background: CaptureBackground
+    /// A background under the pointer, named instead of the chosen one.
+    let hovered: CaptureBackground?
     let none: BackgroundNone
 
     var body: some View {
         HStack(spacing: 6) {
-            switch background {
+            switch hovered ?? background {
             case .none:
                 Text(none.title).font(.caption).foregroundStyle(.secondary)
             case .gradient(let preset):
