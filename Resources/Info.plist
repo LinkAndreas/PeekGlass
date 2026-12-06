@@ -27,8 +27,8 @@
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
     <key>NSCameraUsageDescription</key>
-    <string>Speculo shows your iPhone's screen, which macOS delivers as a camera-type device.</string>
+    <string>Speculo shows your iPhone's or iPad's screen, which macOS delivers as a camera-type device.</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>Speculo plays your iPhone's audio on this Mac.</string>
+    <string>Speculo plays your iPhone's or iPad's audio on this Mac.</string>
 </dict>
 </plist>

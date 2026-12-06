@@ -1,7 +1,9 @@
 # Speculo
 
-Your iPhone, on your Mac. Speculo mirrors iPhones and iPads over USB inside a realistic device
-frame, with framed screenshots and recordings.
+Your iPhone or iPad, on your Mac. Speculo mirrors iPhones and iPads over USB inside a realistic
+device frame, with framed screenshots and recordings. On iPhone Duo the window follows the device:
+fold it and the mirror shows the outer display, unfold it and the window grows to the inner one,
+at the same real-world scale.
 
 ## Build & run
 
@@ -20,7 +22,7 @@ kills it on the first camera access. Change `CFBundleIdentifier` in `Resources/I
 
 ## Design
 
-One job: show your iPhone on your Mac. The window is the device and nothing else; controls
+One job: show your iPhone or iPad on your Mac. The window is the device and nothing else; controls
 appear only while the pointer is over it. There is no Settings window.
 
 | | |

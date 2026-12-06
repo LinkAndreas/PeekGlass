@@ -12,6 +12,7 @@ struct StepHeader: View {
                 .padding(.bottom, 6)
             Text(title)
                 .font(.system(.title2, design: .rounded, weight: .bold))
+                .multilineTextAlignment(.center)
             Text(message)
                 .font(.body)
                 .foregroundStyle(.secondary)

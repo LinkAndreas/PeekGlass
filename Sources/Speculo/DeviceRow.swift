@@ -8,7 +8,7 @@ struct DeviceRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: device.name.localizedCaseInsensitiveContains("iPad") ? "ipad" : "iphone")
+            Image(systemName: DeviceKind(guessingFrom: device.name).symbol)
                 .font(.title3)
                 .foregroundStyle(Brand.phoneGradient)
                 .frame(width: 24)

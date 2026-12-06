@@ -11,6 +11,9 @@ final class WindowController {
     @ObservationIgnored private weak var window: NSWindow?
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
     @ObservationIgnored private var keyMonitor: Any?
+    /// The device's real-world size at the last resize, to keep its scale when the display changes.
+    @ObservationIgnored private var lastPhysical: CGSize?
+    @ObservationIgnored private var lastDevice: ResolvedDisplay?
 
     /// Transparent margin around the device, relative to its short side, where the
     /// window draws its own soft shadow.
@@ -75,8 +78,8 @@ final class WindowController {
         window?.title = title
     }
 
-    /// Locks the aspect ratio and keeps the long edge, so rotating the device rotates the
-    /// window instead of shrinking it.
+    /// Locks the aspect ratio and keeps the device at the same real-world scale, so rotating
+    /// it rotates the window, and unfolding an iPhone Duo grows the window like the device.
     func resize(layout: DeviceLayout, prefs: Preferences) {
         guard let window, !isFullScreen else { return }
         let device = layout.contentSize(bezel: prefs.showBezel)
@@ -84,11 +87,25 @@ final class WindowController {
         let content = Self.windowSize(for: device)
         window.contentAspectRatio = content
 
-        let longEdge = max(window.frame.width, window.frame.height)
-        let target = content.width >= content.height
-            ? CGSize(width: longEdge, height: longEdge * content.height / content.width)
-            : CGSize(width: longEdge * content.width / content.height, height: longEdge)
-        setSize(clampToScreen(target, window: window), of: window)
+        let physical = Self.windowSize(for: layout.physicalSize(bezel: prefs.showBezel))
+        let target: CGSize
+        // Same device, rotated or folded: keep its scale. A different device (or the first
+        // picture replacing the placeholder size) keeps the window's long edge instead.
+        let sameDevice = lastDevice?.isSameDevice(as: layout.device) ?? false
+        if sameDevice, let lastPhysical, lastPhysical.width > 0 {
+            let pointsPerInch = window.frame.width / lastPhysical.width
+            target = CGSize(width: physical.width * pointsPerInch, height: physical.height * pointsPerInch)
+        } else {
+            let longEdge = max(window.frame.width, window.frame.height)
+            target = content.width >= content.height
+                ? CGSize(width: longEdge, height: longEdge * content.height / content.width)
+                : CGSize(width: longEdge * content.width / content.height, height: longEdge)
+        }
+        let fitted = clampToScreen(target, window: window)
+        lastPhysical = CGSize(width: physical.width * fitted.width / target.width,
+                              height: physical.height * fitted.height / target.height)
+        lastDevice = layout.device
+        setSize(fitted, of: window)
     }
 
     func togglePin() {

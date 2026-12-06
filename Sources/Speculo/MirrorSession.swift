@@ -307,7 +307,7 @@ final class MirrorSession {
     private func fileStem() -> String {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd 'at' HH.mm.ss"
-        let name = (device?.name ?? "iPhone").replacingOccurrences(of: "/", with: "-")
+        let name = (device?.name ?? "Device").replacingOccurrences(of: "/", with: "-")
         return "\(name) \(formatter.string(from: Date()))"
     }
 
