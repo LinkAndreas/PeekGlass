@@ -39,4 +39,4 @@ final class AppComposition {
 
 /// The capture adapter can host its own live preview. Declaring that here keeps the Data layer
 /// unaware of the Presentation port it satisfies.
-extension AVDeviceCapture: CapturePreviewSource {}
+extension AVDeviceCapture: @retroactive CapturePreviewSource {}

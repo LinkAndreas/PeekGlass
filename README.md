@@ -9,8 +9,9 @@ at the same real-world scale.
 
 Requires macOS 27+ and Xcode 27.
 
+Open `ShowGlass.xcodeproj` in Xcode and run the ShowGlass scheme, or build from the command line:
+
 ```sh
-chmod +x build.sh
 ./build.sh
 ```
 
@@ -18,11 +19,14 @@ ShowGlass has one kind of window: the device. On first launch it asks for access
 then for a cable, and becomes the mirror of the first device that connects. Each further device
 gets its own window; the Window menu lists connected devices without a window, to bring back a closed one.
 
-`build.sh` signs with your Apple Development certificate when there is one, so the camera
-permission survives rebuilds (set `SIGN_ID` to choose another identity).
+The project signs automatically with its development team, so the camera permission survives
+rebuilds. To build under your own account, change the team and the bundle identifier in the
+ShowGlass target's Signing & Capabilities. The Info.plist is generated from the target's build
+settings; the camera and microphone entitlements are in `ShowGlass/ShowGlass.entitlements`.
 
-Use the script rather than `swift run`: the app needs a bundle with `Info.plist`, otherwise macOS
-kills it on the first camera access. Change `CFBundleIdentifier` in `Resources/Info.plist`.
+The project file is stored as JSON. Xcode reads it as is, but writes it back in its own format
+when you change a setting there; `plutil -convert json -r ShowGlass.xcodeproj/project.pbxproj`
+converts it again.
 
 ## Design
 
@@ -69,7 +73,9 @@ recordings (HEVC with alpha when framed) also go to the Desktop; Settings › Sa
 
 ## Architecture
 
-ShowGlass follows clean architecture. Each layer is its own Swift package target, so the compiler
+ShowGlass follows clean architecture. The app target in `ShowGlass.xcodeproj` (sources in
+`ShowGlass/`) is the composition root. Each layer is its own target in the local `ShowGlassKit`
+package, so the compiler
 enforces the dependency rule: a layer can only see the targets it depends on, and only what they
 declare `public`.
 
@@ -119,7 +125,7 @@ implement; helpers such as `FrameHub`, `RecordingJob` and `FrameRenderer` stay i
 Presentation exposes only what the app entry point needs: the view models, `MirrorWindow`
 and `AppCommands`.
 
-**Tests.** `swift test` runs the `ShowGlassTests` target: the device catalog, `ConnectionMonitor`
+**Tests.** Test the ShowGlass scheme in Xcode, or run `swift test` in `ShowGlassKit/`. Both run the `ShowGlassTests` target: the device catalog, `ConnectionMonitor`
 and the stored preferences format.
 
 **Adding a device** is one line in `DeviceCatalog`. New generations reuse a `DeviceFrame` family, a
