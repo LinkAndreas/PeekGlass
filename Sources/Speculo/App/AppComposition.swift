@@ -3,21 +3,27 @@
 @MainActor
 final class AppComposition {
     let settings: AppSettings
-    let devices: DeviceManager
+    let devices: DevicesViewModel
     let recordings: RecordingRegistry
 
     init() {
         settings = AppSettings(store: UserDefaultsPreferencesStore())
-        devices = DeviceManager(discovery: AVDeviceDiscovery(), authorization: AVCaptureAuthorization())
+        devices = DevicesViewModel(discovery: AVDeviceDiscovery(), authorization: AVCaptureAuthorization())
         recordings = RecordingRegistry()
     }
 
-    /// Each mirror window gets its own session, with its own capture pipeline.
-    func makeMirrorSession() -> MirrorSession {
-        MirrorSession(dependencies: MirrorSession.Dependencies(
-            capture: AVDeviceCapture(),
-            screenshots: ScreenshotService(exporter: PNGImageExporter(), clipboard: PasteboardImageClipboard()),
-            movieWriters: AssetMovieWriterFactory(),
+    /// Each mirror window gets its own view model, with its own capture pipeline.
+    func makeMirrorViewModel() -> MirrorViewModel {
+        let capture = AVDeviceCapture()
+        return MirrorViewModel(dependencies: MirrorViewModel.Dependencies(
+            capture: capture,
+            preview: capture,
+            screenshots: FrameScreenshotter(
+                frames: capture.frames,
+                exporter: PNGImageExporter(),
+                clipboard: PasteboardImageClipboard()
+            ),
+            recorder: FrameScreenRecorder(frames: capture.frames, writers: AssetMovieWriterFactory()),
             recordings: recordings,
             feedback: SystemSoundFeedback(),
             revealer: FinderRevealer(),
@@ -26,3 +32,7 @@ final class AppComposition {
         ))
     }
 }
+
+/// The capture adapter can host its own live preview. Declaring that here keeps the Data layer
+/// unaware of the Presentation port it satisfies.
+extension AVDeviceCapture: CapturePreviewSource {}

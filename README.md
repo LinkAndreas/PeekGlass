@@ -37,42 +37,48 @@ bare screen with Frame set to None. Screenshots go to the Desktop and the clipbo
 
 ## Architecture
 
+Speculo follows clean architecture: four layers, each depending only on the ones inside it.
+
+```
+App  ──►  Presentation  ──►  Domain  ◄──  Data
+ └───────────────────────────────────────►┘
+            Shared (geometry helpers) is used by Presentation and Data
+```
+
+| Layer | Contents | May import |
+|---|---|---|
+| `Domain` | Entities (`MirrorState`, `Preferences`, `RGBA`, `FrameStyle`, `MirrorDevice`), the device catalog and geometry (`DeviceCatalog`, `DeviceLayout`), use-case services (`ConnectionMonitor`, `RecordingRegistry`, `CaptureFileNaming`) and the ports below | Foundation only |
+| `Data` | Adapters that implement the ports with system frameworks: capture, discovery, permission, recording, screenshots, the Core Image `FrameRenderer`, persistence, Finder, sound, folders | System frameworks, Domain, Shared |
+| `Presentation` | View models (`MirrorViewModel`, `DevicesViewModel`, `AppSettings`), SwiftUI views (one per file) and window management | SwiftUI/AppKit, Domain, Shared |
+| `Shared` | Turning pure `DeviceGeometry` into paths and colors (continuous corners) | CoreGraphics, SwiftUI `Path` |
+| `App` | Entry point, app delegate, menus and the composition root | Everything |
+
 **Composition root.** `AppComposition` (owned by `AppDelegate`) is the only place that picks
-concrete implementations and wires the object graph. Everything else gets its dependencies through
-its initializer or the SwiftUI environment; there are no singletons. Each mirror window asks the
-composition for a new `MirrorSession`.
+concrete implementations and wires the object graph. Each mirror window asks it for a new
+`MirrorViewModel`. Conformances that would make an inner layer know an outer one, such as
+`AVDeviceCapture: CapturePreviewSource`, are declared there too.
 
-**Boundaries are protocols.** Code that talks to the system sits behind a small protocol, so the
-app's logic can be tested with fakes and an implementation can be swapped without touching its users:
+**Ports.** The domain defines what it needs; Data supplies it:
 
-| Protocol | Implementation | System API |
+| Port | Adapter | System API |
 |---|---|---|
 | `DeviceDiscovery` | `AVDeviceDiscovery` | AVFoundation, CoreMediaIO |
 | `CaptureAuthorizing` | `AVCaptureAuthorization` | Camera and microphone permission |
-| `DeviceCapturing`, `CapturePreviewSource` | `AVDeviceCapture` | `AVCaptureSession` |
-| `FrameStream` | `FrameHub` | Capture callbacks |
-| `MovieWriting`, `MovieWriterMaking` | `AssetMovieWriter` | `AVAssetWriter` (HEVC / HEVC-alpha + AAC) |
-| `ImageExporting` | `PNGImageExporter` | PNG encoding |
-| `ImageClipboard` | `PasteboardImageClipboard` | `NSPasteboard` |
+| `DeviceCapturing` | `AVDeviceCapture` | `AVCaptureSession` |
+| `Screenshotting` | `FrameScreenshotter` | Core Image, PNG, `NSPasteboard` |
+| `ScreenRecording` | `FrameScreenRecorder` | `AVAssetWriter` (HEVC / HEVC-alpha + AAC) |
 | `FileRevealing` | `FinderRevealer` | Finder |
 | `CaptureFeedback` | `SystemSoundFeedback` | System sound |
 | `CaptureDestinations` | `StandardCaptureDestinations` | Desktop and Movies folders |
 | `PreferencesStore` | `UserDefaultsPreferencesStore` | User defaults |
 
-**One job per type.**
+Presentation adds one port of its own, `CapturePreviewSource`, for the live preview layer.
 
-| Folder | Contents |
-|---|---|
-| `App` | Entry point, app delegate, menu commands, the composition root |
-| `Devices` | `DeviceManager` (connected devices, access, open windows) and the device catalog: `DeviceCatalog` lists every model in one line each; `DeviceLayout` is the single geometry source for the window and all exports |
-| `Capture` | The live picture and sound |
-| `Mirror` | `MirrorSession`: one device's state machine, turning user actions into calls on its services |
-| `Screenshots`, `Recording` | Capturing stills and movies; `RecordingRegistry` lets the app finish recordings before quitting |
-| `Rendering` | `FrameRenderer`, the Core Image compositor; static layers cached, one GPU blend per frame |
-| `Settings` | Preferences, their observable `AppSettings` and storage |
-| `System` | Small adapters for Finder, clipboard, sound, folders and file names |
-| `Windows` | `WindowController` (frameless, aspect-locked window that keeps the device's real-world scale) and the mirror window's scene views |
-| `Views` | SwiftUI views, one per file: `Devices`, `Mirror` and `Brand` |
+**Domain and data models are separate.** `Preferences` is a plain value with no storage concerns;
+`PreferencesRecord` is the `Codable` shape written to user defaults and maps to and from it, so
+the stored format can change without touching the domain (and old keys keep loading). Domain
+geometry is pure numbers (`DeviceGeometry`, `RoundedRect`); paths and `CGColor`s are built in
+`Shared`, and SwiftUI colors and titles in `Presentation/Support`.
 
 **Adding a device** is one line in `DeviceCatalog`. New generations reuse a `DeviceFrame` family, a
 new kind of camera cutout is one case in `Cutout`, and a device with several displays (iPhone Duo)
@@ -88,5 +94,5 @@ lists them all.
 - **Recordings keep their starting orientation.** If the device rotates mid-recording the frame is
   fitted into the original canvas.
 - **Sleep detection threshold.** If a device stops sending frames on a fully static screen, the
-  "display off" overlay may show early; tune it in `MirrorSession.tick()`.
+  "display off" overlay may show early; tune it in `ConnectionMonitor`.
 - Unknown models fall back to a generic frame; add them to `DeviceCatalog`.

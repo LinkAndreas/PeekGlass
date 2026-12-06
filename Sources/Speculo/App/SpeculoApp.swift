@@ -17,7 +17,7 @@ struct SpeculoApp: App {
         .commands { AppCommands(settings: app.settings) }
 
         WindowGroup("Mirror", id: "mirror", for: String.self) { $deviceID in
-            MirrorWindow(deviceID: deviceID, makeSession: app.makeMirrorSession)
+            MirrorWindow(deviceID: deviceID, makeSession: app.makeMirrorViewModel)
                 .environment(app.devices)
                 .environment(app.settings)
         }
