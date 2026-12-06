@@ -4,7 +4,10 @@ import SwiftUI
 /// immediately; it opens on the tab used last.
 public struct SettingsView: View {
     let settings: AppSettings
-    @AppStorage("settings.tab") private var tab = SettingsTab.general
+    @AppStorage("settings.tab") private var lastTab = SettingsTab.general
+    /// Starts on General and switches to the remembered tab once shown: a tab restored before
+    /// the window appears shows its content but leaves General highlighted in the toolbar.
+    @State private var tab = SettingsTab.general
 
     public init(settings: AppSettings) {
         self.settings = settings
@@ -26,6 +29,8 @@ public struct SettingsView: View {
                 .tag(SettingsTab.saving)
         }
         .frame(width: 580)
+        .task { tab = lastTab }
+        .onChange(of: tab) { lastTab = tab }
         .fixedSize(horizontal: false, vertical: true)
     }
 }

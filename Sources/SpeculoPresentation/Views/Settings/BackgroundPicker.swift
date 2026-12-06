@@ -1,10 +1,9 @@
 import SwiftUI
 import SpeculoDomain
 
-/// The background choices as three form rows, like Accent color in System Settings:
-/// - the main row: none, a custom color and a picture, with the choice named underneath;
-/// - Solid: curated colors;
-/// - Gradient: curated gradients.
+/// The background choices as one form row, like Accent color in System Settings: none, a
+/// custom color and a picture beside the title with the choice named underneath, then a strip
+/// of solid colors and a strip of gradients. One row, so it reads as one setting.
 /// Hovering a swatch names it and reports it, so a preview can show it before it is chosen.
 struct BackgroundPicker: View {
     let title: String
@@ -18,57 +17,72 @@ struct BackgroundPicker: View {
     @Binding var hovered: CaptureBackground?
 
     var body: some View {
-        LabeledContent {
-            VStack(alignment: .trailing, spacing: 4) {
-                HStack(spacing: 2) {
-                    BackgroundSwatch(title: none.title, isSelected: background == .none) {
-                        choose(.none)
-                    } content: {
-                        switch none {
-                        case .transparent: Checkerboard(square: 4)
-                        case .black: Color.black
+        VStack(spacing: 10) {
+            LabeledContent {
+                VStack(alignment: .trailing, spacing: 4) {
+                    HStack(spacing: 0) {
+                        BackgroundSwatch(title: none.title, isSelected: background == .none) {
+                            choose(.none)
+                        } content: {
+                            switch none {
+                            case .transparent: Checkerboard(square: 4)
+                            case .black: Color.black
+                            }
+                        }
+                        .modifier(HoverReport(hovered: $hovered, value: CaptureBackground.none))
+                        BackgroundSwatch(title: "Custom Color", isSelected: customColor != nil, select: pickColor) {
+                            CustomColorFill(color: customColor)
+                        }
+                        BackgroundSwatch(title: "Picture", isSelected: isImage) {
+                            if !isImage, let url = ImagePanel.choose() { choose(.image(url)) }
+                        } content: {
+                            ZStack {
+                                Color(nsColor: .quaternaryLabelColor)
+                                Image(systemName: "photo")
+                                    .font(.system(size: 9, weight: .medium))
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                     }
-                    .modifier(HoverReport(hovered: $hovered, value: CaptureBackground.none))
-                    BackgroundSwatch(title: "Custom Color", isSelected: customColor != nil, select: pickColor) {
-                        CustomColorFill(color: customColor)
-                    }
-                    BackgroundSwatch(title: "Picture", isSelected: isImage) {
-                        if !isImage, let url = ImagePanel.choose() { choose(.image(url)) }
-                    } content: {
-                        ZStack {
-                            Color(nsColor: .quaternaryLabelColor)
-                            Image(systemName: "photo")
-                                .font(.system(size: 9, weight: .medium))
-                                .foregroundStyle(.secondary)
+                    BackgroundCaption(background: $background, hovered: hovered, none: none)
+                }
+            } label: {
+                Text(title)
+                Text(description)
+            }
+            VStack(spacing: 4) {
+                HStack {
+                    Text("Solid")
+                    Spacer()
+                    HStack(spacing: 0) {
+                        ForEach(SolidPreset.allCases) { solid in
+                            BackgroundSwatch(title: solid.title, isSelected: background == .color(solid.color)) {
+                                choose(.color(solid.color))
+                            } content: {
+                                solid.color.color
+                            }
+                            .modifier(HoverReport(hovered: $hovered, value: CaptureBackground.color(solid.color)))
                         }
                     }
                 }
-                BackgroundCaption(background: $background, hovered: hovered, none: none)
-            }
-        } label: {
-            Text(title)
-            Text(description)
-        }
-        LabeledContent("Solid") {
-            SwatchGrid(items: SolidPreset.allCases) { solid in
-                BackgroundSwatch(title: solid.title, isSelected: background == .color(solid.color)) {
-                    choose(.color(solid.color))
-                } content: {
-                    solid.color.color
+                HStack {
+                    Text("Gradient")
+                    Spacer()
+                    HStack(spacing: 0) {
+                        ForEach(BackgroundPreset.allCases) { preset in
+                            BackgroundSwatch(title: preset.title, isSelected: background == .gradient(preset)) {
+                                choose(.gradient(preset))
+                            } content: {
+                                BackgroundFill(background: .gradient(preset))
+                            }
+                            .modifier(HoverReport(hovered: $hovered, value: CaptureBackground.gradient(preset)))
+                        }
+                    }
                 }
-                .modifier(HoverReport(hovered: $hovered, value: CaptureBackground.color(solid.color)))
             }
-        }
-        LabeledContent("Gradient") {
-            SwatchGrid(items: BackgroundPreset.allCases) { preset in
-                BackgroundSwatch(title: preset.title, isSelected: background == .gradient(preset)) {
-                    choose(.gradient(preset))
-                } content: {
-                    BackgroundFill(background: .gradient(preset))
-                }
-                .modifier(HoverReport(hovered: $hovered, value: CaptureBackground.gradient(preset)))
-            }
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+            .padding(.bottom, 4)
         }
     }
 
