@@ -18,8 +18,10 @@ struct StatusBarPreview: View {
                     UnevenRoundedRectangle(topLeadingRadius: 34, topTrailingRadius: 34, style: .continuous)
                         .stroke(.separator, lineWidth: 1)
                 }
-                .mask(LinearGradient(stops: [.init(color: .black, location: 0.6), .init(color: .clear, location: 1)],
-                                     startPoint: .top, endPoint: .bottom))
+                // Taller than shown, so the outline stops at the sides instead of closing below.
+                .frame(height: 58)
+                .frame(height: 54, alignment: .top)
+                .clipped()
             Capsule()
                 .fill(.black)
                 .frame(width: 108, height: 32)
