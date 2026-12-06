@@ -1,9 +1,11 @@
 import SwiftUI
 
-/// Screenshot and recording commands for the focused device.
+/// Screenshot and recording commands for the focused device. The menu bar shows Copy
+/// Screenshot in the Edit menu instead (`includesCopy: false`).
 struct CaptureMenuItems: View {
     let context: MirrorContext?
     let settings: AppSettings
+    var includesCopy = true
 
     var body: some View {
         let session = context?.session
@@ -14,9 +16,9 @@ struct CaptureMenuItems: View {
             .keyboardShortcut("s")
             .disabled(!canCapture)
 
-        Button("Copy Screenshot") { session?.copyScreenshot(prefs: settings.prefs) }
-            .keyboardShortcut("c", modifiers: [.command, .shift])
-            .disabled(!canCapture)
+        if includesCopy {
+            CopyScreenshotButton(context: context, settings: settings)
+        }
 
         Button(isRecording ? "Stop Recording" : "Start Recording") { session?.toggleRecording(prefs: settings.prefs) }
             .keyboardShortcut("r")

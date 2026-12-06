@@ -2,11 +2,11 @@ import SwiftUI
 import SpeculoDomain
 
 /// The menu bar, trimmed to what a mirroring app needs:
-/// - Device: captures and sound.
+/// - Edit: Copy Screenshot.
+/// - Device: Save Screenshot, recording and sound.
 /// - View: frame, sizes, full screen.
 /// - Window: Close, Minimize, Keep on Top, and connected devices without a window.
-/// There are no documents, no text to edit and no help book, so File, Edit and Help are gone
-/// (see AppDelegate).
+/// macOS drops the empty File menu and lists Close in Window; Help keeps its menu search.
 public struct AppCommands: Commands {
     let settings: AppSettings
     let devices: DevicesViewModel
@@ -25,12 +25,14 @@ public struct AppCommands: Commands {
         CommandGroup(replacing: .importExport) {}
         CommandGroup(replacing: .printItem) {}
         CommandGroup(replacing: .undoRedo) {}
-        CommandGroup(replacing: .pasteboard) {}
+        CommandGroup(replacing: .pasteboard) {
+            CopyScreenshotButton(context: context, settings: settings)
+        }
         CommandGroup(replacing: .textEditing) {}
         CommandGroup(replacing: .help) {}
 
         CommandMenu("Device") {
-            CaptureMenuItems(context: context, settings: settings)
+            CaptureMenuItems(context: context, settings: settings, includesCopy: false)
             Divider()
             SoundToggle(settings: settings)
         }
@@ -44,8 +46,7 @@ public struct AppCommands: Commands {
             FullScreenButton(context: context)
         }
 
-        // Zoom fights the locked aspect ratio, so only Minimize stays. Without a File menu,
-        // macOS lists Close and Close All here itself.
+        // Zoom fights the locked aspect ratio, so only Minimize stays.
         CommandGroup(replacing: .windowSize) {
             Button("Minimize") { NSApp.keyWindow?.miniaturize(nil) }
                 .keyboardShortcut("m")
