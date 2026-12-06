@@ -1,4 +1,11 @@
-/// The tabs of the Settings window; the raw value remembers the last one shown.
+/// The tabs of the Settings window, one topic each; the raw value remembers the last one shown.
 enum SettingsTab: String {
-    case general, device, captures, saving
+    /// How Speculo behaves.
+    case general
+    /// How the device looks on the Mac.
+    case appearance
+    /// How screenshots and recordings look.
+    case captures
+    /// Where screenshots and recordings go.
+    case saving
 }

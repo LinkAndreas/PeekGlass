@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The Settings window (Speculo › Settings…, ⌘,). Changes apply immediately; it opens on the
-/// tab used last.
+/// The Settings window (Speculo › Settings…, ⌘,). One topic per tab; changes apply
+/// immediately; it opens on the tab used last.
 public struct SettingsView: View {
     let settings: AppSettings
     @AppStorage("settings.tab") private var tab = SettingsTab.general
@@ -15,11 +15,11 @@ public struct SettingsView: View {
             GeneralSettingsTab(settings: settings)
                 .tabItem { Label("General", systemImage: "gearshape") }
                 .tag(SettingsTab.general)
-            DeviceSettingsTab(settings: settings)
-                .tabItem { Label("Device", systemImage: "iphone") }
-                .tag(SettingsTab.device)
+            AppearanceSettingsTab(settings: settings)
+                .tabItem { Label("Appearance", systemImage: "iphone") }
+                .tag(SettingsTab.appearance)
             CapturesSettingsTab(settings: settings)
-                .tabItem { Label("Captures", systemImage: "photo.on.rectangle") }
+                .tabItem { Label("Captures", systemImage: "camera") }
                 .tag(SettingsTab.captures)
             SavingSettingsTab(settings: settings)
                 .tabItem { Label("Saving", systemImage: "folder") }

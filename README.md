@@ -31,19 +31,21 @@ appear when the pointer moves over it and fade once it rests. Drag the device to
 corner to resize it, or pick a size (50%, 75%, 100% pixel for pixel, real-world) in the Device
 menu.
 
-Speculo › Settings… (⌘,) follows the system's own settings windows. Changes apply immediately, and it reopens on the last tab used.
+Speculo › Settings… (⌘,) has one topic per tab. Changes apply immediately, and it reopens on the last tab used.
 
-- **General:** when a device connects, open its window and bring Speculo to the front. Keep new windows on top. Quit when the last window is closed.
-- **Device:**
-  - The frame finish: none, eight finishes like the real devices', or any custom color.
+- **General**, how Speculo behaves:
+  - When a device connects: open its window, and bring Speculo to the front.
+  - Windows: keep new windows on top, and quit when the last window is closed.
+  - Sound: play the device's sound on this Mac.
+- **Appearance**, how the device looks on the Mac:
+  - The frame: none, eight finishes like the real devices', or a custom color.
   - Which side the camera is on in landscape.
-  - Device sound.
-  - The full-screen background: black, a gradient, a color or a picture.
-- **Captures,** with a live preview:
-  - Whether the device frame is included.
-  - A clean status bar (the time you choose, full signal and battery).
-  - A background (none, gradients, a color or a picture), padding, shadow and canvas shape (Automatic, 1:1, 4:5, 16:9, 9:16).
-- **Saving:** folders for screenshots and recordings, copying saved screenshots to the clipboard, the shutter sound.
+  - The full-screen background.
+- **Captures**, how screenshots and recordings look, with a live preview:
+  - Frame: Same as Window, or None.
+  - Status bar: As on Device, or Clean (the time you choose, full signal and battery).
+  - Background. Padding, shadow and canvas shape appear once a background is chosen.
+- **Saving**, where captures go: folders, copying saved screenshots to the clipboard, the shutter sound.
 
 Per-window choices (size presets, Keep on Top) stay in the Device menu.
 
