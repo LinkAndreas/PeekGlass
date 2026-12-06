@@ -1,0 +1,273 @@
+{
+  "archiveVersion" : "1",
+  "classes" : {
+
+  },
+  "objects" : {
+    "5A0000000000000000000A01" : {
+      "isa" : "XCLocalSwiftPackageReference",
+      "relativePath" : "PeekGlassKit"
+    },
+    "5A0000000000000000000B01" : {
+      "buildSettings" : {
+        "ALWAYS_SEARCH_USER_PATHS" : "NO",
+        "CLANG_ENABLE_MODULES" : "YES",
+        "CLANG_ENABLE_OBJC_ARC" : "YES",
+        "COPY_PHASE_STRIP" : "NO",
+        "DEBUG_INFORMATION_FORMAT" : "dwarf",
+        "ENABLE_STRICT_OBJC_MSGSEND" : "YES",
+        "ENABLE_TESTABILITY" : "YES",
+        "ENABLE_USER_SCRIPT_SANDBOXING" : "YES",
+        "GCC_OPTIMIZATION_LEVEL" : "0",
+        "GCC_PREPROCESSOR_DEFINITIONS" : [
+          "DEBUG=1",
+          "$(inherited)"
+        ],
+        "MACOSX_DEPLOYMENT_TARGET" : "27.0",
+        "MTL_ENABLE_DEBUG_INFO" : "INCLUDE_SOURCE",
+        "ONLY_ACTIVE_ARCH" : "YES",
+        "SDKROOT" : "macosx",
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS" : "DEBUG $(inherited)",
+        "SWIFT_OPTIMIZATION_LEVEL" : "-Onone"
+      },
+      "isa" : "XCBuildConfiguration",
+      "name" : "Debug"
+    },
+    "5A0000000000000000000B02" : {
+      "buildSettings" : {
+        "ALWAYS_SEARCH_USER_PATHS" : "NO",
+        "CLANG_ENABLE_MODULES" : "YES",
+        "CLANG_ENABLE_OBJC_ARC" : "YES",
+        "COPY_PHASE_STRIP" : "NO",
+        "DEBUG_INFORMATION_FORMAT" : "dwarf-with-dsym",
+        "ENABLE_NS_ASSERTIONS" : "NO",
+        "ENABLE_STRICT_OBJC_MSGSEND" : "YES",
+        "ENABLE_USER_SCRIPT_SANDBOXING" : "YES",
+        "MACOSX_DEPLOYMENT_TARGET" : "27.0",
+        "MTL_ENABLE_DEBUG_INFO" : "NO",
+        "SDKROOT" : "macosx",
+        "SWIFT_COMPILATION_MODE" : "wholemodule"
+      },
+      "isa" : "XCBuildConfiguration",
+      "name" : "Release"
+    },
+    "5A0000000000000000000B03" : {
+      "buildSettings" : {
+        "ASSETCATALOG_COMPILER_APPICON_NAME" : "PeekGlass",
+        "CODE_SIGN_ENTITLEMENTS" : "PeekGlass\/PeekGlass.entitlements",
+        "CODE_SIGN_STYLE" : "Automatic",
+        "COMBINE_HIDPI_IMAGES" : "YES",
+        "CURRENT_PROJECT_VERSION" : "1",
+        "DEVELOPMENT_TEAM" : "59983C7393",
+        "ENABLE_HARDENED_RUNTIME" : "YES",
+        "GENERATE_INFOPLIST_FILE" : "YES",
+        "INFOPLIST_KEY_CFBundleDisplayName" : "PeekGlass",
+        "INFOPLIST_KEY_LSApplicationCategoryType" : "public.app-category.utilities",
+        "INFOPLIST_KEY_NSCameraUsageDescription" : "PeekGlass shows your iPhone's or iPad's screen, which macOS delivers as a camera-type device.",
+        "INFOPLIST_KEY_NSMicrophoneUsageDescription" : "PeekGlass plays your iPhone's or iPad's audio on this Mac.",
+        "LD_RUNPATH_SEARCH_PATHS" : [
+          "$(inherited)",
+          "@executable_path\/..\/Frameworks"
+        ],
+        "MARKETING_VERSION" : "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER" : "de.linkandreas.peekglass",
+        "PRODUCT_NAME" : "$(TARGET_NAME)",
+        "SWIFT_EMIT_LOC_STRINGS" : "YES",
+        "SWIFT_VERSION" : "5.0"
+      },
+      "isa" : "XCBuildConfiguration",
+      "name" : "Debug"
+    },
+    "5A0000000000000000000B04" : {
+      "buildSettings" : {
+        "ASSETCATALOG_COMPILER_APPICON_NAME" : "PeekGlass",
+        "CODE_SIGN_ENTITLEMENTS" : "PeekGlass\/PeekGlass.entitlements",
+        "CODE_SIGN_STYLE" : "Automatic",
+        "COMBINE_HIDPI_IMAGES" : "YES",
+        "CURRENT_PROJECT_VERSION" : "1",
+        "DEVELOPMENT_TEAM" : "59983C7393",
+        "ENABLE_HARDENED_RUNTIME" : "YES",
+        "GENERATE_INFOPLIST_FILE" : "YES",
+        "INFOPLIST_KEY_CFBundleDisplayName" : "PeekGlass",
+        "INFOPLIST_KEY_LSApplicationCategoryType" : "public.app-category.utilities",
+        "INFOPLIST_KEY_NSCameraUsageDescription" : "PeekGlass shows your iPhone's or iPad's screen, which macOS delivers as a camera-type device.",
+        "INFOPLIST_KEY_NSMicrophoneUsageDescription" : "PeekGlass plays your iPhone's or iPad's audio on this Mac.",
+        "LD_RUNPATH_SEARCH_PATHS" : [
+          "$(inherited)",
+          "@executable_path\/..\/Frameworks"
+        ],
+        "MARKETING_VERSION" : "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER" : "de.linkandreas.peekglass",
+        "PRODUCT_NAME" : "$(TARGET_NAME)",
+        "SWIFT_EMIT_LOC_STRINGS" : "YES",
+        "SWIFT_VERSION" : "5.0"
+      },
+      "isa" : "XCBuildConfiguration",
+      "name" : "Release"
+    },
+    "5A0000000000000000000101" : {
+      "isa" : "PBXBuildFile",
+      "productRef" : "5A0000000000000000000301"
+    },
+    "5A0000000000000000000102" : {
+      "isa" : "PBXBuildFile",
+      "productRef" : "5A0000000000000000000302"
+    },
+    "5A0000000000000000000103" : {
+      "isa" : "PBXBuildFile",
+      "productRef" : "5A0000000000000000000303"
+    },
+    "5A0000000000000000000201" : {
+      "explicitFileType" : "wrapper.application",
+      "includeInIndex" : "0",
+      "isa" : "PBXFileReference",
+      "path" : "PeekGlass.app",
+      "sourceTree" : "BUILT_PRODUCTS_DIR"
+    },
+    "5A0000000000000000000202" : {
+      "isa" : "PBXFileReference",
+      "lastKnownFileType" : "wrapper",
+      "path" : "PeekGlassKit",
+      "sourceTree" : "<group>"
+    },
+    "5A0000000000000000000301" : {
+      "isa" : "XCSwiftPackageProductDependency",
+      "productName" : "PeekGlassDomain"
+    },
+    "5A0000000000000000000302" : {
+      "isa" : "XCSwiftPackageProductDependency",
+      "productName" : "PeekGlassData"
+    },
+    "5A0000000000000000000303" : {
+      "isa" : "XCSwiftPackageProductDependency",
+      "productName" : "PeekGlassPresentation"
+    },
+    "5A0000000000000000000401" : {
+      "isa" : "PBXFileSystemSynchronizedRootGroup",
+      "path" : "PeekGlass",
+      "sourceTree" : "<group>"
+    },
+    "5A0000000000000000000501" : {
+      "buildActionMask" : "2147483647",
+      "files" : [
+        "5A0000000000000000000101",
+        "5A0000000000000000000102",
+        "5A0000000000000000000103"
+      ],
+      "isa" : "PBXFrameworksBuildPhase",
+      "runOnlyForDeploymentPostprocessing" : "0"
+    },
+    "5A0000000000000000000502" : {
+      "buildActionMask" : "2147483647",
+      "files" : [
+
+      ],
+      "isa" : "PBXSourcesBuildPhase",
+      "runOnlyForDeploymentPostprocessing" : "0"
+    },
+    "5A0000000000000000000503" : {
+      "buildActionMask" : "2147483647",
+      "files" : [
+
+      ],
+      "isa" : "PBXResourcesBuildPhase",
+      "runOnlyForDeploymentPostprocessing" : "0"
+    },
+    "5A0000000000000000000601" : {
+      "children" : [
+        "5A0000000000000000000401",
+        "5A0000000000000000000202",
+        "5A0000000000000000000602"
+      ],
+      "isa" : "PBXGroup",
+      "sourceTree" : "<group>"
+    },
+    "5A0000000000000000000602" : {
+      "children" : [
+        "5A0000000000000000000201"
+      ],
+      "isa" : "PBXGroup",
+      "name" : "Products",
+      "sourceTree" : "<group>"
+    },
+    "5A0000000000000000000701" : {
+      "buildConfigurationList" : "5A0000000000000000000902",
+      "buildPhases" : [
+        "5A0000000000000000000502",
+        "5A0000000000000000000501",
+        "5A0000000000000000000503"
+      ],
+      "buildRules" : [
+
+      ],
+      "dependencies" : [
+
+      ],
+      "fileSystemSynchronizedGroups" : [
+        "5A0000000000000000000401"
+      ],
+      "isa" : "PBXNativeTarget",
+      "name" : "PeekGlass",
+      "packageProductDependencies" : [
+        "5A0000000000000000000301",
+        "5A0000000000000000000302",
+        "5A0000000000000000000303"
+      ],
+      "productName" : "PeekGlass",
+      "productReference" : "5A0000000000000000000201",
+      "productType" : "com.apple.product-type.application"
+    },
+    "5A0000000000000000000801" : {
+      "attributes" : {
+        "BuildIndependentTargetsInParallel" : "1",
+        "LastSwiftUpdateCheck" : "2720",
+        "LastUpgradeCheck" : "2720",
+        "TargetAttributes" : {
+          "5A0000000000000000000701" : {
+            "CreatedOnToolsVersion" : "27.2"
+          }
+        }
+      },
+      "buildConfigurationList" : "5A0000000000000000000901",
+      "developmentRegion" : "en",
+      "hasScannedForEncodings" : "0",
+      "isa" : "PBXProject",
+      "knownRegions" : [
+        "en",
+        "Base"
+      ],
+      "mainGroup" : "5A0000000000000000000601",
+      "minimizedProjectReferenceProxies" : "1",
+      "packageReferences" : [
+        "5A0000000000000000000A01"
+      ],
+      "preferredProjectObjectVersion" : "77",
+      "productRefGroup" : "5A0000000000000000000602",
+      "projectDirPath" : "",
+      "projectRoot" : "",
+      "targets" : [
+        "5A0000000000000000000701"
+      ]
+    },
+    "5A0000000000000000000901" : {
+      "buildConfigurations" : [
+        "5A0000000000000000000B01",
+        "5A0000000000000000000B02"
+      ],
+      "defaultConfigurationIsVisible" : "0",
+      "defaultConfigurationName" : "Release",
+      "isa" : "XCConfigurationList"
+    },
+    "5A0000000000000000000902" : {
+      "buildConfigurations" : [
+        "5A0000000000000000000B03",
+        "5A0000000000000000000B04"
+      ],
+      "defaultConfigurationIsVisible" : "0",
+      "defaultConfigurationName" : "Release",
+      "isa" : "XCConfigurationList"
+    }
+  },
+  "objectVersion" : "77",
+  "rootObject" : "5A0000000000000000000801"
+}
