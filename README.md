@@ -239,9 +239,9 @@ lists them all. Unknown models fall back to a generic frame.
 | `PeekGlass/` | The app target: entry point, composition root, app icon and entitlements |
 | `PeekGlassKit/Sources/` | One folder per layer: Domain, Data, Presentation, Shared |
 | `PeekGlassKit/Tests/` | `PeekGlassTests` |
-| `Config/` | Export options for App Store builds |
+| `Config/` | Export options for App Store and Developer ID builds |
 | `Docs/Images/` | Images for this README |
-| `.github/workflows/` | The App Store Connect deploy |
+| `.github/workflows/` | The App Store Connect deploy and the direct-download release |
 | `build.sh` | Command-line Release build into `build/` |
 
 ## Development
@@ -313,6 +313,22 @@ Encode a file and store it as a secret in one step, for example:
 ```sh
 base64 -i Certificate.p12 | gh secret set MAC_SIGNING_CERTIFICATE_BASE64
 ```
+
+### Direct download (outside the Mac App Store)
+
+The [Release direct download](.github/workflows/release-direct.yml) workflow runs on the same
+merges into `main`. It archives the app signed with a Developer ID certificate, has Apple notarize
+it, packs it into `PeekGlass.dmg`, notarizes and staples that too, and attaches it to the GitHub
+release of the app's version (the gitflow tag, e.g. `1.0.0`). The website links to
+`releases/latest/download/PeekGlass.dmg`, so the latest release must not be a pre-release. Until
+the certificate is stored, the workflow skips itself. It reuses the API key, `TEAM_ID`,
+`BUNDLE_ID_PREFIX` and `KEYCHAIN_PASSWORD` from above, plus:
+
+| Kind | Name | Value |
+|---|---|---|
+| Secret | `DEVELOPER_ID_CERTIFICATE_BASE64`, `DEVELOPER_ID_CERTIFICATE_PASSWORD` | Developer ID Application certificate as `.p12`, and its password |
+
+Copies installed this way don't update themselves; the Mac App Store version does.
 
 ## Limits
 
