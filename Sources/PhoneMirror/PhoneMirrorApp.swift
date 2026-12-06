@@ -7,11 +7,12 @@ struct PhoneMirrorApp: App {
     @State private var settings = AppSettings()
 
     var body: some Scene {
-        Window("Devices", id: "devices") {
+        Window("Phone Mirror", id: "devices") {
             DevicesView()
                 .environment(manager)
                 .environment(settings)
         }
+        .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentSize)
         .commands { AppCommands(settings: settings) }
 
@@ -22,17 +23,6 @@ struct PhoneMirrorApp: App {
         }
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 320, height: 660)
-
-        Window("Frame Image", id: "framer") {
-            FramerView()
-                .environment(settings)
-        }
-        .defaultSize(width: 640, height: 720)
-
-        Settings {
-            SettingsView()
-                .environment(settings)
-        }
     }
 }
 
@@ -42,11 +32,8 @@ struct AppCommands: Commands {
     @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
-        // Replaces "New Window", which would open a mirror window without a device.
-        CommandGroup(replacing: .newItem) {
-            Button("Frame Image…") { openWindow(id: "framer") }
-                .keyboardShortcut("f", modifiers: [.command, .shift])
-        }
+        // A mirror window always belongs to a device, so there's nothing "new" to open.
+        CommandGroup(replacing: .newItem) {}
         CommandMenu("Device") {
             MirrorMenuItems(context: context, settings: settings)
         }

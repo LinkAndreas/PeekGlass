@@ -19,8 +19,7 @@ struct MirrorWindow: View {
             .onChange(of: manager.devices, initial: true) { syncConnection() }
             .onChange(of: manager.authorization) { syncConnection() }
             .onChange(of: mirror.videoSize) { resize() }
-            .onChange(of: settings.prefs.showBezel) { resize() }
-            .onChange(of: settings.prefs.sizing) { resize() }
+            .onChange(of: settings.prefs.frame) { resize() }
             .onChange(of: settings.prefs.flipLandscape) { resize() }
             .onChange(of: settings.prefs.playAudio, initial: true) { _, enabled in
                 mirror.setAudioPlayback(enabled)
@@ -76,10 +75,9 @@ extension FocusedValues {
     }
 }
 
-/// Opens a mirror window whenever a device is newly connected (if enabled).
+/// Opens a mirror window whenever a device is newly connected.
 private struct AutoOpenMirrors: ViewModifier {
     @Environment(DeviceManager.self) private var manager
-    @Environment(AppSettings.self) private var settings
     @Environment(\.openWindow) private var openWindow
 
     func body(content: Content) -> some View {
@@ -89,7 +87,7 @@ private struct AutoOpenMirrors: ViewModifier {
     }
 
     private func openNewDevices() {
-        guard settings.prefs.autoOpenDevices, manager.isAuthorized else { return }
+        guard manager.isAuthorized else { return }
         for device in manager.devices where manager.claimAutoOpen(device.id) {
             openWindow(id: "mirror", value: device.id)
         }
@@ -100,67 +98,3 @@ extension View {
     func autoOpenMirrors() -> some View { modifier(AutoOpenMirrors()) }
 }
 
-/// Shared by the menu bar, the context menu and the hover controls.
-struct MirrorMenuItems: View {
-    let context: MirrorContext?
-    let settings: AppSettings
-
-    var body: some View {
-        @Bindable var settings = settings
-        let session = context?.session
-        let canCapture = session?.canCapture ?? false
-        let isRecording = session?.isRecording ?? false
-
-        Button("Save Screenshot") { session?.saveScreenshot(prefs: settings.prefs) }
-            .keyboardShortcut("s")
-            .disabled(!canCapture)
-
-        Button("Copy Screenshot") { session?.copyScreenshot(prefs: settings.prefs) }
-            .keyboardShortcut("c", modifiers: [.command, .shift])
-            .disabled(!canCapture)
-
-        Button(isRecording ? "Stop Recording" : "Start Recording") { session?.toggleRecording(prefs: settings.prefs) }
-            .keyboardShortcut("r")
-            .disabled(!canCapture && !isRecording)
-
-        Divider()
-
-        Toggle("Show Bezel", isOn: $settings.prefs.showBezel)
-            .keyboardShortcut("b", modifiers: [.command, .shift])
-
-        Picker("Bezel Color", selection: $settings.prefs.bezelColor) {
-            ForEach(BezelPreset.all) { preset in
-                Text(preset.name).tag(preset.color)
-            }
-        }
-
-        Toggle("Play Audio", isOn: $settings.prefs.playAudio)
-            .keyboardShortcut("m", modifiers: [.command, .shift])
-
-        Toggle("Cutout on Right in Landscape", isOn: $settings.prefs.flipLandscape)
-
-        Picker("Size", selection: $settings.prefs.sizing) {
-            ForEach(SizingMode.allCases) { mode in
-                Text(mode.title).tag(mode)
-            }
-        }
-
-        Divider()
-
-        Toggle("Keep on Top", isOn: Binding(
-            get: { context?.window.isPinned ?? false },
-            set: { _ in context?.window.togglePin() }
-        ))
-        .keyboardShortcut("t", modifiers: [.command, .option])
-        .disabled(context == nil)
-
-        Button(context?.window.isFullScreen == true ? "Exit Full Screen" : "Enter Full Screen") {
-            context?.window.toggleFullScreen()
-        }
-        .keyboardShortcut("f", modifiers: [.command, .control])
-        .disabled(context == nil)
-
-        Button("Close Window") { context?.window.close() }
-            .disabled(context == nil)
-    }
-}
