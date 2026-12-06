@@ -58,7 +58,7 @@ Per-window choices (size presets, Keep on Top) stay in the Device menu.
 By default, captures are exactly what the window shows: the framed device on a transparent
 background, or the bare screen with no frame. With a background they become presentation-ready
 images and videos. By default screenshots go to the Desktop and the clipboard and
-recordings (HEVC with alpha when framed) go to Movies; both folders can be changed in Settings.
+recordings (HEVC with alpha when framed) also go to the Desktop; Settings › Saving can send either somewhere else and reset it to the Desktop.
 
 ## Architecture
 
@@ -96,7 +96,7 @@ concrete implementations and wires the object graph. Each mirror window asks it 
 | `ScreenRecording` | `FrameScreenRecorder` | `AVAssetWriter` (HEVC / HEVC-alpha + AAC) |
 | `FileRevealing` | `FinderRevealer` | Finder |
 | `CaptureFeedback` | `SystemSoundFeedback` | System sound |
-| `CaptureDestinations` | `StandardCaptureDestinations` | Desktop and Movies folders |
+| `CaptureDestinations` | `StandardCaptureDestinations` | The Desktop |
 | `PreferencesStore` | `UserDefaultsPreferencesStore` | User defaults |
 
 Presentation adds one port of its own, `CapturePreviewSource`, for the live preview layer.

@@ -1,7 +1,8 @@
 import AppKit
 import SwiftUI
 
-/// A folder choice: the standard folder unless another one is chosen.
+/// A folder choice: the standard folder unless another one is chosen. A chosen folder can be
+/// reset from the menu or with the reset button beside it.
 struct FolderSetting: View {
     let title: String
     @Binding var folder: URL?
@@ -9,18 +10,28 @@ struct FolderSetting: View {
 
     var body: some View {
         LabeledContent(title) {
-            Menu {
-                Button("Choose…", action: choose)
+            HStack(spacing: 6) {
                 if folder != nil {
-                    Divider()
-                    Button("Use \(name(of: standardURL))") { folder = nil }
+                    Button("Reset to \(name(of: standardURL))", systemImage: "arrow.uturn.backward") {
+                        folder = nil
+                    }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.borderless)
+                    .help("Reset to \(name(of: standardURL))")
                 }
-            } label: {
-                Label(name(of: shown), systemImage: "folder")
+                Menu {
+                    Button("Choose…", action: choose)
+                    Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([shown]) }
+                    Divider()
+                    Button("Reset to \(name(of: standardURL))") { folder = nil }
+                        .disabled(folder == nil)
+                } label: {
+                    Label(name(of: shown), systemImage: "folder")
+                }
+                .fixedSize()
+                .help(shown.path)
             }
-            .fixedSize()
         }
-        .help(shown.path)
     }
 
     private var standardURL: URL { FileManager.default.urls(for: standard, in: .userDomainMask)[0] }
@@ -38,6 +49,6 @@ struct FolderSetting: View {
         panel.directoryURL = shown
         panel.prompt = "Choose"
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        folder = url == standardURL ? nil : url
+        folder = url.standardizedFileURL == standardURL.standardizedFileURL ? nil : url
     }
 }

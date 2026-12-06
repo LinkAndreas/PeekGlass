@@ -66,7 +66,7 @@ public struct Preferences: Equatable, Sendable {
 
     /// Where screenshots are saved; `nil` means the standard place (the Desktop).
     public var screenshotFolder: URL?
-    /// Where recordings are saved; `nil` means the standard place (Movies).
+    /// Where recordings are saved; `nil` means the standard place (the Desktop).
     public var recordingFolder: URL?
     /// A saved screenshot is put on the clipboard too.
     public var copyScreenshotWhenSaving: Bool

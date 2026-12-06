@@ -15,7 +15,7 @@ struct SavingSettingsTab: View {
             }
             Section("Screen Recordings") {
                 FolderSetting(title: "Save to", folder: $settings.prefs.recordingFolder,
-                              standard: .moviesDirectory)
+                              standard: .desktopDirectory)
             }
         }
         .formStyle(.grouped)
