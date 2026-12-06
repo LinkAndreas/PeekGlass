@@ -19,6 +19,11 @@ public final class FrameScreenshotter: Screenshotting, @unchecked Sendable {
         self.init(frames: capture.frames, exporter: exporter, clipboard: clipboard)
     }
 
+    /// Screenshots demo mode's pictures.
+    public convenience init(capture: DemoDeviceCapture, exporter: ImageExporting, clipboard: ImageClipboard) {
+        self.init(frames: capture.frames, exporter: exporter, clipboard: clipboard)
+    }
+
     init(frames: FrameHub, exporter: ImageExporting, clipboard: ImageClipboard) {
         self.frames = frames
         self.exporter = exporter

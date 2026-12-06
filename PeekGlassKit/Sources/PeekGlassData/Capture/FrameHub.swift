@@ -74,6 +74,11 @@ final class FrameHub: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate,
             return
         }
         guard let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        receive(buffer, at: CMSampleBufferGetPresentationTimeStamp(sampleBuffer))
+    }
+
+    /// A new picture, from the capture session or from demo mode. Called on the frame queue.
+    func receive(_ buffer: CVPixelBuffer, at time: CMTime) {
         let newSize = CGSize(width: CVPixelBufferGetWidth(buffer), height: CVPixelBufferGetHeight(buffer))
         let (changed, job, handler): (Bool, RecordingJob?, (@Sendable (CGSize) -> Void)?) = lock.withLock {
             frame = buffer
@@ -82,6 +87,9 @@ final class FrameHub: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate,
             return (newSize != size, self.job, sizeHandler)
         }
         if changed { handler?(newSize) }
-        job?.appendVideo(buffer, at: CMSampleBufferGetPresentationTimeStamp(sampleBuffer))
+        job?.appendVideo(buffer, at: time)
     }
+
+    /// Host time, the clock recordings are stamped with.
+    static var hostTime: CMTime { now }
 }
