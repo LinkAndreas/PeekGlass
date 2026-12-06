@@ -11,8 +11,15 @@ struct StatusBarPreview: View {
 
     var body: some View {
         ZStack {
+            // A plain screen in the Mac's appearance, so only the status bar draws attention.
             UnevenRoundedRectangle(topLeadingRadius: 34, topTrailingRadius: 34, style: .continuous)
-                .fill(SampleScreen.gradient)
+                .fill(Color(nsColor: .textBackgroundColor))
+                .overlay {
+                    UnevenRoundedRectangle(topLeadingRadius: 34, topTrailingRadius: 34, style: .continuous)
+                        .stroke(.separator, lineWidth: 1)
+                }
+                .mask(LinearGradient(stops: [.init(color: .black, location: 0.6), .init(color: .clear, location: 1)],
+                                     startPoint: .top, endPoint: .bottom))
             Capsule()
                 .fill(.black)
                 .frame(width: 108, height: 32)
@@ -25,7 +32,7 @@ struct StatusBarPreview: View {
                 StatusBarIcons(content: shown)
                     .frame(width: 120)
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(.primary)
             .opacity(content == nil ? 0.35 : 1)
         }
         .frame(width: 400, height: 54)
