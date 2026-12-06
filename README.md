@@ -16,7 +16,7 @@ chmod +x build.sh
 
 Speculo has one kind of window: the device. On first launch it asks for access on its screen,
 then for a cable, and becomes the mirror of the first device that connects. Each further device
-gets its own window; the Window menu lists connected devices to bring back a closed one.
+gets its own window; the Window menu lists connected devices without a window, to bring back a closed one.
 
 `build.sh` signs with your Apple Development certificate when there is one, so the camera
 permission survives rebuilds (set `SIGN_ID` to choose another identity).
@@ -47,13 +47,19 @@ Speculo › Settings… (⌘,) has one topic per tab. Changes apply immediately,
 - **Saving**, where captures go (the Desktop unless changed, with a reset), copying saved
   screenshots to the clipboard, the shutter sound.
 
-Per-window choices (size presets, Keep on Top) stay in the Device menu.
+The menu bar keeps only what a mirroring app needs:
+
+- **Device**: Save Screenshot, Copy Screenshot, Start Recording, Play Sound.
+- **View**: Frame, the size presets, Enter Full Screen.
+- **Window**: Minimize, Keep on Top, and connected devices that have no window open.
+
+There's no text to edit and no help book, so there are no Edit or Help menus.
 
 | | |
 |---|---|
 | Hover, bottom | Record ⌘R · Screenshot ⌘S · Sound ⇧⌘M · Keep on Top ⌥⌘T |
 | Hover, top corner | Close ⌘W · Full Screen ⌃⌘F (or double-click the device) |
-| Right-click / Device menu | Everything above, plus Copy Screenshot ⇧⌘C, Frame (Dark · Light · None), Camera on Right in Landscape |
+| Right-click | Everything above, plus Copy Screenshot ⇧⌘C, Frame and Size |
 
 By default, captures are exactly what the window shows: the framed device on a transparent
 background, or the bare screen with no frame. With a background they become presentation-ready
@@ -125,7 +131,7 @@ lists them all.
   (as reverse-engineered by UxPlay), which is out of scope here.
 - **No automatic bezel color.** The capture API doesn't expose the device's color; pick it once in Settings.
 - **Landscape side.** iOS doesn't report which way the device is turned, so the cutout defaults to the
-  left; flip it in the Device menu if needed.
+  left; flip it in Settings › Appearance if needed.
 - **Recordings keep their starting orientation.** If the device rotates mid-recording the frame is
   fitted into the original canvas.
 - **Sleep detection threshold.** If a device stops sending frames on a fully static screen, the

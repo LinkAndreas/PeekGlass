@@ -7,6 +7,33 @@ import SpeculoPresentation
 final class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor let composition = AppComposition()
 
+    /// The View menu has its own full-screen item, which first gives the borderless window a
+    /// title bar; AppKit's would bypass that.
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        UserDefaults.standard.set(false, forKey: "NSFullScreenMenuItemEverywhere")
+    }
+
+    /// SwiftUI keeps the Edit and Help menus even when empty, and puts them back whenever it
+    /// rebuilds the menu bar. With no text to edit and no help book there's nothing useful in
+    /// them, so they're taken out each time they appear.
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        removeUnusedMenus()
+        NotificationCenter.default.addObserver(
+            forName: NSMenu.didAddItemNotification, object: nil, queue: .main
+        ) { [weak self] note in
+            guard (note.object as? NSMenu) === NSApp.mainMenu else { return }
+            MainActor.assumeIsolated { self?.removeUnusedMenus() }
+        }
+    }
+
+    @MainActor private func removeUnusedMenus() {
+        guard let menu = NSApp.mainMenu else { return }
+        for item in menu.items.reversed() where item.submenu === NSApp.helpMenu
+            || ["Edit", "Help"].contains(item.title) {
+            menu.removeItem(item)
+        }
+    }
+
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         MainActor.assumeIsolated { composition.settings.prefs.quitWhenLastWindowCloses }
     }
