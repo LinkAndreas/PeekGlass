@@ -1,7 +1,7 @@
 import AppKit
 import SpeculoDomain
 
-/// Plays the sound macOS makes for its own screenshots, following "Play user interface sound
+/// Plays a camera shutter, following "Play user interface sound
 /// effects" in System Settings. Falls back to "Tink" where that sound isn't found.
 public struct SystemSoundFeedback: CaptureFeedback {
     public init() {}
@@ -15,7 +15,7 @@ public struct SystemSoundFeedback: CaptureFeedback {
     }
 
     @MainActor private static let sound: NSSound? = {
-        let shutter = URL(fileURLWithPath: "/System/Library/Components/CoreAudio.component/Contents/SharedSupport/SystemSounds/system/Screen Capture.aif")
+        let shutter = URL(fileURLWithPath: "/System/Library/Components/CoreAudio.component/Contents/SharedSupport/SystemSounds/system/Shutter.aif")
         return NSSound(contentsOf: shutter, byReference: true) ?? NSSound(named: "Tink")
     }()
 }
