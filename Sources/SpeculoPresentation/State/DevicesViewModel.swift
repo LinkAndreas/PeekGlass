@@ -16,6 +16,9 @@ public final class DevicesViewModel {
     @ObservationIgnored private let discovery: DeviceDiscovery
     @ObservationIgnored private let authorization: CaptureAuthorizing
     @ObservationIgnored private var autoOpened: Set<String> = []
+    /// Opens windows for newly connected devices while no window is open, when no window's
+    /// own auto-opening can. Installed by the first window.
+    @ObservationIgnored var openWhenNoWindows: (([MirrorDevice]) -> Void)?
 
     public init(discovery: DeviceDiscovery, authorization: CaptureAuthorizing) {
         self.discovery = discovery
@@ -38,6 +41,10 @@ public final class DevicesViewModel {
         devices = discovery.connectedDevices()
         // Forget unplugged devices so they auto-open again on their next connection.
         autoOpened.formIntersection(devices.map(\.id))
+        if isAuthorized, mirroring.isEmpty, waitingWindows.isEmpty, let openWhenNoWindows {
+            let new = claimNewDevices()
+            if !new.isEmpty { openWhenNoWindows(new) }
+        }
     }
 
     func device(withID id: String) -> MirrorDevice? {
@@ -50,6 +57,12 @@ public final class DevicesViewModel {
 
     func setWaiting(_ window: UUID, _ waiting: Bool) {
         if waiting { waitingWindows.insert(window) } else { waitingWindows.remove(window) }
+    }
+
+    /// A connected device without a window, for a window waiting for one, even if its own
+    /// window was closed before: a new window was asked for.
+    func firstDeviceWithoutWindow() -> MirrorDevice? {
+        devices.first { !mirroring.contains($0.id) }
     }
 
     /// Connected devices without a window that haven't had one opened since they connected.

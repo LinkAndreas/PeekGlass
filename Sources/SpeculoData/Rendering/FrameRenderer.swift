@@ -158,7 +158,12 @@ final class FrameRenderer: @unchecked Sendable {
             ctx.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: size.width, y: size.height),
                                    options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
         case .image:
-            guard let image else { return }
+            // A picture that was moved or deleted: black rather than unexpected transparency.
+            guard let image else {
+                ctx.setFillColor(CGColor(gray: 0, alpha: 1))
+                ctx.fill(CGRect(origin: .zero, size: size))
+                return
+            }
             // Aspect fill. The context is flipped for top-left geometry; images draw upright
             // in the unflipped space, and the centred rect is the same in both.
             let scale = max(size.width / CGFloat(image.width), size.height / CGFloat(image.height))

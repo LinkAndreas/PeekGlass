@@ -28,7 +28,9 @@ struct CapturesSettingsTab: View {
                     Text("Choose None to capture only the screen.")
                 }
                 LabeledContent {
-                    BackgroundPicker(background: $settings.prefs.captureStyle.background, hovered: $hoveredBackground)
+                    BackgroundPicker(background: $settings.prefs.captureStyle.background,
+                                     lastColor: $settings.prefs.captureBackgroundColor,
+                                     hovered: $hoveredBackground)
                 } label: {
                     Text("Background")
                     Text("Makes captures ready to share.")

@@ -15,7 +15,7 @@ struct BackgroundFill: View {
         case .color(let rgba):
             rgba.color
         case .image(let url):
-            if let image = NSImage(contentsOf: url) {
+            if let image = BackgroundImages.image(at: url) {
                 // Fills whatever space it's given, cropping the picture rather than growing.
                 Color.clear
                     .overlay {

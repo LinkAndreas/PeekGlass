@@ -16,6 +16,18 @@ struct AutoOpenMirrors: ViewModifier {
         content
             .onChange(of: manager.devices, initial: true) { openNewDevices() }
             .onChange(of: manager.access) { openNewDevices() }
+            .onAppear(perform: installOpenerForNoWindows)
+    }
+
+    /// Lets the device list open windows once every window is closed (when Speculo keeps
+    /// running), since this modifier only runs inside an open window.
+    private func installOpenerForNoWindows() {
+        let openWindow = openWindow, settings = settings
+        manager.openWhenNoWindows = { devices in
+            guard settings.prefs.openWindowsAutomatically else { return }
+            for device in devices { openWindow(id: "mirror", value: device.id) }
+            if settings.prefs.bringToFrontOnConnect { NSApp.activate() }
+        }
     }
 
     private func openNewDevices() {
@@ -23,8 +35,11 @@ struct AutoOpenMirrors: ViewModifier {
         if adopt == nil, !manager.waitingWindows.isEmpty { return }
         var devices = manager.claimNewDevices()
         var opened = false
-        if let adopt, !devices.isEmpty {
-            adopt(devices.removeFirst())
+        // A waiting window takes a device even if that device's window was closed earlier:
+        // reopening from the Dock should show the device that is plugged in.
+        if let adopt, let device = devices.first ?? manager.firstDeviceWithoutWindow() {
+            devices.removeAll { $0.id == device.id }
+            adopt(device)
             opened = true
         }
         // Unclaimed devices stay listed in the Window menu.

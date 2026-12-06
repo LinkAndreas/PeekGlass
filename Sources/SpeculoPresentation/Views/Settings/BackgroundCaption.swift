@@ -23,7 +23,7 @@ struct BackgroundCaption: View {
                     if let chosen = ImagePanel.choose(from: url) { background = .image(chosen) }
                 }
                 .controlSize(.small)
-                Text(url.lastPathComponent)
+                Text(BackgroundImages.image(at: url) == nil ? "\(url.lastPathComponent) is missing" : url.lastPathComponent)
                     .font(.caption)
                     .lineLimit(1)
                     .truncationMode(.middle)

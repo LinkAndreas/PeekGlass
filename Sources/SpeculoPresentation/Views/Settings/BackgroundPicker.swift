@@ -8,6 +8,8 @@ struct BackgroundPicker: View {
     @Binding var background: CaptureBackground
     /// What no background means here: transparent for captures, black for full screen.
     var none = BackgroundNone.transparent
+    /// The color last picked here, offered again when Color is chosen once more.
+    @Binding var lastColor: RGBA
     /// The background under the pointer, for previews.
     @Binding var hovered: CaptureBackground?
 
@@ -57,12 +59,14 @@ struct BackgroundPicker: View {
 
     /// Chooses a color background and opens the Colors window to change it.
     private func pickColor() {
-        let start = chosenColor ?? RGBA(hex: 0x1C1C1E)
+        let start = chosenColor ?? lastColor
         background = .color(start)
-        let background = $background
+        let background = $background, lastColor = $lastColor
         ColorPanel.shared.edit(start) { color in
             // Only while a color is still the choice: picking a preset ends the editing.
-            if case .color = background.wrappedValue { background.wrappedValue = .color(color) }
+            guard case .color = background.wrappedValue else { return }
+            background.wrappedValue = .color(color)
+            lastColor.wrappedValue = color
         }
     }
 

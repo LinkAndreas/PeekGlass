@@ -24,6 +24,8 @@ final class WindowController {
     @ObservationIgnored private var moveStart: (origin: NSPoint, mouse: NSPoint)?
     /// What the window currently shows, for the size presets.
     @ObservationIgnored private var shown: (layout: DeviceLayout, bezel: Bool)?
+    /// The latest size change asked for in full screen, applied on leaving it.
+    @ObservationIgnored private var resizeAfterFullScreen: (layout: DeviceLayout, prefs: Preferences)?
 
     /// The smallest long edge a window can be resized to.
     static let minimumLongEdge: CGFloat = 180
@@ -78,11 +80,29 @@ final class WindowController {
                     window.backgroundColor = entering ? .black : .clear
                     if !entering {
                         window.styleMask.remove(.titled)
+                        // The device may have turned, or the frame changed, in full screen.
+                        if let pending = self.resizeAfterFullScreen {
+                            self.resizeAfterFullScreen = nil
+                            self.resize(layout: pending.layout, prefs: pending.prefs)
+                        }
                     }
                 }
             }
         }
+        observers.append(NotificationCenter.default.addObserver(
+            forName: NSWindow.willCloseNotification, object: window, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.detach() }
+        })
         return true
+    }
+
+    /// Stops listening once the window closes.
+    private func detach() {
+        observers.forEach(NotificationCenter.default.removeObserver)
+        observers = []
+        if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }
+        keyMonitor = nil
     }
 
     /// Moves the window with the pointer while the device is dragged.
@@ -101,7 +121,11 @@ final class WindowController {
     /// Locks the aspect ratio and keeps the device at the same real-world scale, so rotating
     /// it rotates the window, and unfolding an iPhone Duo grows the window like the device.
     func resize(layout: DeviceLayout, prefs: Preferences) {
-        guard let window, !isFullScreen else { return }
+        guard let window else { return }
+        guard !isFullScreen else {
+            resizeAfterFullScreen = (layout, prefs)
+            return
+        }
         let device = layout.contentSize(bezel: prefs.showBezel)
         guard device.width > 0, device.height > 0 else { return }
         // Nothing changed: recomputing from the window's rounded frame would only creep.
@@ -221,6 +245,16 @@ final class WindowController {
         // Full screen needs a titled window; the title is removed again on exit.
         if !isFullScreen { window.styleMask.insert(.titled) }
         window.toggleFullScreen(nil)
+        // AppKit tells only the window's delegate (SwiftUI's) when full screen is refused, so
+        // check once the transition would have finished, and put the window back if it failed.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self, weak window] in
+            MainActor.assumeIsolated {
+                guard let self, let window, !window.styleMask.contains(.fullScreen) else { return }
+                self.isFullScreen = false
+                window.backgroundColor = .clear
+                window.styleMask.remove(.titled)
+            }
+        }
     }
 
     func close() {

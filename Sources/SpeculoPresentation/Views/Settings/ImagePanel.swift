@@ -12,6 +12,8 @@ enum ImagePanel {
             ?? FileManager.default.urls(for: .picturesDirectory, in: .userDomainMask).first
         panel.prompt = "Choose"
         panel.message = "Choose a picture for the background."
-        return panel.runModal() == .OK ? panel.url : nil
+        guard panel.runModal() == .OK, let url = panel.url else { return nil }
+        BackgroundImages.forget(url)
+        return url
     }
 }
