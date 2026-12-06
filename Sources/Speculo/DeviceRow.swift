@@ -10,10 +10,11 @@ struct DeviceRow: View {
         HStack(spacing: 12) {
             Image(systemName: device.name.localizedCaseInsensitiveContains("iPad") ? "ipad" : "iphone")
                 .font(.title3)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Brand.phoneGradient)
                 .frame(width: 24)
                 .accessibilityHidden(true)
             Text(device.name)
+                .font(.body.weight(.medium))
                 .lineLimit(1)
             Spacer(minLength: 8)
             Button(isMirroring ? "Show" : "Mirror") {
@@ -23,6 +24,7 @@ struct DeviceRow: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .background(.quaternary.opacity(0.6), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .background(Brand.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(.primary.opacity(0.06)))
     }
 }

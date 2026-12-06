@@ -1,13 +1,13 @@
 import SwiftUI
 
 @main
-struct PhoneMirrorApp: App {
+struct SpeculoApp: App {
     @NSApplicationDelegateAdaptor private var appDelegate: AppDelegate
     @State private var manager = DeviceManager()
     @State private var settings = AppSettings()
 
     var body: some Scene {
-        Window("Phone Mirror", id: "devices") {
+        Window("Speculo", id: "devices") {
             DevicesView()
                 .environment(manager)
                 .environment(settings)

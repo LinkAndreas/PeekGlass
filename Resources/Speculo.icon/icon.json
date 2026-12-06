@@ -1,0 +1,89 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "iPhone",
+          "image-name-specializations": [
+            {
+              "value": "iphone.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "iphone-tinted.svg"
+            }
+          ]
+        }
+      ],
+      "name": "iPhone",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.6
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Mac Window",
+          "image-name-specializations": [
+            {
+              "value": "window.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "window-tinted.svg"
+            }
+          ]
+        }
+      ],
+      "name": "Mac Window",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.4
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "image-name-specializations": [
+            {
+              "value": "background.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "background-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "background-tinted.svg"
+            }
+          ],
+          "name": "Background"
+        }
+      ],
+      "name": "Background",
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
+      },
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

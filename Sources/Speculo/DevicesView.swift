@@ -19,6 +19,8 @@ struct DevicesView: View {
         .padding(.top, 44)
         .padding(.bottom, 32)
         .frame(width: 380)
+        .background(BrandBackground())
+        .tint(Brand.accent)
         .animation(.smooth(duration: 0.35), value: manager.isAuthorized)
         .animation(.smooth(duration: 0.35), value: manager.devices)
         .autoOpenMirrors()
