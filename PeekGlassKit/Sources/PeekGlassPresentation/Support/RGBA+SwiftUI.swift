@@ -12,3 +12,8 @@ extension RGBA {
         self.init(red: Double(ns.redComponent), green: Double(ns.greenComponent), blue: Double(ns.blueComponent))
     }
 }
+
+extension RGBA {
+    /// A check mark drawn on this color: dark on light colors, white on dark ones.
+    var checkInk: Color { luminance > 0.6 ? Color(white: 0.12) : .white }
+}

@@ -190,9 +190,6 @@ enum L10n {
         static var tabGeneral: String {
             String(localized: "settings.tab.general", defaultValue: "General", comment: "Settings tab")
         }
-        static var tabAppearance: String {
-            String(localized: "settings.tab.appearance", defaultValue: "Appearance", comment: "Settings tab: how the device window looks")
-        }
         static var tabCaptures: String {
             String(localized: "settings.tab.captures", defaultValue: "Captures", comment: "Settings tab: how screenshots and recordings look")
         }
@@ -274,15 +271,6 @@ enum L10n {
         static var fullScreenBackgroundFooter: String {
             String(localized: "settings.appearance.fullScreenBackgroundFooter", defaultValue: "Shown around the device in full screen.", comment: "Explains the background setting")
         }
-        static var sameAsWindow: String {
-            String(localized: "settings.captures.sameAsWindow", defaultValue: "Same as Window", comment: "Frame choice for captures: use the window’s frame")
-        }
-        static var captureFrameNone: String {
-            String(localized: "settings.captures.none", defaultValue: "None", comment: "Frame choice for captures: no frame")
-        }
-        static var captureFrameFooter: String {
-            String(localized: "settings.captures.frameFooter", defaultValue: "Choose None to capture only the screen.", comment: "Explains the frame setting. “None” must match the choice above")
-        }
         static var captureBackgroundFooter: String {
             String(localized: "settings.captures.backgroundFooter", defaultValue: "Makes captures ready to share.", comment: "Explains the background setting for screenshots and recordings")
         }
@@ -298,15 +286,6 @@ enum L10n {
         static var aspectRatio: String {
             String(localized: "settings.captures.aspectRatio", defaultValue: "Aspect ratio", comment: "Picker")
         }
-        static var screenshots: String {
-            String(localized: "settings.saving.screenshots", defaultValue: "Screenshots", comment: "Section title")
-        }
-        static var recordings: String {
-            String(localized: "settings.saving.recordings", defaultValue: "Recordings", comment: "Section title")
-        }
-        static var saveTo: String {
-            String(localized: "settings.saving.saveTo", defaultValue: "Save to", comment: "Label of the folder setting")
-        }
         static var copyToClipboard: String {
             String(localized: "settings.saving.copyToClipboard", defaultValue: "Copy to clipboard", comment: "Toggle: also copy each saved screenshot")
         }
@@ -316,11 +295,56 @@ enum L10n {
         static var shutterSound: String {
             String(localized: "settings.saving.shutterSound", defaultValue: "Play shutter sound", comment: "Toggle")
         }
+        static var tabDevice: String {
+            String(localized: "settings.tab.device", defaultValue: "Device", comment: "Settings tab: how the device looks on the Mac")
+        }
+        static var previewing: String {
+            String(localized: "settings.previewing", defaultValue: "Previewing", comment: "Badge next to the preview while the pointer rests on a choice that isn’t made yet")
+        }
+        static var showFrame: String {
+            String(localized: "settings.device.showFrame", defaultValue: "Show device frame", comment: "Toggle")
+        }
+        static var showFrameFooter: String {
+            String(localized: "settings.device.showFrameFooter", defaultValue: "Draws the iPhone or iPad around its screen.", comment: "Explains the toggle above")
+        }
+        static var finishNeedsFrame: String {
+            String(localized: "settings.device.finishNeedsFrame", defaultValue: "Turn on the frame to choose a finish.", comment: "Shown under Finish while the frame is off")
+        }
+        static var bringToFrontNeedsOpen: String {
+            String(localized: "settings.general.bringToFrontNeedsOpen", defaultValue: "Only when a window opens automatically.", comment: "Shown under “Bring PeekGlass to the front” while windows don’t open automatically")
+        }
+        static var look: String {
+            String(localized: "settings.captures.look", defaultValue: "Look", comment: "Section title: how captures look")
+        }
+        static var includeFrame: String {
+            String(localized: "settings.captures.includeFrame", defaultValue: "Include device frame", comment: "Toggle: draw the device frame in screenshots and recordings")
+        }
+        static func includeFrameUses(_ finish: String) -> String {
+            String(localized: "settings.captures.includeFrameUses", defaultValue: "Uses the finish from the Device tab: \(finish).", comment: "Explains the toggle above. {finish} is the frame’s finish, e.g. “Titanium”. “Device” is the Settings tab")
+        }
+        static var includeFrameOff: String {
+            String(localized: "settings.captures.includeFrameOff", defaultValue: "Captures show only the screen.", comment: "Explains the toggle above while it is off")
+        }
+        static var frameOffInDevice: String {
+            String(localized: "settings.captures.frameOffInDevice", defaultValue: "The frame is off in the Device tab.", comment: "Explains why captures have no frame. “Device” is the Settings tab")
+        }
+        static var layoutNeedsBackground: String {
+            String(localized: "settings.captures.layoutNeedsBackground", defaultValue: "Choose a background to use these.", comment: "Shown under the Layout section while captures have no background")
+        }
+        static var screenshotsFolder: String {
+            String(localized: "settings.saving.screenshotsFolder", defaultValue: "Save Screenshots To", comment: "Section title above the screenshot folder")
+        }
+        static var recordingsFolder: String {
+            String(localized: "settings.saving.recordingsFolder", defaultValue: "Save Recordings To", comment: "Section title above the recording folder")
+        }
+        static var afterScreenshot: String {
+            String(localized: "settings.saving.afterScreenshot", defaultValue: "After Taking a Screenshot", comment: "Section title")
+        }
+        static var hearShutter: String {
+            String(localized: "settings.saving.hearShutter", defaultValue: "Hear the shutter sound", comment: "Button that plays the shutter sound once")
+        }
     }
     enum Background {
-        static var solid: String {
-            String(localized: "background.solid", defaultValue: "Solid", comment: "Row of solid background colors")
-        }
         static var gradient: String {
             String(localized: "background.gradient", defaultValue: "Gradient", comment: "Row of gradient backgrounds")
         }
@@ -345,16 +369,22 @@ enum L10n {
         static var choosePicture: String {
             String(localized: "background.choosePicture", defaultValue: "Choose a picture for the background.", comment: "Message in the open panel")
         }
+        static var color: String {
+            String(localized: "background.color", defaultValue: "Color", comment: "Background kind: a solid or custom color")
+        }
+        static var dropPicture: String {
+            String(localized: "background.dropPicture", defaultValue: "Drop a picture here, or choose one.", comment: "Shown in the picture well before a picture is chosen")
+        }
     }
     enum Folder {
         static func resetTo(_ folder: String) -> String {
             String(localized: "folder.resetTo", defaultValue: "Reset to \(folder)", comment: "Resets the save folder. {folder} is e.g. “Pictures”")
         }
-        static var choose: String {
-            String(localized: "folder.choose", defaultValue: "Choose Folder…", comment: "Menu item")
-        }
         static func unavailable(_ missing: String, _ standard: String) -> String {
             String(localized: "folder.unavailable", defaultValue: "\(missing) isn’t available, so captures go to \(standard).", comment: "{missing} is the chosen folder that is gone, {standard} the folder used instead")
+        }
+        static var change: String {
+            String(localized: "folder.change", defaultValue: "Change…", comment: "Button that picks another save folder")
         }
     }
     enum Size {
@@ -380,6 +410,9 @@ enum L10n {
         }
         static var story: String {
             String(localized: "aspect.story", defaultValue: "Story (9:16)", comment: "Aspect ratio for social media stories")
+        }
+        static var fitShort: String {
+            String(localized: "aspect.fitShort", defaultValue: "Fit", comment: "Short name of the “Fit Device” aspect ratio, on a small tile")
         }
     }
     enum Frame {

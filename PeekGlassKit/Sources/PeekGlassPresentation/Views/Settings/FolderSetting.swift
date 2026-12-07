@@ -1,46 +1,44 @@
 import AppKit
 import SwiftUI
 
-/// A folder choice: the standard folder unless another one is chosen. A chosen folder can be
-/// reset from the menu or with the reset button beside it.
+/// A save folder as one row: the folder's name and where it is, a button to change it, one to
+/// show it in Finder, and, once another folder is chosen, a link back to the standard one.
+/// A chosen folder that is gone gets a warning right under it.
 struct FolderSetting: View {
-    let title: String
     @Binding var folder: URL?
     /// The folder used when none is chosen.
     let standardURL: URL
 
     var body: some View {
-        LabeledContent {
-            HStack(spacing: 6) {
-                if folder != nil {
-                    Button(L10n.Folder.resetTo(name(of: standardURL)), systemImage: "arrow.uturn.backward") {
-                        folder = nil
-                    }
-                    .labelStyle(.iconOnly)
-                    .buttonStyle(.borderless)
-                    .help(L10n.Folder.resetTo(name(of: standardURL)))
-                }
-                Menu {
-                    Button(L10n.Folder.choose, action: choose)
-                    Button(L10n.Notice.showInFinder) { NSWorkspace.shared.activateFileViewerSelecting([shown]) }
-                    Divider()
-                    Button(L10n.Folder.resetTo(name(of: standardURL))) { folder = nil }
-                        .disabled(folder == nil)
-                } label: {
-                    Label(name(of: shown), systemImage: "folder")
-                }
-                .fixedSize()
-                .help(shown.path)
+        HStack(spacing: 12) {
+            SettingsIcon(systemImage: "folder.fill", color: .blue)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name(of: shown)).fontWeight(.medium)
+                Text(FolderPath.display(shown))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
             }
-        } label: {
-            Text(title)
-            if isMissing {
-                Text(L10n.Folder.unavailable(name(of: folder!), name(of: standardURL)))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .help(shown.path)
+            if folder != nil {
+                Button(L10n.Folder.resetTo(name(of: standardURL))) { folder = nil }
+                    .buttonStyle(.link)
             }
+            Button(L10n.Notice.showInFinder, systemImage: "magnifyingglass") {
+                NSWorkspace.shared.activateFileViewerSelecting([shown])
+            }
+            .labelStyle(.iconOnly)
+            .help(L10n.Notice.showInFinder)
+            Button(L10n.Folder.change, action: choose)
+        }
+        if isMissing, let folder {
+            StatusRow(title: name(of: folder), message: L10n.Folder.unavailable(name(of: folder), name(of: standardURL)))
         }
     }
 
-    private var shown: URL { folder ?? standardURL }
+    private var shown: URL { isMissing ? standardURL : folder ?? standardURL }
 
     /// The chosen folder is gone, for example on a drive that was unplugged.
     private var isMissing: Bool {
@@ -58,7 +56,7 @@ struct FolderSetting: View {
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.canCreateDirectories = true
-        panel.directoryURL = shown
+        panel.directoryURL = folder ?? standardURL
         panel.prompt = L10n.Common.choose
         guard panel.runModal() == .OK, let url = panel.url else { return }
         folder = url.standardizedFileURL == standardURL.standardizedFileURL ? nil : url
