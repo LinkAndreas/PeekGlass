@@ -10,6 +10,8 @@ final class AppComposition {
     let settings: AppSettings
     let devices: DevicesViewModel
     let recordings: RecordingRegistry
+    /// The screenshot sound, shared by the mirror windows and Settings, which plays it on request.
+    let shutter: CaptureFeedback = SystemSoundFeedback()
     /// Set in demo mode: a pretend device instead of real ones, for screenshots and recordings.
     private let demo: DemoScreen?
     var isDemo: Bool { demo != nil }
@@ -55,7 +57,7 @@ final class AppComposition {
             screenshots: screenshots,
             recorder: recorder,
             recordings: recordings,
-            feedback: SystemSoundFeedback(),
+            feedback: shutter,
             revealer: FinderRevealer(),
             destinations: StandardCaptureDestinations(),
             naming: CaptureFileNaming()
