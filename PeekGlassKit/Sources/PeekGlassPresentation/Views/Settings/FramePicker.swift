@@ -1,9 +1,9 @@
 import SwiftUI
 import PeekGlassDomain
 
-/// The frame finishes as a row of swatches, like Accent color in System Settings: none, the
-/// real devices' finishes, and a custom color, with the choice named underneath. Hovering a finish names it
-/// and reports it, so a preview can show it before it is chosen.
+/// The frame finishes as a row of round swatches, like the accent colors in System Settings:
+/// the real devices' finishes, then a color of one's own. Hovering a finish reports it, so a
+/// preview can show it before it is chosen.
 struct FramePicker: View {
     @Binding var frame: FrameStyle
     @Binding var customColor: RGBA
@@ -11,29 +11,23 @@ struct FramePicker: View {
     @Binding var hovered: FrameStyle?
 
     var body: some View {
-        VStack(alignment: .trailing, spacing: 4) {
-            HStack(spacing: 4) {
-                FrameSwatch(title: FrameStyle.none.title, isSelected: frame == .none) {
-                    frame = .none
+        HStack(spacing: 4) {
+            ForEach(FrameStyle.finishes) { finish in
+                Swatch(title: finish.title, isSelected: frame == finish, ink: (finish.color ?? .black).checkInk) {
+                    ColorPanel.shared.stopEditing()
+                    frame = finish
                 } fill: {
-                    NoFrameSymbol()
+                    (finish.color ?? .black).color
                 }
-                .modifier(HoverReport(hovered: $hovered, value: FrameStyle.none))
-                ForEach(FrameStyle.finishes) { finish in
-                    FrameSwatch(title: finish.title, isSelected: frame == finish) {
-                        frame = finish
-                    } fill: {
-                        (finish.color ?? .black).color
-                    }
-                    .modifier(HoverReport(hovered: $hovered, value: finish))
-                }
-                FrameSwatch(title: FrameStyle.custom.title, isSelected: frame == .custom, select: pickColor) {
-                    CustomColorFill(color: frame == .custom ? customColor : nil)
-                }
-                .modifier(HoverReport(hovered: $hovered, value: FrameStyle.custom))
+                .modifier(HoverReport(hovered: $hovered, value: finish))
             }
-            FrameCaption(frame: frame, hovered: hovered)
+            Swatch(title: FrameStyle.custom.title, isSelected: frame == .custom, select: pickColor) {
+                CustomColorFill(color: frame == .custom ? customColor : nil)
+            }
+            .modifier(HoverReport(hovered: $hovered, value: FrameStyle.custom))
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(L10n.Settings.finish)
     }
 
     /// Chooses the custom color and opens the Colors window to change it.

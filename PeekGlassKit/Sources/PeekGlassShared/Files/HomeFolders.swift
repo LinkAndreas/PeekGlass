@@ -7,10 +7,17 @@ public enum HomeFolders {
     public static var pictures: URL { url(.picturesDirectory) }
     public static var movies: URL { url(.moviesDirectory) }
 
+    /// The real home folder, not the app's container.
+    public static var home: URL {
+        guard let entry = getpwuid(getuid()), let home = entry.pointee.pw_dir else {
+            return FileManager.default.homeDirectoryForCurrentUser
+        }
+        return URL(fileURLWithPath: String(cString: home), isDirectory: true)
+    }
+
     public static func url(_ directory: FileManager.SearchPathDirectory) -> URL {
         let container = FileManager.default.urls(for: directory, in: .userDomainMask)[0]
-        guard let entry = getpwuid(getuid()), let home = entry.pointee.pw_dir else { return container }
-        return URL(fileURLWithPath: String(cString: home), isDirectory: true)
-            .appendingPathComponent(container.lastPathComponent, isDirectory: true)
+        guard getpwuid(getuid())?.pointee.pw_dir != nil else { return container }
+        return home.appendingPathComponent(container.lastPathComponent, isDirectory: true)
     }
 }

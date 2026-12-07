@@ -7,18 +7,17 @@ struct AppearancePreview: View {
     /// The frame's color, or `nil` without a frame.
     let frameColor: RGBA?
 
-    private let device = CGSize(width: 64, height: 132)
+    private let device = CGSize(width: 96, height: 198)
 
     var body: some View {
         ZStack {
             FullScreenBackground(background: background)
             FrameThumbnail(color: frameColor, size: device)
-                .shadow(color: .black.opacity(0.3), radius: 5, y: 2)
+                .shadow(color: .black.opacity(0.35), radius: 10, y: 5)
         }
-        .frame(width: 400, height: 190)
-        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
         .overlay {
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .strokeBorder(.separator, lineWidth: 0.5)
         }
         .animation(.snappy, value: background)

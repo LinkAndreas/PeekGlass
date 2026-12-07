@@ -10,6 +10,17 @@ extension CaptureAspect {
         case .story: L10n.Aspect.story
         }
     }
+
+    /// A name short enough for a small tile: “Fit” or the ratio itself.
+    var shortTitle: String {
+        switch self {
+        case .auto: L10n.Aspect.fitShort
+        case .square: "1:1"
+        case .portrait: "4:5"
+        case .landscape: "16:9"
+        case .story: "9:16"
+        }
+    }
 }
 
 extension BackgroundPreset {

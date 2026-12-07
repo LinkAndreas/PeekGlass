@@ -23,7 +23,7 @@ struct PeekGlassApp: App {
 
         // Adds PeekGlass › Settings… (⌘,) and opens a standard settings window.
         Settings {
-            SettingsView(settings: app.settings)
+            SettingsView(settings: app.settings, shutter: app.shutter)
                 .environment(app.devices)
         }
     }
