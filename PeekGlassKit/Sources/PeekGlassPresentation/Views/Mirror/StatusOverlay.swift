@@ -12,7 +12,8 @@ struct StatusOverlay: View {
         case .live:
             Color.clear.allowsHitTesting(false)
         case .idle:
-            SetupScreen()
+            // Only before the window's device starts; setup is the welcome window's job.
+            StatusBackground(dimmed: false)
         case .connecting:
             StatusMessage(symbol: nil, title: deviceName.map(L10n.Status.connectingTitle) ?? L10n.Status.connectingTitleGeneric,
                           detail: L10n.Status.connectingDetail)

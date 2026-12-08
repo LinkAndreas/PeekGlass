@@ -2,8 +2,8 @@ import AppKit
 import SwiftUI
 import PeekGlassDomain
 
-/// Gives every newly connected device a window. A window still waiting for a device takes
-/// the first one itself (`adopt`); while such a window exists, the others leave it to it.
+/// Gives every newly connected device a window. The welcome window, while it is open, takes
+/// the first one itself (`adopt`) and the other windows leave new devices to it.
 struct AutoOpenMirrors: ViewModifier {
     /// Set on a window that has no device yet.
     let adopt: ((MirrorDevice) -> Void)?
@@ -35,7 +35,7 @@ struct AutoOpenMirrors: ViewModifier {
         if adopt == nil, !manager.waitingWindows.isEmpty { return }
         var devices = manager.claimNewDevices()
         var opened = false
-        // A waiting window takes a device even if that device's window was closed earlier:
+        // The welcome window takes a device even if that device's window was closed earlier:
         // reopening from the Dock should show the device that is plugged in.
         if let adopt, let device = devices.first ?? manager.firstDeviceWithoutWindow() {
             devices.removeAll { $0.id == device.id }

@@ -10,8 +10,20 @@ struct PeekGlassApp: App {
     var body: some Scene {
         let app = appDelegate.composition
 
-        // One window per device. The first opens without one, shows the setup steps and
-        // becomes the mirror of the first device that connects.
+        // Opens at launch: welcome, access and connecting. Hands over to a device's window as
+        // soon as one connects, and stays out of the way when one is already plugged in.
+        Window(WelcomeWindow.title, id: WelcomeWindow.id) {
+            WelcomeWindow()
+                .environment(app.devices)
+                .environment(app.settings)
+        }
+        .windowStyle(.hiddenTitleBar)
+        .windowResizability(.contentSize)
+        .defaultPosition(.center)
+        .restorationBehavior(.disabled)
+        .commandsRemoved()
+
+        // One window per device, in the device's frame, opened as each device connects.
         WindowGroup("PeekGlass", id: "mirror", for: String.self) { $deviceID in
             MirrorWindow(deviceID: $deviceID, makeSession: app.makeMirrorViewModel)
                 .environment(app.devices)
