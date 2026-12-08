@@ -30,6 +30,8 @@ struct MirrorWindowContent: View {
             .onChange(of: settings.prefs.flipLandscape) { resize() }
             .onChange(of: settings.prefs.playAudio, initial: true) { _, enabled in
                 mirror.setAudioPlayback(enabled)
+                guard enabled else { return }
+                Task { if await manager.requestSoundAccessIfNeeded() { mirror.reloadForSound() } }
             }
             .onDisappear {
                 mirror.stop()

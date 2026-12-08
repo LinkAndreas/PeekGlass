@@ -1,9 +1,10 @@
 import SwiftUI
 import PeekGlassDomain
 
-/// Camera and microphone access, explained before macOS asks. When asking isn't possible (it
-/// was declined, or macOS showed no prompt), the footer offers System Settings instead, and the
-/// window moves on by itself once access is turned on there.
+/// Camera access, explained before macOS asks. The microphone is asked for later, the first
+/// time a device's sound plays. When asking isn't possible (it was declined, or macOS showed no
+/// prompt), the footer offers System Settings instead, and the window moves on by itself once
+/// access is turned on there.
 struct AccessPage: View {
     @Environment(DevicesViewModel.self) private var manager
 

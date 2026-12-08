@@ -5,6 +5,9 @@ public protocol CaptureAuthorizing {
     var access: CaptureAccess { get }
     /// Sound: without it, mirroring works silently.
     var soundAccess: CaptureAccess { get }
-    /// Asks for both where not asked yet, and returns screen access afterwards.
+    /// Asks for screens if not asked yet, and returns screen access afterwards.
     func requestAccess() async -> CaptureAccess
+    /// Asks for sound if not asked yet, and returns sound access afterwards. Asked for the first
+    /// time sound plays, not up front, so getting started takes one question.
+    func requestSoundAccess() async -> CaptureAccess
 }
