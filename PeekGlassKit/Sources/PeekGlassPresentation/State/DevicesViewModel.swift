@@ -47,6 +47,14 @@ public final class DevicesViewModel {
         refresh()
     }
 
+    /// Asks for the device's sound the first time it would play. Returns true when that just
+    /// turned it on, so a running mirror can pick the sound up.
+    func requestSoundAccessIfNeeded() async -> Bool {
+        guard isAuthorized, soundAccess == .undecided else { return false }
+        soundAccess = await authorization.requestSoundAccess()
+        return soundAccess == .granted
+    }
+
     /// Picks up changes made outside the app, such as permission granted in System Settings.
     public func refresh() {
         let previous = access

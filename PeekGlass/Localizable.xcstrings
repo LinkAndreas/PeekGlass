@@ -7273,6 +7273,1374 @@
         }
       }
     },
+    "onboarding.access.privacy" : {
+      "comment" : "Reassurance under the access explanation",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts wird irgendwohin gesendet. PeekGlass nutzt das Internet nicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing is sent anywhere. PeekGlass doesn’t use the internet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se envía nada a ningún sitio. PeekGlass no usa internet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’est envoyé nulle part. PeekGlass n’utilise pas Internet."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non viene inviato nulla. PeekGlass non usa internet."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どこにも何も送信されません。PeekGlassはインターネットを使用しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어떤 정보도 전송되지 않습니다. PeekGlass는 인터넷을 사용하지 않습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er wordt niets verstuurd. PeekGlass gebruikt het internet niet."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada é enviado para lugar nenhum. O PeekGlass não usa a internet."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ничего никуда не отправляется. PeekGlass не использует интернет."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不会发送任何内容。PeekGlass 不使用互联网。"
+          }
+        }
+      }
+    },
+    "onboarding.access.returns" : {
+      "comment" : "Shown when access must be turned on in System Settings",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass macht von selbst weiter, sobald der Zugriff erlaubt ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass continues on its own once access is on."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass continuará solo en cuanto actives el acceso."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass poursuivra de lui-même dès que l’accès sera activé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass prosegue da solo non appena l’accesso è attivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アクセスをオンにすると、PeekGlassは自動的に続行します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "접근을 허용하면 PeekGlass가 자동으로 계속 진행합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass gaat vanzelf verder zodra toegang aanstaat."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O PeekGlass continua sozinho assim que o acesso for ativado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass продолжит сам, как только доступ будет включен."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开启访问权限后，PeekGlass 会自动继续。"
+          }
+        }
+      }
+    },
+    "onboarding.connect.message" : {
+      "comment" : "Connect page of the welcome window, under “Connect Your iPhone or iPad”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danach öffnet es sich in einem eigenen Fenster."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It opens in its own window as soon as it’s connected."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se abrirá en su propia ventana en cuanto esté conectado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il s’ouvre dans sa propre fenêtre dès qu’il est connecté."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si apre nella sua finestra non appena è collegato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続すると、すぐに専用のウインドウで開きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결되는 즉시 전용 윈도우에서 열립니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het opent in een eigen venster zodra het verbonden is."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ele abre na própria janela assim que for conectado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оно откроется в отдельном окне, как только будет подключено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接后会立即在单独的窗口中打开。"
+          }
+        }
+      }
+    },
+    "onboarding.connect.plug.detail" : {
+      "comment" : "First step on the connect page",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde es per USB- oder Lightning-Kabel mit deinem Mac."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect it to your Mac with a USB or Lightning cable."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conéctalo a tu Mac con un cable USB o Lightning."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reliez-le à votre Mac avec un câble USB ou Lightning."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collegalo al Mac con un cavo USB o Lightning."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USBまたはLightningケーブルでMacに接続します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USB 또는 Lightning 케이블로 Mac에 연결하십시오."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbind het met een USB- of Lightning-kabel met je Mac."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte-o ao Mac com um cabo USB ou Lightning."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключите его к Mac кабелем USB или Lightning."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 USB 或闪电线缆将其连接到 Mac。"
+          }
+        }
+      }
+    },
+    "onboarding.connect.plug.title" : {
+      "comment" : "First step on the connect page",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anschließen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plug It In"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conéctalo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Branchez-le"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collegalo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ケーブルで接続"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "케이블 연결"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluit het aan"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключите"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接线缆"
+          }
+        }
+      }
+    },
+    "onboarding.connect.trust.detail" : {
+      "comment" : "Third step on the connect page",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du gefragt wirst, vertraue diesem Mac auf deinem Gerät."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If asked, trust this Mac on your device."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si te lo pide, confía en este Mac desde tu dispositivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si on vous le demande, faites confiance à ce Mac sur votre appareil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se richiesto, autorizza questo Mac sul dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認された場合は、デバイスでこのMacを信頼します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청이 표시되면 기기에서 이 Mac을 신뢰하십시오."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertrouw deze Mac op je apparaat als daarom wordt gevraagd."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se solicitado, confie neste Mac no seu dispositivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если появится запрос, разрешите доверять этому Mac на устройстве."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如有提示，请在设备上信任这台 Mac。"
+          }
+        }
+      }
+    },
+    "onboarding.connect.trust.title" : {
+      "comment" : "Third step on the connect page. “Trust” is the button iOS shows when a computer connects",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf „Vertrauen“ tippen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Trust"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca “Confiar”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez « Se fier »"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca “Autorizza”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“信頼”をタップ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘신뢰’ 탭하기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik op ‘Vertrouw’"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque em “Confiar”"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коснитесь «Доверять»"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点“信任”"
+          }
+        }
+      }
+    },
+    "onboarding.connect.unlock.detail" : {
+      "comment" : "Second step on the connect page",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wecke dein Gerät und gib den Code ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wake your device and enter its passcode."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa tu dispositivo e introduce el código."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réveillez votre appareil et saisissez son code."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riattiva il dispositivo e inserisci il codice."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスをスリープ解除して、パスコードを入力します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기를 깨우고 암호를 입력하십시오."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activeer je apparaat en voer de toegangscode in."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desperte o dispositivo e digite o código."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выведите устройство из сна и введите код-пароль."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "唤醒设备并输入密码。"
+          }
+        }
+      }
+    },
+    "onboarding.connect.unlock.title" : {
+      "comment" : "Second step on the connect page",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entsperren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock It"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquéalo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déverrouillez-le"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sbloccalo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ロックを解除"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잠금 해제"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontgrendel het"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloqueie"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разблокируйте"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解锁设备"
+          }
+        }
+      }
+    },
+    "onboarding.feature.cable.detail" : {
+      "comment" : "Feature on the welcome page",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine App auf dem Gerät, kein WLAN, kein Konto."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No app on your device, no Wi‑Fi, no account."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin app en tu dispositivo, sin Wi‑Fi y sin cuenta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune app sur l’appareil, pas de Wi‑Fi, pas de compte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna app sul dispositivo, niente Wi‑Fi, nessun account."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスへのアプリのインストールも、Wi‑Fiも、アカウントも不要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기에 앱을 설치하거나 Wi‑Fi, 계정이 필요하지 않습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen app op je apparaat, geen wifi, geen account."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem app no aparelho, sem Wi‑Fi, sem conta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без приложения на устройстве, без Wi‑Fi и без учетной записи."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无需在设备上安装 App，无需无线局域网，无需账户。"
+          }
+        }
+      }
+    },
+    "onboarding.feature.cable.title" : {
+      "comment" : "Feature on the welcome page",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur ein Kabel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Just a Cable"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo un cable"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un simple câble"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basta un cavo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ケーブル1本だけ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "케이블 하나면 충분"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen een kabel"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só um cabo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только кабель"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只需一根线缆"
+          }
+        }
+      }
+    },
+    "onboarding.feature.capture.detail" : {
+      "comment" : "Feature on the welcome page",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Rahmen wie beim echten Gerät, bereit zum Teilen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Framed like the real device, ready to share."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con el marco del dispositivo real, listas para compartir."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec le cadre de l’appareil réel, prêts à partager."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con la cornice del dispositivo reale, pronte da condividere."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "実機と同じフレーム付きで、すぐに共有できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실제 기기와 같은 테두리로, 바로 공유할 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Met het kader van het echte apparaat, klaar om te delen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com a moldura do aparelho real, prontas para compartilhar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В рамке настоящего устройства — сразу можно делиться."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "带有真实设备边框，随时可以分享。"
+          }
+        }
+      }
+    },
+    "onboarding.feature.capture.title" : {
+      "comment" : "Feature on the welcome page",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirmfotos und Aufnahmen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screenshots and Recordings"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capturas y grabaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Captures et enregistrements"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Istantanee e registrazioni"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スクリーンショットと収録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스크린샷 및 녹화"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schermafbeeldingen en opnames"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capturas de tela e gravações"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Снимки экрана и записи"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "截屏与录制"
+          }
+        }
+      }
+    },
+    "onboarding.feature.private.detail" : {
+      "comment" : "Feature on the welcome page",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles bleibt auf deinem Mac."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything stays on your Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo se queda en tu Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout reste sur votre Mac."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutto resta sul tuo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべてがMac内にとどまります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 것이 Mac에만 남습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles blijft op je Mac."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tudo fica no seu Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все остается на вашем Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一切都保留在你的 Mac 上。"
+          }
+        }
+      }
+    },
+    "onboarding.feature.private.title" : {
+      "comment" : "Feature on the welcome page",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privat von Grund auf"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private by Design"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privado por diseño"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentiel par conception"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privato per natura"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設計からプライバシーを重視"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "처음부터 개인정보 보호"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privé vanaf de basis"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privado desde a concepção"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Конфиденциальность по умолчанию"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从设计上保护隐私"
+          }
+        }
+      }
+    },
+    "onboarding.page" : {
+      "comment" : "Accessibility label of the welcome window's page dots",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritt %1$lld von %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step %1$lld of %2$lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paso %1$lld de %2$lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étape %1$lld sur %2$lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passaggio %1$lld di %2$lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ステップ %1$lld/%2$lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld단계 중 %1$lld단계"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stap %1$lld van %2$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etapa %1$lld de %2$lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаг %1$lld из %2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %1$lld 步，共 %2$lld 步"
+          }
+        }
+      }
+    },
+    "onboarding.searching" : {
+      "comment" : "Shown while waiting for a device to be plugged in",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche nach Geräten …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking for devices…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando dispositivos…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche d’appareils…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricerca dispositivi…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスを探しています…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기를 찾는 중…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoeken naar apparaten…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procurando dispositivos…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск устройств…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在查找设备…"
+          }
+        }
+      }
+    },
+    "onboarding.welcome.message" : {
+      "comment" : "First page of the welcome window",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieh und hör dein iPhone oder iPad auf deinem Mac – in einem Fenster, das genau wie das Gerät aussieht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See and hear your iPhone or iPad on your Mac, in a window shaped just like it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ve y escucha tu iPhone o iPad en tu Mac, en una ventana con su misma forma."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voyez et écoutez votre iPhone ou iPad sur votre Mac, dans une fenêtre qui en a la forme exacte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda e ascolta il tuo iPhone o iPad sul Mac, in una finestra che ha la sua stessa forma."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneやiPadの画面と音声を、デバイスそのままの形のウインドウでMacに表示します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone 또는 iPad의 화면과 소리를 기기와 똑같은 모양의 윈도우로 Mac에서 확인하십시오."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zie en hoor je iPhone of iPad op je Mac, in een venster met precies dezelfde vorm."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja e ouça seu iPhone ou iPad no Mac, em uma janela com o mesmo formato do aparelho."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Смотрите и слушайте iPhone или iPad на Mac — в окне той же формы, что и само устройство."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Mac 上查看和收听 iPhone 或 iPad，窗口形状与设备完全一致。"
+          }
+        }
+      }
+    },
+    "onboarding.welcome.title" : {
+      "comment" : "Welcome window title and first page title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Willkommen bei PeekGlass"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome to PeekGlass"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te damos la bienvenida a PeekGlass"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bienvenue dans PeekGlass"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benvenuto in PeekGlass"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlassへようこそ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass에 오신 것을 환영합니다"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welkom bij PeekGlass"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boas-vindas ao PeekGlass"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добро пожаловать в PeekGlass"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "欢迎使用 PeekGlass"
+          }
+        }
+      }
+    },
     "settings.appearance.cameraSide" : {
       "comment" : "Picker: which side the camera cutout is on in landscape",
       "extractionState" : "manual",
@@ -11090,145 +12458,73 @@
       }
     },
     "setup.access.message" : {
-      "comment" : "Explains why camera and microphone access is needed",
+      "comment" : "Explains why camera access is needed",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS stellt den Bildschirm und Ton deines Geräts wie eine Kamera und ein Mikrofon bereit. Die Kamera deines Mac bleibt aus."
+            "value" : "macOS stellt den Bildschirm deines Geräts wie eine Kamera bereit. Die Kamera deines Mac bleibt aus."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS delivers your device’s screen and sound like a camera and microphone. Your Mac’s own camera stays off."
+            "value" : "macOS delivers your device’s screen like a camera. Your Mac’s own camera stays off."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS transmite la pantalla y el sonido de tu dispositivo como si fueran una cámara y un micrófono. La cámara de tu Mac permanece apagada."
+            "value" : "macOS transmite la pantalla de tu dispositivo como si fuera una cámara. La cámara de tu Mac permanece apagada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS transmet l’écran et le son de votre appareil comme une caméra et un micro. La caméra de votre Mac reste éteinte."
+            "value" : "macOS transmet l’écran de votre appareil comme une caméra. La caméra de votre Mac reste éteinte."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS trasmette lo schermo e l’audio del dispositivo come una fotocamera e un microfono. La fotocamera del Mac resta spenta."
+            "value" : "macOS trasmette lo schermo del dispositivo come una fotocamera. La fotocamera del Mac resta spenta."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOSは、デバイスの画面とサウンドをカメラやマイクと同じように扱います。Macのカメラはオフのままです。"
+            "value" : "macOSは、デバイスの画面をカメラと同じように扱います。Macのカメラはオフのままです。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS는 기기의 화면과 사운드를 카메라 및 마이크처럼 전달합니다. Mac의 카메라는 켜지지 않습니다."
+            "value" : "macOS는 기기의 화면을 카메라처럼 전달합니다. Mac의 카메라는 켜지지 않습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS levert het scherm en geluid van je apparaat aan als een camera en microfoon. De camera van je Mac blijft uit."
+            "value" : "macOS levert het scherm van je apparaat aan als een camera. De camera van je Mac blijft uit."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O macOS transmite a tela e o som do seu dispositivo como uma câmera e um microfone. A câmera do seu Mac continua desligada."
+            "value" : "O macOS transmite a tela do seu dispositivo como uma câmera. A câmera do seu Mac continua desligada."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS передает экран и звук устройства так же, как изображение с камеры и звук с микрофона. Камера Mac остается выключенной."
+            "value" : "macOS передает экран устройства так же, как изображение с камеры. Камера Mac остается выключенной."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS 会像摄像头和麦克风一样传送设备的屏幕和声音。Mac 自带的摄像头会保持关闭。"
-          }
-        }
-      }
-    },
-    "setup.access.title" : {
-      "comment" : "Welcome screen title",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spiegle dein iPhone oder iPad"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mirror Your iPhone or iPad"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duplica tu iPhone o iPad"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recopiez votre iPhone ou iPad"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duplica il tuo iPhone o iPad"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iPhoneまたはiPadをミラーリング"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iPhone 또는 iPad 미러링"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spiegel je iPhone of iPad"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Espelhe seu iPhone ou iPad"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Видеоповтор iPhone или iPad"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "镜像你的 iPhone 或 iPad"
+            "value" : "macOS 会像摄像头一样传送设备的屏幕。Mac 自带的摄像头会保持关闭。"
           }
         }
       }
@@ -11312,67 +12608,67 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktiviere PeekGlass unter „Kamera“ und „Mikrofon“ in „Datenschutz & Sicherheit“."
+            "value" : "Aktiviere PeekGlass unter „Kamera“ in „Datenschutz & Sicherheit“."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn on PeekGlass under Camera and Microphone in Privacy & Security."
+            "value" : "Turn on PeekGlass under Camera in Privacy & Security."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activa PeekGlass en “Cámara” y “Micrófono”, dentro de “Privacidad y seguridad”."
+            "value" : "Activa PeekGlass en “Cámara”, dentro de “Privacidad y seguridad”."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activez PeekGlass sous Caméra et Microphone dans Confidentialité et sécurité."
+            "value" : "Activez PeekGlass sous Caméra dans Confidentialité et sécurité."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Attiva PeekGlass in “Fotocamera” e “Microfono”, nella sezione “Privacy e sicurezza”."
+            "value" : "Attiva PeekGlass in “Fotocamera”, nella sezione “Privacy e sicurezza”."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“プライバシーとセキュリティ”の“カメラ”と“マイク”でPeekGlassをオンにしてください。"
+            "value" : "“プライバシーとセキュリティ”の“カメラ”でPeekGlassをオンにしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‘개인정보 보호 및 보안’의 ‘카메라’ 및 ‘마이크’에서 PeekGlass를 켜십시오."
+            "value" : "‘개인정보 보호 및 보안’의 ‘카메라’에서 PeekGlass를 켜십시오."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zet PeekGlass aan bij ‘Camera’ en ‘Microfoon’ in ‘Privacy en beveiliging’."
+            "value" : "Zet PeekGlass aan bij ‘Camera’ in ‘Privacy en beveiliging’."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ative o PeekGlass em Câmera e Microfone, em Privacidade e Segurança."
+            "value" : "Ative o PeekGlass em Câmera, em Privacidade e Segurança."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Включите PeekGlass в разделах «Камера» и «Микрофон» в настройках «Конфиденциальность и безопасность»."
+            "value" : "Включите PeekGlass в разделе «Камера» в настройках «Конфиденциальность и безопасность»."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在“隐私与安全性”的“摄像头”和“麦克风”中打开 PeekGlass。"
+            "value" : "在“隐私与安全性”的“摄像头”中打开 PeekGlass。"
           }
         }
       }
@@ -11384,67 +12680,67 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS hat nicht nach dem Zugriff gefragt. Aktiviere PeekGlass unter „Kamera“ und „Mikrofon“ in „Datenschutz & Sicherheit“."
+            "value" : "macOS hat nicht nach dem Zugriff gefragt. Aktiviere PeekGlass unter „Kamera“ in „Datenschutz & Sicherheit“."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS didn’t ask for access. Turn on PeekGlass under Camera and Microphone in Privacy & Security."
+            "value" : "macOS didn’t ask for access. Turn on PeekGlass under Camera in Privacy & Security."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS no ha pedido acceso. Activa PeekGlass en “Cámara” y “Micrófono”, dentro de “Privacidad y seguridad”."
+            "value" : "macOS no ha pedido acceso. Activa PeekGlass en “Cámara”, dentro de “Privacidad y seguridad”."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS n’a pas demandé l’accès. Activez PeekGlass sous Caméra et Microphone dans Confidentialité et sécurité."
+            "value" : "macOS n’a pas demandé l’accès. Activez PeekGlass sous Caméra dans Confidentialité et sécurité."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS non ha chiesto l’accesso. Attiva PeekGlass in “Fotocamera” e “Microfono”, nella sezione “Privacy e sicurezza”."
+            "value" : "macOS non ha chiesto l’accesso. Attiva PeekGlass in “Fotocamera”, nella sezione “Privacy e sicurezza”."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOSからアクセスの確認がありませんでした。“プライバシーとセキュリティ”の“カメラ”と“マイク”でPeekGlassをオンにしてください。"
+            "value" : "macOSからアクセスの確認がありませんでした。“プライバシーとセキュリティ”の“カメラ”でPeekGlassをオンにしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS에서 접근을 요청하지 않았습니다. ‘개인정보 보호 및 보안’의 ‘카메라’ 및 ‘마이크’에서 PeekGlass를 켜십시오."
+            "value" : "macOS에서 접근을 요청하지 않았습니다. ‘개인정보 보호 및 보안’의 ‘카메라’에서 PeekGlass를 켜십시오."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS heeft niet om toegang gevraagd. Zet PeekGlass aan bij ‘Camera’ en ‘Microfoon’ in ‘Privacy en beveiliging’."
+            "value" : "macOS heeft niet om toegang gevraagd. Zet PeekGlass aan bij ‘Camera’ in ‘Privacy en beveiliging’."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O macOS não pediu acesso. Ative o PeekGlass em Câmera e Microfone, em Privacidade e Segurança."
+            "value" : "O macOS não pediu acesso. Ative o PeekGlass em Câmera, em Privacidade e Segurança."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS не запросила доступ. Включите PeekGlass в разделах «Камера» и «Микрофон» в настройках «Конфиденциальность и безопасность»."
+            "value" : "macOS не запросила доступ. Включите PeekGlass в разделе «Камера» в настройках «Конфиденциальность и безопасность»."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS 没有请求访问权限。请在“隐私与安全性”的“摄像头”和“麦克风”中打开 PeekGlass。"
+            "value" : "macOS 没有请求访问权限。请在“隐私与安全性”的“摄像头”中打开 PeekGlass。"
           }
         }
       }
@@ -11589,78 +12885,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "仍然没有反应？请换一根线缆试试，有些线缆只能充电。"
-          }
-        }
-      }
-    },
-    "setup.connect.message" : {
-      "comment" : "“Trust” is the button iOS shows when a computer connects",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schließe es per Kabel an, entsperre es und tippe auf „Vertrauen“."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plug it in with a cable, unlock it and tap Trust."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conéctalo con un cable, desbloquéalo y toca “Confiar”."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Branchez-le avec un câble, déverrouillez-le, puis touchez « Se fier »."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Collegalo con un cavo, sbloccalo e tocca “Autorizza”."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ケーブルで接続し、ロックを解除して“信頼”をタップします。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "케이블로 연결하고 잠금을 해제한 다음 ‘신뢰’를 탭하십시오."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sluit het aan met een kabel, ontgrendel het en tik op ‘Vertrouw’."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conecte-o com um cabo, desbloqueie-o e toque em “Confiar”."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Подключите его кабелем, разблокируйте и коснитесь «Доверять»."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用线缆连接，解锁设备，然后轻点“信任”。"
           }
         }
       }

@@ -141,11 +141,8 @@ enum L10n {
         }
     }
     enum Setup {
-        static var accessTitle: String {
-            String(localized: "setup.access.title", defaultValue: "Mirror Your iPhone or iPad", comment: "Welcome screen title")
-        }
         static var accessMessage: String {
-            String(localized: "setup.access.message", defaultValue: "macOS delivers your device’s screen and sound like a camera and microphone. Your Mac’s own camera stays off.", comment: "Explains why camera and microphone access is needed")
+            String(localized: "setup.access.message", defaultValue: "macOS delivers your device’s screen like a camera. Your Mac’s own camera stays off.", comment: "Explains why camera access is needed")
         }
         static var accessWaiting: String {
             String(localized: "setup.access.waiting", defaultValue: "Waiting for Your Answer…", comment: "Button label while macOS asks for access")
@@ -163,19 +160,75 @@ enum L10n {
             String(localized: "setup.allow.title", defaultValue: "Allow Access", comment: "Shown when access was denied")
         }
         static var allowDenied: String {
-            String(localized: "setup.allow.denied", defaultValue: "Turn on PeekGlass under Camera and Microphone in Privacy & Security.", comment: "“Privacy & Security” is the pane in System Settings")
+            String(localized: "setup.allow.denied", defaultValue: "Turn on PeekGlass under Camera in Privacy & Security.", comment: "“Privacy & Security” is the pane in System Settings")
         }
         static var allowNotAsked: String {
-            String(localized: "setup.allow.notAsked", defaultValue: "macOS didn’t ask for access. Turn on PeekGlass under Camera and Microphone in Privacy & Security.", comment: "Shown when macOS showed no access prompt")
+            String(localized: "setup.allow.notAsked", defaultValue: "macOS didn’t ask for access. Turn on PeekGlass under Camera in Privacy & Security.", comment: "Shown when macOS showed no access prompt")
         }
         static var connectTitle: String {
             String(localized: "setup.connect.title", defaultValue: "Connect Your iPhone or iPad", comment: "Shown when no device is connected")
         }
-        static var connectMessage: String {
-            String(localized: "setup.connect.message", defaultValue: "Plug it in with a cable, unlock it and tap Trust.", comment: "“Trust” is the button iOS shows when a computer connects")
-        }
         static var connectHint: String {
             String(localized: "setup.connect.hint", defaultValue: "Still nothing? Try another cable. Some only charge.", comment: "Hint below the connect instructions")
+        }
+    }
+    enum Onboarding {
+        static var connectMessage: String {
+            String(localized: "onboarding.connect.message", defaultValue: "It opens in its own window as soon as it’s connected.", comment: "Connect page of the welcome window, under “Connect Your iPhone or iPad”")
+        }
+        static var plugTitle: String {
+            String(localized: "onboarding.connect.plug.title", defaultValue: "Plug It In", comment: "First step on the connect page")
+        }
+        static var plugDetail: String {
+            String(localized: "onboarding.connect.plug.detail", defaultValue: "Connect it to your Mac with a USB or Lightning cable.", comment: "First step on the connect page")
+        }
+        static var unlockTitle: String {
+            String(localized: "onboarding.connect.unlock.title", defaultValue: "Unlock It", comment: "Second step on the connect page")
+        }
+        static var unlockDetail: String {
+            String(localized: "onboarding.connect.unlock.detail", defaultValue: "Wake your device and enter its passcode.", comment: "Second step on the connect page")
+        }
+        static var trustTitle: String {
+            String(localized: "onboarding.connect.trust.title", defaultValue: "Tap Trust", comment: "Third step on the connect page. “Trust” is the button iOS shows when a computer connects")
+        }
+        static var trustDetail: String {
+            String(localized: "onboarding.connect.trust.detail", defaultValue: "If asked, trust this Mac on your device.", comment: "Third step on the connect page")
+        }
+        static var welcomeTitle: String {
+            String(localized: "onboarding.welcome.title", defaultValue: "Welcome to PeekGlass", comment: "Welcome window title and first page title")
+        }
+        static var welcomeMessage: String {
+            String(localized: "onboarding.welcome.message", defaultValue: "See and hear your iPhone or iPad on your Mac, in a window shaped just like it.", comment: "First page of the welcome window")
+        }
+        static var cableTitle: String {
+            String(localized: "onboarding.feature.cable.title", defaultValue: "Just a Cable", comment: "Feature on the welcome page")
+        }
+        static var cableDetail: String {
+            String(localized: "onboarding.feature.cable.detail", defaultValue: "No app on your device, no Wi‑Fi, no account.", comment: "Feature on the welcome page")
+        }
+        static var captureTitle: String {
+            String(localized: "onboarding.feature.capture.title", defaultValue: "Screenshots and Recordings", comment: "Feature on the welcome page")
+        }
+        static var captureDetail: String {
+            String(localized: "onboarding.feature.capture.detail", defaultValue: "Framed like the real device, ready to share.", comment: "Feature on the welcome page")
+        }
+        static var privateTitle: String {
+            String(localized: "onboarding.feature.private.title", defaultValue: "Private by Design", comment: "Feature on the welcome page")
+        }
+        static var privateDetail: String {
+            String(localized: "onboarding.feature.private.detail", defaultValue: "Everything stays on your Mac.", comment: "Feature on the welcome page")
+        }
+        static var accessPrivacy: String {
+            String(localized: "onboarding.access.privacy", defaultValue: "Nothing is sent anywhere. PeekGlass doesn’t use the internet.", comment: "Reassurance under the access explanation")
+        }
+        static var accessReturns: String {
+            String(localized: "onboarding.access.returns", defaultValue: "PeekGlass continues on its own once access is on.", comment: "Shown when access must be turned on in System Settings")
+        }
+        static var searching: String {
+            String(localized: "onboarding.searching", defaultValue: "Looking for devices…", comment: "Shown while waiting for a device to be plugged in")
+        }
+        static func page(_ page: Int, of count: Int) -> String {
+            String(localized: "onboarding.page", defaultValue: "Step \(page) of \(count)", comment: "Accessibility label of the welcome window's page dots")
         }
     }
     enum Common {

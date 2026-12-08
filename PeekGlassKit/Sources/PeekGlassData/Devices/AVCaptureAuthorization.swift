@@ -1,7 +1,8 @@
 import AVFoundation
 import PeekGlassDomain
 
-/// macOS delivers device screens and sound as camera and microphone, so both are needed.
+/// macOS delivers device screens and sound as camera and microphone: the camera is needed to
+/// mirror, the microphone only to hear the device.
 public struct AVCaptureAuthorization: CaptureAuthorizing {
     public init() {}
 
@@ -10,8 +11,12 @@ public struct AVCaptureAuthorization: CaptureAuthorizing {
 
     public func requestAccess() async -> CaptureAccess {
         if access == .undecided { _ = await AVCaptureDevice.requestAccess(for: .video) }
-        if soundAccess == .undecided { _ = await AVCaptureDevice.requestAccess(for: .audio) }
         return access
+    }
+
+    public func requestSoundAccess() async -> CaptureAccess {
+        if soundAccess == .undecided { _ = await AVCaptureDevice.requestAccess(for: .audio) }
+        return soundAccess
     }
 
     private static func access(for media: AVMediaType) -> CaptureAccess {

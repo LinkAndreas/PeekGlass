@@ -94,6 +94,11 @@ public final class MirrorViewModel: RecordingStoppable {
         state = .idle
     }
 
+    /// Starts the device again so its sound comes through, after microphone access was given.
+    func reloadForSound() {
+        services.capture.restartInput()
+    }
+
     func setAudioPlayback(_ enabled: Bool) {
         services.capture.setAudioPlayback(enabled)
     }
