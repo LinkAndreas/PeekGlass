@@ -72,7 +72,7 @@
           "@executable_path\/..\/Frameworks"
         ],
         "LOCALIZATION_PREFERS_STRING_CATALOGS" : "YES",
-        "MARKETING_VERSION" : "1.1.1",
+        "MARKETING_VERSION" : "1.2.0",
         "PRODUCT_BUNDLE_IDENTIFIER" : "$(BUNDLE_ID_PREFIX).peekglass",
         "PRODUCT_NAME" : "$(TARGET_NAME)",
         "SWIFT_EMIT_LOC_STRINGS" : "YES",
@@ -102,7 +102,7 @@
           "@executable_path\/..\/Frameworks"
         ],
         "LOCALIZATION_PREFERS_STRING_CATALOGS" : "YES",
-        "MARKETING_VERSION" : "1.1.1",
+        "MARKETING_VERSION" : "1.2.0",
         "PRODUCT_BUNDLE_IDENTIFIER" : "$(BUNDLE_ID_PREFIX).peekglass",
         "PRODUCT_NAME" : "$(TARGET_NAME)",
         "SWIFT_EMIT_LOC_STRINGS" : "YES",
