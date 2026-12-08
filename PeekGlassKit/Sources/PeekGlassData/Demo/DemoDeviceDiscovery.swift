@@ -45,4 +45,6 @@ public final class DemoCaptureAuthorization: CaptureAuthorizing {
         onGranted?()
         return access
     }
+
+    public func requestSoundAccess() async -> CaptureAccess { soundAccess }
 }

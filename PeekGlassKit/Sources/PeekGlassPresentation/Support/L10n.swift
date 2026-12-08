@@ -142,7 +142,7 @@ enum L10n {
     }
     enum Setup {
         static var accessMessage: String {
-            String(localized: "setup.access.message", defaultValue: "macOS delivers your device’s screen and sound like a camera and microphone. Your Mac’s own camera stays off.", comment: "Explains why camera and microphone access is needed")
+            String(localized: "setup.access.message", defaultValue: "macOS delivers your device’s screen like a camera. Your Mac’s own camera stays off.", comment: "Explains why camera access is needed")
         }
         static var accessWaiting: String {
             String(localized: "setup.access.waiting", defaultValue: "Waiting for Your Answer…", comment: "Button label while macOS asks for access")
@@ -160,10 +160,10 @@ enum L10n {
             String(localized: "setup.allow.title", defaultValue: "Allow Access", comment: "Shown when access was denied")
         }
         static var allowDenied: String {
-            String(localized: "setup.allow.denied", defaultValue: "Turn on PeekGlass under Camera and Microphone in Privacy & Security.", comment: "“Privacy & Security” is the pane in System Settings")
+            String(localized: "setup.allow.denied", defaultValue: "Turn on PeekGlass under Camera in Privacy & Security.", comment: "“Privacy & Security” is the pane in System Settings")
         }
         static var allowNotAsked: String {
-            String(localized: "setup.allow.notAsked", defaultValue: "macOS didn’t ask for access. Turn on PeekGlass under Camera and Microphone in Privacy & Security.", comment: "Shown when macOS showed no access prompt")
+            String(localized: "setup.allow.notAsked", defaultValue: "macOS didn’t ask for access. Turn on PeekGlass under Camera in Privacy & Security.", comment: "Shown when macOS showed no access prompt")
         }
         static var connectTitle: String {
             String(localized: "setup.connect.title", defaultValue: "Connect Your iPhone or iPad", comment: "Shown when no device is connected")

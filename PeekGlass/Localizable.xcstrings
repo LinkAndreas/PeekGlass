@@ -12458,73 +12458,73 @@
       }
     },
     "setup.access.message" : {
-      "comment" : "Explains why camera and microphone access is needed",
+      "comment" : "Explains why camera access is needed",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS stellt den Bildschirm und Ton deines Geräts wie eine Kamera und ein Mikrofon bereit. Die Kamera deines Mac bleibt aus."
+            "value" : "macOS stellt den Bildschirm deines Geräts wie eine Kamera bereit. Die Kamera deines Mac bleibt aus."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS delivers your device’s screen and sound like a camera and microphone. Your Mac’s own camera stays off."
+            "value" : "macOS delivers your device’s screen like a camera. Your Mac’s own camera stays off."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS transmite la pantalla y el sonido de tu dispositivo como si fueran una cámara y un micrófono. La cámara de tu Mac permanece apagada."
+            "value" : "macOS transmite la pantalla de tu dispositivo como si fuera una cámara. La cámara de tu Mac permanece apagada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS transmet l’écran et le son de votre appareil comme une caméra et un micro. La caméra de votre Mac reste éteinte."
+            "value" : "macOS transmet l’écran de votre appareil comme une caméra. La caméra de votre Mac reste éteinte."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS trasmette lo schermo e l’audio del dispositivo come una fotocamera e un microfono. La fotocamera del Mac resta spenta."
+            "value" : "macOS trasmette lo schermo del dispositivo come una fotocamera. La fotocamera del Mac resta spenta."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOSは、デバイスの画面とサウンドをカメラやマイクと同じように扱います。Macのカメラはオフのままです。"
+            "value" : "macOSは、デバイスの画面をカメラと同じように扱います。Macのカメラはオフのままです。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS는 기기의 화면과 사운드를 카메라 및 마이크처럼 전달합니다. Mac의 카메라는 켜지지 않습니다."
+            "value" : "macOS는 기기의 화면을 카메라처럼 전달합니다. Mac의 카메라는 켜지지 않습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS levert het scherm en geluid van je apparaat aan als een camera en microfoon. De camera van je Mac blijft uit."
+            "value" : "macOS levert het scherm van je apparaat aan als een camera. De camera van je Mac blijft uit."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O macOS transmite a tela e o som do seu dispositivo como uma câmera e um microfone. A câmera do seu Mac continua desligada."
+            "value" : "O macOS transmite a tela do seu dispositivo como uma câmera. A câmera do seu Mac continua desligada."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS передает экран и звук устройства так же, как изображение с камеры и звук с микрофона. Камера Mac остается выключенной."
+            "value" : "macOS передает экран устройства так же, как изображение с камеры. Камера Mac остается выключенной."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS 会像摄像头和麦克风一样传送设备的屏幕和声音。Mac 自带的摄像头会保持关闭。"
+            "value" : "macOS 会像摄像头一样传送设备的屏幕。Mac 自带的摄像头会保持关闭。"
           }
         }
       }
@@ -12608,67 +12608,67 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktiviere PeekGlass unter „Kamera“ und „Mikrofon“ in „Datenschutz & Sicherheit“."
+            "value" : "Aktiviere PeekGlass unter „Kamera“ in „Datenschutz & Sicherheit“."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn on PeekGlass under Camera and Microphone in Privacy & Security."
+            "value" : "Turn on PeekGlass under Camera in Privacy & Security."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activa PeekGlass en “Cámara” y “Micrófono”, dentro de “Privacidad y seguridad”."
+            "value" : "Activa PeekGlass en “Cámara”, dentro de “Privacidad y seguridad”."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activez PeekGlass sous Caméra et Microphone dans Confidentialité et sécurité."
+            "value" : "Activez PeekGlass sous Caméra dans Confidentialité et sécurité."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Attiva PeekGlass in “Fotocamera” e “Microfono”, nella sezione “Privacy e sicurezza”."
+            "value" : "Attiva PeekGlass in “Fotocamera”, nella sezione “Privacy e sicurezza”."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“プライバシーとセキュリティ”の“カメラ”と“マイク”でPeekGlassをオンにしてください。"
+            "value" : "“プライバシーとセキュリティ”の“カメラ”でPeekGlassをオンにしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‘개인정보 보호 및 보안’의 ‘카메라’ 및 ‘마이크’에서 PeekGlass를 켜십시오."
+            "value" : "‘개인정보 보호 및 보안’의 ‘카메라’에서 PeekGlass를 켜십시오."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zet PeekGlass aan bij ‘Camera’ en ‘Microfoon’ in ‘Privacy en beveiliging’."
+            "value" : "Zet PeekGlass aan bij ‘Camera’ in ‘Privacy en beveiliging’."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ative o PeekGlass em Câmera e Microfone, em Privacidade e Segurança."
+            "value" : "Ative o PeekGlass em Câmera, em Privacidade e Segurança."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Включите PeekGlass в разделах «Камера» и «Микрофон» в настройках «Конфиденциальность и безопасность»."
+            "value" : "Включите PeekGlass в разделе «Камера» в настройках «Конфиденциальность и безопасность»."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在“隐私与安全性”的“摄像头”和“麦克风”中打开 PeekGlass。"
+            "value" : "在“隐私与安全性”的“摄像头”中打开 PeekGlass。"
           }
         }
       }
@@ -12680,67 +12680,67 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS hat nicht nach dem Zugriff gefragt. Aktiviere PeekGlass unter „Kamera“ und „Mikrofon“ in „Datenschutz & Sicherheit“."
+            "value" : "macOS hat nicht nach dem Zugriff gefragt. Aktiviere PeekGlass unter „Kamera“ in „Datenschutz & Sicherheit“."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS didn’t ask for access. Turn on PeekGlass under Camera and Microphone in Privacy & Security."
+            "value" : "macOS didn’t ask for access. Turn on PeekGlass under Camera in Privacy & Security."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS no ha pedido acceso. Activa PeekGlass en “Cámara” y “Micrófono”, dentro de “Privacidad y seguridad”."
+            "value" : "macOS no ha pedido acceso. Activa PeekGlass en “Cámara”, dentro de “Privacidad y seguridad”."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS n’a pas demandé l’accès. Activez PeekGlass sous Caméra et Microphone dans Confidentialité et sécurité."
+            "value" : "macOS n’a pas demandé l’accès. Activez PeekGlass sous Caméra dans Confidentialité et sécurité."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS non ha chiesto l’accesso. Attiva PeekGlass in “Fotocamera” e “Microfono”, nella sezione “Privacy e sicurezza”."
+            "value" : "macOS non ha chiesto l’accesso. Attiva PeekGlass in “Fotocamera”, nella sezione “Privacy e sicurezza”."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOSからアクセスの確認がありませんでした。“プライバシーとセキュリティ”の“カメラ”と“マイク”でPeekGlassをオンにしてください。"
+            "value" : "macOSからアクセスの確認がありませんでした。“プライバシーとセキュリティ”の“カメラ”でPeekGlassをオンにしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS에서 접근을 요청하지 않았습니다. ‘개인정보 보호 및 보안’의 ‘카메라’ 및 ‘마이크’에서 PeekGlass를 켜십시오."
+            "value" : "macOS에서 접근을 요청하지 않았습니다. ‘개인정보 보호 및 보안’의 ‘카메라’에서 PeekGlass를 켜십시오."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS heeft niet om toegang gevraagd. Zet PeekGlass aan bij ‘Camera’ en ‘Microfoon’ in ‘Privacy en beveiliging’."
+            "value" : "macOS heeft niet om toegang gevraagd. Zet PeekGlass aan bij ‘Camera’ in ‘Privacy en beveiliging’."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O macOS não pediu acesso. Ative o PeekGlass em Câmera e Microfone, em Privacidade e Segurança."
+            "value" : "O macOS não pediu acesso. Ative o PeekGlass em Câmera, em Privacidade e Segurança."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS не запросила доступ. Включите PeekGlass в разделах «Камера» и «Микрофон» в настройках «Конфиденциальность и безопасность»."
+            "value" : "macOS не запросила доступ. Включите PeekGlass в разделе «Камера» в настройках «Конфиденциальность и безопасность»."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS 没有请求访问权限。请在“隐私与安全性”的“摄像头”和“麦克风”中打开 PeekGlass。"
+            "value" : "macOS 没有请求访问权限。请在“隐私与安全性”的“摄像头”中打开 PeekGlass。"
           }
         }
       }
