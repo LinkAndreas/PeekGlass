@@ -4,6 +4,8 @@ import PeekGlassDomain
 /// The bottom of the welcome window: where you are, and the one thing to do next.
 struct OnboardingFooter: View {
     let step: OnboardingStep
+    /// Shows the page dots. Without them, the footer's content is centered.
+    let showsProgress: Bool
     let next: () -> Void
 
     @Environment(DevicesViewModel.self) private var manager
@@ -11,7 +13,9 @@ struct OnboardingFooter: View {
 
     var body: some View {
         HStack {
-            PageDots(count: OnboardingStep.allCases.count, current: step.rawValue)
+            if showsProgress {
+                PageDots(count: OnboardingStep.allCases.count, current: step.rawValue)
+            }
             Spacer()
             switch step {
             case .welcome:
@@ -33,6 +37,9 @@ struct OnboardingFooter: View {
                 }
             case .connect:
                 SearchingIndicator()
+            }
+            if !showsProgress {
+                Spacer()
             }
         }
         .frame(height: 44)
