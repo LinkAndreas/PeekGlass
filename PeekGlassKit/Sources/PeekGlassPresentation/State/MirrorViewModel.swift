@@ -16,11 +16,13 @@ public final class MirrorViewModel: RecordingStoppable {
         let feedback: CaptureFeedback
         let revealer: FileRevealing
         let destinations: CaptureDestinations
+        let desktop: DesktopAccess
         let naming: CaptureFileNaming
 
         public init(capture: DeviceCapturing, preview: CapturePreviewSource, screenshots: Screenshotting,
                     recorder: ScreenRecording, recordings: RecordingRegistry, feedback: CaptureFeedback,
-                    revealer: FileRevealing, destinations: CaptureDestinations, naming: CaptureFileNaming) {
+                    revealer: FileRevealing, destinations: CaptureDestinations, desktop: DesktopAccess,
+                    naming: CaptureFileNaming) {
             self.capture = capture
             self.preview = preview
             self.screenshots = screenshots
@@ -29,6 +31,7 @@ public final class MirrorViewModel: RecordingStoppable {
             self.feedback = feedback
             self.revealer = revealer
             self.destinations = destinations
+            self.desktop = desktop
             self.naming = naming
         }
     }
@@ -130,11 +133,21 @@ public final class MirrorViewModel: RecordingStoppable {
 
     // MARK: Screenshots
 
-    /// Full-resolution PNG to the chosen folder (Pictures unless changed in Settings).
+    /// Full-resolution PNG to the chosen folder (the Desktop unless changed in Settings).
     func saveScreenshot(prefs: Preferences) {
-        let folder = services.destinations.usableFolder(prefs.screenshotFolder,
-                                                        standard: services.destinations.screenshots)
+        let folder = saveFolder(chosen: prefs.screenshotFolder, fallback: services.destinations.screenshots)
         capture(prefs: prefs, saveTo: newCaptureURL(in: folder, fileExtension: "png"))
+    }
+
+    /// The folder chosen in Settings while it exists, else the Desktop, else `fallback` (Pictures
+    /// or Movies) if the user didn't allow the Desktop. The first capture that would go to the
+    /// Desktop asks for it.
+    private func saveFolder(chosen: URL?, fallback: URL) -> URL {
+        let destinations = services.destinations
+        if destinations.usableFolder(chosen, standard: fallback) == fallback {
+            DesktopAccessPrompt.askIfNeeded(services.desktop)
+        }
+        return destinations.usableFolder(chosen, standard: services.desktop.grantedFolder ?? fallback)
     }
 
     func copyScreenshot(prefs: Preferences) {
@@ -187,8 +200,7 @@ public final class MirrorViewModel: RecordingStoppable {
 
     private func startRecording(prefs: Preferences) {
         guard canCapture else { return }
-        let folder = services.destinations.usableFolder(prefs.recordingFolder,
-                                                        standard: services.destinations.recordings)
+        let folder = saveFolder(chosen: prefs.recordingFolder, fallback: services.destinations.recordings)
         let url = newCaptureURL(in: folder, fileExtension: "mov")
         do {
             try services.recorder.start(to: url, pictureSize: videoSize, preferences: prefs.forCapture)

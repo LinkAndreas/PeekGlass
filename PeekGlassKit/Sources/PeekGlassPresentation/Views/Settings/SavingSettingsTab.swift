@@ -7,15 +7,17 @@ struct SavingSettingsTab: View {
     let settings: AppSettings
     /// Plays the shutter sound on request, so it can be heard before it is turned on.
     let shutter: CaptureFeedback?
+    /// The Desktop, once allowed, is where captures go unless another folder is chosen.
+    let desktop: DesktopAccess?
 
     var body: some View {
         @Bindable var settings = settings
         Form {
             Section(L10n.Settings.screenshotsFolder) {
-                FolderSetting(folder: $settings.prefs.screenshotFolder, standardURL: HomeFolders.pictures)
+                FolderSetting(folder: $settings.prefs.screenshotFolder, standardURL: desktop?.grantedFolder ?? HomeFolders.pictures)
             }
             Section(L10n.Settings.recordingsFolder) {
-                FolderSetting(folder: $settings.prefs.recordingFolder, standardURL: HomeFolders.movies)
+                FolderSetting(folder: $settings.prefs.recordingFolder, standardURL: desktop?.grantedFolder ?? HomeFolders.movies)
             }
             Section(L10n.Settings.afterScreenshot) {
                 Toggle(isOn: $settings.prefs.copyScreenshotWhenSaving) {

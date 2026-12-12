@@ -2,8 +2,8 @@ import Foundation
 import PeekGlassDomain
 import PeekGlassShared
 
-/// Screenshots go to Pictures and recordings to Movies: the App Sandbox can open those
-/// without asking, unlike the Desktop, which the user can still choose in Settings.
+/// Where screenshots (Pictures) and recordings (Movies) go when the user hasn't allowed the
+/// Desktop (see `DesktopAccess`): the App Sandbox opens those without asking.
 public struct StandardCaptureDestinations: CaptureDestinations {
     public init() {}
 
