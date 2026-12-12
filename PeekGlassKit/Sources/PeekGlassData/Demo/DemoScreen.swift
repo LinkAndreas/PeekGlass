@@ -67,10 +67,12 @@ public struct DemoScreen: @unchecked Sendable {
             context.setStrokeColor(CGColor(gray: 1, alpha: 0.35))
             context.setLineWidth(unit * 0.25)
             context.strokePath()
-            // Placeholder lines of text.
+            // Placeholder lines of text, centered as a pair in the card whatever its height.
             context.setFillColor(CGColor(gray: 1, alpha: 0.55))
-            let line1 = CGRect(x: rect.minX + unit * 6, y: rect.maxY - unit * 11, width: rect.width * 0.45, height: unit * 3.2)
-            let line2 = CGRect(x: rect.minX + unit * 6, y: line1.minY - unit * 6, width: rect.width * 0.7, height: unit * 2.6)
+            let lineHeights = (unit * 3.2, unit * 2.6), gap = unit * 3.4
+            let top = rect.midY + (lineHeights.0 + gap + lineHeights.1) / 2
+            let line1 = CGRect(x: rect.minX + unit * 6, y: top - lineHeights.0, width: rect.width * 0.45, height: lineHeights.0)
+            let line2 = CGRect(x: rect.minX + unit * 6, y: line1.minY - gap - lineHeights.1, width: rect.width * 0.7, height: lineHeights.1)
             for line in [line1, line2] {
                 context.addPath(CGPath(roundedRect: line, cornerWidth: line.height / 2, cornerHeight: line.height / 2, transform: nil))
                 context.fillPath()
