@@ -2,8 +2,9 @@ import Foundation
 
 /// The user's own folders. Inside the App Sandbox, `FileManager` points them into the app's
 /// container; these are the real ones in the home folder, which the user recognises in Finder
-/// and which the Pictures and Movies entitlements open up.
+/// and which the Pictures and Movies entitlements (and the user, for the Desktop) open up.
 public enum HomeFolders {
+    public static var desktop: URL { url(.desktopDirectory) }
     public static var pictures: URL { url(.picturesDirectory) }
     public static var movies: URL { url(.moviesDirectory) }
 
