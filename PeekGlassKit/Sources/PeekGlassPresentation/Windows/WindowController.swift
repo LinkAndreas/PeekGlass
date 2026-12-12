@@ -243,7 +243,13 @@ final class WindowController {
     func toggleFullScreen() {
         guard let window else { return }
         // Full screen needs a titled window; the title is removed again on exit.
-        if !isFullScreen { window.styleMask.insert(.titled) }
+        if !isFullScreen {
+            window.styleMask.insert(.titled)
+            // Changing the style mask can make SwiftUI mark the window as unable to go full
+            // screen, and AppKit then refuses; say again that it can.
+            window.collectionBehavior.remove(.fullScreenNone)
+            window.collectionBehavior.insert(.fullScreenPrimary)
+        }
         window.toggleFullScreen(nil)
         // AppKit tells only the window's delegate (SwiftUI's) when full screen is refused, so
         // check once the transition would have finished, and put the window back if it failed.
