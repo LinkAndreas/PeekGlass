@@ -12,6 +12,8 @@ final class AppComposition {
     let recordings: RecordingRegistry
     /// The screenshot sound, shared by the mirror windows and Settings, which plays it on request.
     let shutter: CaptureFeedback = SystemSoundFeedback()
+    /// Whether captures may go to the Desktop, shared by the mirror windows and Settings.
+    let desktop: DesktopAccess
     /// Set in demo mode: a pretend device instead of real ones, for screenshots and recordings.
     private let demo: DemoScreen?
     var isDemo: Bool { demo != nil }
@@ -37,6 +39,7 @@ final class AppComposition {
             devices = DevicesViewModel(discovery: AVDeviceDiscovery(), authorization: AVCaptureAuthorization())
         }
         recordings = RecordingRegistry()
+        desktop = demo == nil ? BookmarkedDesktopAccess() : DemoDesktopAccess()
     }
 
     /// Each mirror window gets its own view model, with its own capture pipeline.
@@ -70,6 +73,7 @@ final class AppComposition {
             feedback: shutter,
             revealer: FinderRevealer(),
             destinations: StandardCaptureDestinations(),
+            desktop: desktop,
             naming: CaptureFileNaming()
         ))
     }

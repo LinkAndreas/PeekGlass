@@ -4249,6 +4249,150 @@
         }
       }
     },
+    "desktop.allow" : {
+      "comment" : "Button in the open panel that allows saving to the Desktop",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlauben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "허용"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sta toe"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许"
+          }
+        }
+      }
+    },
+    "desktop.message" : {
+      "comment" : "Open panel shown before the first capture, pointed at the Desktop",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass sichert Bildschirmfotos und Aufnahmen auf deinem Schreibtisch. Klicke auf „Erlauben“, um das zuzulassen – das ist nur einmal nötig."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass saves screenshots and recordings to your Desktop. Click Allow to let it — you only need to do this once."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass guarda las capturas de pantalla y las grabaciones en tu escritorio. Haz clic en Permitir para autorizarlo; solo tendrás que hacerlo una vez."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass enregistre les captures d’écran et les enregistrements sur votre bureau. Cliquez sur Autoriser pour le permettre – vous n’aurez à le faire qu’une fois."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass salva istantanee e registrazioni sulla scrivania. Fai clic su Consenti per autorizzarlo: basta farlo una volta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlassはスクリーンショットと収録をデスクトップに保存します。「許可」をクリックしてください。これは一度だけ必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass는 스크린샷과 녹화를 데스크탑에 저장합니다. 허용을 클릭하십시오. 한 번만 하면 됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass bewaart schermafbeeldingen en opnamen op je bureaublad. Klik op ‘Sta toe’ om dat toe te staan – dat hoeft maar één keer."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O PeekGlass salva capturas de tela e gravações na sua Mesa. Clique em Permitir para autorizar — só é preciso fazer isso uma vez."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass сохраняет снимки экрана и записи на рабочий стол. Нажмите «Разрешить» — это нужно сделать только один раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeekGlass 会将截屏和录制内容存储到你的桌面。点按“允许”即可，只需操作一次。"
+          }
+        }
+      }
+    },
     "error.capture.deviceUnavailable" : {
       "comment" : "Shown when the device disappeared while mirroring started",
       "extractionState" : "manual",

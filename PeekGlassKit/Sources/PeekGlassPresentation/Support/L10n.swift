@@ -429,6 +429,14 @@ enum L10n {
             String(localized: "background.dropPicture", defaultValue: "Drop a picture here, or choose one.", comment: "Shown in the picture well before a picture is chosen")
         }
     }
+    enum Desktop {
+        static var message: String {
+            String(localized: "desktop.message", defaultValue: "PeekGlass saves screenshots and recordings to your Desktop. Click Allow to let it — you only need to do this once.", comment: "Open panel shown before the first capture, pointed at the Desktop")
+        }
+        static var allow: String {
+            String(localized: "desktop.allow", defaultValue: "Allow", comment: "Button in the open panel that allows saving to the Desktop")
+        }
+    }
     enum Folder {
         static func resetTo(_ folder: String) -> String {
             String(localized: "folder.resetTo", defaultValue: "Reset to \(folder)", comment: "Resets the save folder. {folder} is e.g. “Pictures”")
