@@ -24,9 +24,13 @@ final class AppComposition {
         if let demo {
             // `-PeekGlassDemoOnboarding YES` starts without access or a device: the welcome
             // window asks, and the device plugs itself in a moment after access is granted.
+            // `-PeekGlassDemoUnplugged YES` starts with access but no device, as someone who has
+            // set PeekGlass up does; the device plugs itself in after a while.
             let onboarding = arguments.bool(forKey: "PeekGlassDemoOnboarding")
-            let discovery = DemoDeviceDiscovery(screen: demo, connected: !onboarding)
+            let unplugged = arguments.bool(forKey: "PeekGlassDemoUnplugged")
+            let discovery = DemoDeviceDiscovery(screen: demo, connected: !onboarding && !unplugged)
             let authorization = DemoCaptureAuthorization(granted: !onboarding)
+            if unplugged { discovery.plugIn(after: .seconds(8)) }
             authorization.onGranted = { discovery.plugIn(after: .seconds(4)) }
             devices = DevicesViewModel(discovery: discovery, authorization: authorization)
         } else {
@@ -81,7 +85,8 @@ final class AppComposition {
     /// For screenshots of the app itself, `-PeekGlassDemoAppearance light|dark` fixes the
     /// appearance and `-PeekGlassDemoSettings YES` opens Settings, on the tab given with
     /// `-settings.tab general|appearance|captures|saving` (see AppDelegate), and
-    /// `-PeekGlassDemoOnboarding YES` walks through the welcome window.
+    /// `-PeekGlassDemoOnboarding YES` walks through the welcome window, and
+    /// `-PeekGlassDemoUnplugged YES` opens it as a returning user, waiting for a device.
     private static func demoScreen(from arguments: UserDefaults) -> DemoScreen? {
         guard let model = arguments.string(forKey: "PeekGlassDemo") else { return nil }
         let screenshot = arguments.string(forKey: "PeekGlassDemoScreen").map {

@@ -10,6 +10,9 @@ struct OnboardingView: View {
     @AppStorage("onboarding.welcomed") private var welcomed = false
     @State private var step = OnboardingStep.welcome
     @State private var hasAppeared = false
+    /// The page dots show the way through the pages; someone who opens the app ready to connect
+    /// skips them, so they see no dots.
+    @State private var showsProgress = true
 
     static let size = CGSize(width: 560, height: 620)
 
@@ -32,7 +35,7 @@ struct OnboardingView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .clipped()
 
-            OnboardingFooter(step: step, next: leaveWelcome)
+            OnboardingFooter(step: step, showsProgress: showsProgress, next: leaveWelcome)
                 .padding(.horizontal, 28)
                 .padding(.vertical, 22)
         }
@@ -61,6 +64,12 @@ struct OnboardingView: View {
             next = .welcome
         } else {
             next = .access
+        }
+        if !hasAppeared {
+            showsProgress = next != .connect
+        } else if next != .connect {
+            // Access was lost: the way back to connecting leads through the pages again.
+            showsProgress = true
         }
         guard next != step else {
             hasAppeared = true
