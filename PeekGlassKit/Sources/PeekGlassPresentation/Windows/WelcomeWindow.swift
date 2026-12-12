@@ -23,7 +23,7 @@ public struct WelcomeWindow: View {
     public var body: some View {
         OnboardingView()
             .ignoresSafeArea()
-            .background(WindowAccessor(onWindow: configure))
+            .background(WindowAccessor(beforeShow: holdBack, onWindow: configure))
             .modifier(AutoOpenMirrors(adopt: handOff))
             .onAppear { manager.setWaiting(token, true) }
             .onDisappear { manager.setWaiting(token, false) }
@@ -42,9 +42,13 @@ public struct WelcomeWindow: View {
         // The window keeps the size it opens at: the pages are laid out for it.
         window.styleMask.remove(.resizable)
         window.standardWindowButton(.zoomButton)?.isEnabled = false
-        // Someone who has set PeekGlass up usually starts it with a device plugged in, and
-        // macOS takes a moment to report it: wait for it before showing this window, so it
-        // doesn't flash up only to close again.
+    }
+
+    /// Someone who has set PeekGlass up usually starts it with a device plugged in, and macOS
+    /// takes a moment to report it: the window stays transparent until then, so it doesn't flash
+    /// up only to close again. This runs before the window is first on screen; made transparent
+    /// any later, it would show for a moment first.
+    private func holdBack(_ window: NSWindow) {
         guard manager.isAuthorized else { return }
         window.alphaValue = 0
         Task { @MainActor in
