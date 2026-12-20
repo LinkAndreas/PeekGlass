@@ -155,7 +155,8 @@ open build/PeekGlass.app --args -PeekGlassDemo "iPhone 17 Pro"
 
 | Argument | Effect |
 |---|---|
-| `-PeekGlassDemo <model>` | Turns demo mode on. `<model>` is a name from `DeviceCatalog`, e.g. `"iPad Pro 13″ (M4, M5)"` or `"iPhone Duo"`; `YES` picks iPhone 17 Pro. The screen is a generated lock screen at that model's exact resolution. |
+| `-PeekGlassDemo <model>` | Turns demo mode on. `<model>` is a name from `DeviceCatalog`, e.g. `"iPad Pro 13″ (M4, M5)"` or `"iPhone Duo"`; `YES` picks iPhone 17 Pro. The screen is generated at that model’s exact resolution; see `-PeekGlassDemoScene`. |
+| `-PeekGlassDemoScene lock\|home\|video` | Picks the generated screen: the lock screen (the default), the Home Screen, or a video playing in landscape, which shows the Dynamic Island at the side. None has words that need translating, so screenshots match in every language apart from the localized date. |
 | `-PeekGlassDemoScreen <path>` | Shows your own screenshot instead. Its pixel size picks the frame, so a screenshot taken on the device gets its own model's frame. Because of the App Sandbox, it must be in Pictures or Movies. |
 | `-PeekGlassDemoPreferences <json>` | Starts from these preferences instead of the defaults, in the stored format, e.g. `'"{\"frame\":\"titanium\"}"'` (the JSON as a quoted string, since launch arguments are read as property lists). A demo never saves preferences, so it can't change the real app's. |
 | `-PeekGlassDemoAppearance light\|dark` | Fixes the appearance, whatever the system uses. |
