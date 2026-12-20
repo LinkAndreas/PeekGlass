@@ -310,13 +310,17 @@ enum L10n {
             String(localized: "settings.appearance.right", defaultValue: "Right", comment: "Camera side choice")
         }
         static var cameraSide: String {
-            String(localized: "settings.appearance.cameraSide", defaultValue: "Camera in landscape", comment: "Picker: which side the camera cutout is on in landscape")
+            String(localized: "settings.appearance.cameraSide", defaultValue: "Dynamic Island in landscape", comment: "Picker: which side the Dynamic Island (or notch) is on in landscape")
         }
         static var cameraSideFooter: String {
-            String(localized: "settings.appearance.cameraSideFooter", defaultValue: "Switch sides if the camera cutout shows on the wrong side.", comment: "Explains the picker above")
+            String(localized: "settings.appearance.cameraSideFooter", defaultValue: "The mirrored picture doesn’t say which way the device is turned. If the Dynamic Island or notch appears on the wrong side, choose the other side.", comment: "Explains the picker above: why PeekGlass can’t tell the side itself")
         }
         static var fullScreen: String {
             String(localized: "settings.appearance.fullScreen", defaultValue: "Full Screen", comment: "Section title")
+        }
+        static func devicePreviewCaption(frame: String, background: String) -> String {
+            String(localized: "settings.device.previewCaption", defaultValue: "Frame: \(frame) · Background: \(background)",
+                   comment: "Under the Device tab's preview. {frame} is a finish, e.g. “Titanium”; {background} the full-screen background, e.g. “Black”")
         }
         static var background: String {
             String(localized: "settings.background", defaultValue: "Background", comment: "Setting: what is drawn around the device")
@@ -398,6 +402,9 @@ enum L10n {
         }
     }
     enum Background {
+        static var transparent: String {
+            String(localized: "background.transparent", defaultValue: "Transparent", comment: "Captures preview caption when there is no background")
+        }
         static var gradient: String {
             String(localized: "background.gradient", defaultValue: "Gradient", comment: "Row of gradient backgrounds")
         }

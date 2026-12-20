@@ -1153,6 +1153,78 @@
         }
       }
     },
+    "background.transparent" : {
+      "comment" : "Captures preview caption when there is no background",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transparent"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transparent"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transparente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transparent"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trasparente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "透明"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "투명"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transparant"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transparente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прозрачный"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "透明"
+          }
+        }
+      }
+    },
     "capture.defaultDeviceName" : {
       "comment" : "Used in capture file names when the device has no name, e.g. “Device 2026-12-06 at 11.22.03”",
       "extractionState" : "manual",
@@ -8858,145 +8930,145 @@
       }
     },
     "settings.appearance.cameraSide" : {
-      "comment" : "Picker: which side the camera cutout is on in landscape",
+      "comment" : "Picker: which side the Dynamic Island (or notch) is on in landscape",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kamera im Querformat"
+            "value" : "Dynamic Island im Querformat"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Camera in landscape"
+            "value" : "Dynamic Island in landscape"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cámara en horizontal"
+            "value" : "Dynamic Island en horizontal"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Caméra en mode paysage"
+            "value" : "Dynamic Island en mode paysage"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fotocamera in orizzontale"
+            "value" : "Dynamic Island in orizzontale"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "横向き時のカメラ位置"
+            "value" : "横向き時のDynamic Islandの位置"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "가로 방향일 때 카메라 위치"
+            "value" : "가로 방향일 때 Dynamic Island 위치"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Camera in liggende stand"
+            "value" : "Dynamic Island in liggende stand"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Câmera na horizontal"
+            "value" : "Dynamic Island na horizontal"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Камера в альбомной ориентации"
+            "value" : "Dynamic Island в альбомной ориентации"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "横排时摄像头位置"
+            "value" : "横排时灵动岛位置"
           }
         }
       }
     },
     "settings.appearance.cameraSideFooter" : {
-      "comment" : "Explains the picker above",
+      "comment" : "Explains the picker above: why PeekGlass can’t tell the side itself",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wechsle die Seite, falls die Kameraaussparung auf der falschen Seite angezeigt wird."
+            "value" : "Das gespiegelte Bild verrät nicht, in welche Richtung das Gerät gedreht ist. Erscheint die Dynamic Island oder die Notch auf der falschen Seite, wähle die andere Seite."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Switch sides if the camera cutout shows on the wrong side."
+            "value" : "The mirrored picture doesn’t say which way the device is turned. If the Dynamic Island or notch appears on the wrong side, choose the other side."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambia de lado si el recorte de la cámara aparece en el lado equivocado."
+            "value" : "La imagen recibida no indica hacia qué lado está girado el dispositivo. Si la Dynamic Island o el notch aparecen en el lado equivocado, elige el otro lado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Changez de côté si l’encoche de la caméra apparaît du mauvais côté."
+            "value" : "L’image reçue n’indique pas dans quel sens l’appareil est tourné. Si la Dynamic Island ou l’encoche apparaît du mauvais côté, choisissez l’autre côté."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambia lato se l’area della fotocamera appare dalla parte sbagliata."
+            "value" : "L’immagine ricevuta non indica in che verso è ruotato il dispositivo. Se la Dynamic Island o il notch appaiono dalla parte sbagliata, scegli l’altro lato."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "カメラの切り欠きが反対側に表示される場合は、左右を切り替えてください。"
+            "value" : "ミラーリングされた映像からは、デバイスをどちら向きに回転させたかがわかりません。Dynamic Islandやノッチが反対側に表示される場合は、もう一方を選択してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "카메라 영역이 반대쪽에 표시되면 방향을 바꾸십시오."
+            "value" : "미러링된 화면에는 기기를 어느 방향으로 돌렸는지에 대한 정보가 없습니다. Dynamic Island 또는 노치가 반대쪽에 표시되면 다른 쪽을 선택하십시오."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wissel van kant als de camera-uitsparing aan de verkeerde kant staat."
+            "value" : "Het gespiegelde beeld vertelt niet welke kant het apparaat op is gedraaid. Staat het Dynamic Island of de inkeping aan de verkeerde kant, kies dan de andere kant."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Troque de lado se o recorte da câmera aparecer no lado errado."
+            "value" : "A imagem recebida não informa para que lado o dispositivo está girado. Se a Dynamic Island ou o entalhe aparecerem no lado errado, escolha o outro lado."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Смените сторону, если вырез камеры отображается не с той стороны."
+            "value" : "По изображению нельзя понять, в какую сторону повернуто устройство. Если Dynamic Island или вырез отображается не с той стороны, выберите другую сторону."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "如果摄像头区域显示在错误的一侧，请切换位置。"
+            "value" : "镜像画面无法显示设备朝哪个方向旋转。如果灵动岛或刘海显示在错误的一侧，请选择另一侧。"
           }
         }
       }
@@ -10293,6 +10365,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开边框以选择外观颜色。"
+          }
+        }
+      }
+    },
+    "settings.device.previewCaption" : {
+      "comment" : "Under the Device tab’s preview. {frame} is a finish, e.g. “Titanium”; {background} the full-screen background, e.g. “Black”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rahmen: %1$@ · Hintergrund: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frame: %1$@ · Background: %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marco: %1$@ · Fondo: %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cadre : %1$@ · Arrière-plan : %2$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cornice: %1$@ · Sfondo: %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フレーム：%1$@ · 背景：%2$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "프레임: %1$@ · 배경: %2$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kader: %1$@ · Achtergrond: %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moldura: %1$@ · Fundo: %2$@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рамка: %1$@ · Фон: %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "边框：%1$@ · 背景：%2$@"
           }
         }
       }

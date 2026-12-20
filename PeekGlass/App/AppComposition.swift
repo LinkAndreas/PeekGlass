@@ -17,9 +17,14 @@ final class AppComposition {
     /// Set in demo mode: a pretend device instead of real ones, for screenshots and recordings.
     private let demo: DemoScreen?
     var isDemo: Bool { demo != nil }
+    /// Where the views keep their own small state (`@AppStorage`): the Settings tab, the last
+    /// finish, whether the welcome page was seen. A demo gets a fresh, separate domain, so it
+    /// starts the same every time and leaves the real app's state alone.
+    let viewDefaults: UserDefaults
 
     init(arguments: UserDefaults = .standard) {
         demo = Self.demoScreen(from: arguments)
+        viewDefaults = demo == nil ? arguments : Self.freshDemoDefaults()
         settings = AppSettings(store: demo == nil
             ? UserDefaultsPreferencesStore()
             : DemoPreferencesStore(json: arguments.string(forKey: "PeekGlassDemoPreferences")))
@@ -91,6 +96,13 @@ final class AppComposition {
     /// `-settings.tab general|appearance|captures|saving` (see AppDelegate), and
     /// `-PeekGlassDemoOnboarding YES` walks through the welcome window, and
     /// `-PeekGlassDemoUnplugged YES` opens it as a returning user, waiting for a device.
+    /// Emptied at every launch; launch arguments such as `-settings.tab` still apply to it.
+    private static func freshDemoDefaults() -> UserDefaults {
+        let name = (Bundle.main.bundleIdentifier ?? "PeekGlass") + ".demo"
+        UserDefaults.standard.removePersistentDomain(forName: name)
+        return UserDefaults(suiteName: name) ?? .standard
+    }
+
     private static func demoScreen(from arguments: UserDefaults) -> DemoScreen? {
         guard let model = arguments.string(forKey: "PeekGlassDemo") else { return nil }
         let screenshot = arguments.string(forKey: "PeekGlassDemoScreen").map {

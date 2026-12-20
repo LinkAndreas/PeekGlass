@@ -6,9 +6,18 @@ import Foundation
 enum SecurityScopedBookmarks {
     private static let lock = NSLock()
     nonisolated(unsafe) private static var accessed: Set<String> = []
+    /// Bookmarks already made or read, by path. Preferences are saved on every change (each step
+    /// of a slider), and making a bookmark asks the sandbox each time; a folder's doesn't change.
+    nonisolated(unsafe) private static var cache: [String: Data] = [:]
 
     static func data(for url: URL?) -> Data? {
-        try? url?.bookmarkData(options: .withSecurityScope, includingResourceValuesForKeys: nil, relativeTo: nil)
+        guard let url else { return nil }
+        let key = url.standardizedFileURL.path
+        if let cached = lock.withLock({ cache[key] }) { return cached }
+        guard let data = try? url.bookmarkData(options: .withSecurityScope, includingResourceValuesForKeys: nil,
+                                               relativeTo: nil) else { return nil }
+        lock.withLock { cache[key] = data }
+        return data
     }
 
     static func resolve(_ data: Data?) -> URL? {
@@ -18,6 +27,8 @@ enum SecurityScopedBookmarks {
                                  relativeTo: nil, bookmarkDataIsStale: &isStale) else { return nil }
         lock.withLock {
             if accessed.insert(url.path).inserted { _ = url.startAccessingSecurityScopedResource() }
+            // A stale bookmark is left out, so the next save makes a fresh one.
+            if !isStale { cache[url.standardizedFileURL.path] = data }
         }
         return url
     }

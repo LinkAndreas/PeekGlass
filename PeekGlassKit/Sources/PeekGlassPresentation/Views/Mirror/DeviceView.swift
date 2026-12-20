@@ -137,6 +137,9 @@ extension DeviceView {
     }
 
     private func setControls(visible: Bool) {
+        // Hidden controls get no hover-out (e.g. after minimizing from them), so forget the
+        // pointer being on them, or they would never fade again.
+        if !visible { onControls = false }
         guard hovering != visible else { return }
         withAnimation(.easeOut(duration: visible ? 0.15 : 0.35)) { hovering = visible }
     }

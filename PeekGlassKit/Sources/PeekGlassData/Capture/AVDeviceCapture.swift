@@ -32,6 +32,11 @@ public final class AVDeviceCapture: DeviceCapturing {
         audioPreview.volume = 1
     }
 
+    /// The session's notifications would otherwise keep their handlers alive after the window closes.
+    isolated deinit {
+        observers.forEach(NotificationCenter.default.removeObserver)
+    }
+
     public func onPictureSizeChange(_ handler: @escaping @MainActor (CGSize) -> Void) {
         frames.onSizeChange = { size in
             Task { @MainActor in handler(size) }

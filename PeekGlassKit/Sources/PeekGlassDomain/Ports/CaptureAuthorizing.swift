@@ -1,5 +1,6 @@
 /// Access to device screens, which macOS treats as cameras, and their sound, which it treats as
 /// a microphone.
+@MainActor
 public protocol CaptureAuthorizing {
     /// Screens: without it, nothing can be mirrored.
     var access: CaptureAccess { get }

@@ -19,9 +19,29 @@ jobs:
   archive-and-deploy:
     name: Archive and deploy (macOS)
     # PeekGlass targets macOS 27, whose SDK ships with Xcode 27.
-    runs-on: [self-hosted, xcode-27]
+    runs-on: [self-hosted, macOS]
 
     steps:
+      - name: Select the newest Xcode
+        run: |
+          # The newest released Xcode on the runner, so a new Xcode needs no change here. Betas are
+          # skipped (their build number ends in a letter): App Store Connect refuses builds from them.
+          DEVELOPER_DIR=$(python3 -c '
+          import glob, plistlib, re
+          xcodes = []
+          for app in glob.glob("/Applications/Xcode*.app"):
+              try:
+                  with open(app + "/Contents/version.plist", "rb") as f:
+                      info = plistlib.load(f)
+              except OSError:
+                  continue
+              if re.search("[a-z]$", info.get("ProductBuildVersion", "")):
+                  continue
+              xcodes.append(([int(p) for p in info["CFBundleShortVersionString"].split(".")], app))
+          print(max(xcodes)[1] + "/Contents/Developer")')
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          DEVELOPER_DIR="$DEVELOPER_DIR" xcodebuild -version
+
       - name: Checkout repository
         uses: actions/checkout@v7
 

@@ -40,7 +40,7 @@ struct HoverControls: View {
 
             HoverButton(symbol: window.isPinned ? "pin.fill" : "pin",
                         label: window.isPinned ? L10n.Controls.stopKeepingOnTop : L10n.Menu.keepOnTop,
-                        help: "\(L10n.Menu.keepOnTop)  ⌥⌘T") {
+                        help: "\(window.isPinned ? L10n.Controls.stopKeepingOnTop : L10n.Menu.keepOnTop)  ⌥⌘T") {
                 window.togglePin()
             }
         }
