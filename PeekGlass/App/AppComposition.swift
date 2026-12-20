@@ -85,8 +85,9 @@ final class AppComposition {
 
     /// Demo mode is switched on with launch arguments, e.g. from the "PeekGlass Demo" scheme:
     /// `-PeekGlassDemo "iPhone 17 Pro"` picks a device from the catalog (`YES` for the default),
-    /// and `-PeekGlassDemoScreen <path>` shows a screenshot of your own instead of the generated
-    /// screen. In the App Sandbox the screenshot must be in Pictures or Movies.
+    /// `-PeekGlassDemoScene lock|home|video` picks the generated screen (see `DemoScene`), and
+    /// `-PeekGlassDemoScreen <path>` shows a screenshot of your own instead. In the App Sandbox
+    /// the screenshot must be in Pictures or Movies.
     /// A demo never touches the real preferences: it starts from the defaults, or from
     /// `-PeekGlassDemoPreferences <json>` in the stored format, and saves nothing. Wrap the JSON
     /// in a quoted plist string (`'"{\"frame\":\"titanium\"}"'`): bare JSON isn't a valid
@@ -108,7 +109,8 @@ final class AppComposition {
         let screenshot = arguments.string(forKey: "PeekGlassDemoScreen").map {
             URL(fileURLWithPath: ($0 as NSString).expandingTildeInPath)
         }
-        return DemoScreen(model: model, screenshot: screenshot)
+        return DemoScreen(model: model, screenshot: screenshot,
+                          scene: DemoScene(argument: arguments.string(forKey: "PeekGlassDemoScene")))
     }
 }
 
