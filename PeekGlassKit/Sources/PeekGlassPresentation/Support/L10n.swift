@@ -398,6 +398,9 @@ enum L10n {
         }
     }
     enum Background {
+        static var transparent: String {
+            String(localized: "background.transparent", defaultValue: "Transparent", comment: "Captures preview caption when there is no background")
+        }
         static var gradient: String {
             String(localized: "background.gradient", defaultValue: "Gradient", comment: "Row of gradient backgrounds")
         }

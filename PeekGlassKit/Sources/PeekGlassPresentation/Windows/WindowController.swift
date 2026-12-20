@@ -26,6 +26,8 @@ final class WindowController {
     @ObservationIgnored private var shown: (layout: DeviceLayout, bezel: Bool)?
     /// The latest size change asked for in full screen, applied on leaving it.
     @ObservationIgnored private var resizeAfterFullScreen: (layout: DeviceLayout, prefs: Preferences)?
+    /// Counts full-screen toggles, so only the latest one's refusal check acts.
+    @ObservationIgnored private var fullScreenToggles = 0
 
     /// The smallest long edge a window can be resized to.
     static let minimumLongEdge: CGFloat = 180
@@ -251,11 +253,16 @@ final class WindowController {
             window.collectionBehavior.insert(.fullScreenPrimary)
         }
         window.toggleFullScreen(nil)
+        fullScreenToggles += 1
+        let toggle = fullScreenToggles
         // AppKit tells only the window's delegate (SwiftUI's) when full screen is refused, so
         // check once the transition would have finished, and put the window back if it failed.
+        // A later toggle supersedes this check: run mid-transition, it would strip the title bar
+        // full screen needs.
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self, weak window] in
             MainActor.assumeIsolated {
-                guard let self, let window, !window.styleMask.contains(.fullScreen) else { return }
+                guard let self, let window, toggle == self.fullScreenToggles,
+                      !window.styleMask.contains(.fullScreen) else { return }
                 self.isFullScreen = false
                 window.backgroundColor = .clear
                 window.styleMask.remove(.titled)
