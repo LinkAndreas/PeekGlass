@@ -10369,6 +10369,78 @@
         }
       }
     },
+    "settings.device.previewCaption" : {
+      "comment" : "Under the Device tab’s preview. {frame} is a finish, e.g. “Titanium”; {background} the full-screen background, e.g. “Black”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rahmen: %1$@ · Hintergrund: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frame: %1$@ · Background: %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marco: %1$@ · Fondo: %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cadre : %1$@ · Arrière-plan : %2$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cornice: %1$@ · Sfondo: %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フレーム：%1$@ · 背景：%2$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "프레임: %1$@ · 배경: %2$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kader: %1$@ · Achtergrond: %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moldura: %1$@ · Fundo: %2$@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рамка: %1$@ · Фон: %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "边框：%1$@ · 背景：%2$@"
+          }
+        }
+      }
+    },
     "settings.device.showFrame" : {
       "comment" : "Toggle",
       "extractionState" : "manual",

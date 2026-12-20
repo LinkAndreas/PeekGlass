@@ -318,6 +318,10 @@ enum L10n {
         static var fullScreen: String {
             String(localized: "settings.appearance.fullScreen", defaultValue: "Full Screen", comment: "Section title")
         }
+        static func devicePreviewCaption(frame: String, background: String) -> String {
+            String(localized: "settings.device.previewCaption", defaultValue: "Frame: \(frame) · Background: \(background)",
+                   comment: "Under the Device tab's preview. {frame} is a finish, e.g. “Titanium”; {background} the full-screen background, e.g. “Black”")
+        }
         static var background: String {
             String(localized: "settings.background", defaultValue: "Background", comment: "Setting: what is drawn around the device")
         }

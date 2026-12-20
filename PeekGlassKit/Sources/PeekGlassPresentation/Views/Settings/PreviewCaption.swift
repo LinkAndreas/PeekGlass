@@ -22,6 +22,7 @@ struct PreviewCaption: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
+                .minimumScaleFactor(0.8)
                 .truncationMode(.middle)
         }
         .frame(width: PreviewColumn<EmptyView>.size.width, height: 20)
