@@ -292,8 +292,8 @@ language, launch with `-AppleLanguages "(de)"`.
 ### Deploying to App Store Connect
 
 The [Deploy to App Store Connect](.github/workflows/deploy.yml) workflow runs on every merge into
-`main` and can also be started manually from the Actions tab. On a self-hosted Mac runner with
-Xcode 27 (labels `self-hosted`, `xcode-27`), it runs the tests, archives the app with the run
+`main` and can also be started manually from the Actions tab. On a self-hosted Mac runner (labels
+`self-hosted`, `macOS`), with the newest Xcode installed there, it runs the tests, archives the app with the run
 number as build number, and uploads the signed `.pkg` to App Store Connect for TestFlight. It
 needs these repository settings:
 

@@ -19,7 +19,7 @@ jobs:
   archive-and-deploy:
     name: Archive and deploy (macOS)
     # PeekGlass targets macOS 27, whose SDK ships with Xcode 27.
-    runs-on: [self-hosted, xcode-27]
+    runs-on: [self-hosted, macOS]
 
     steps:
       - name: Select the newest Xcode
