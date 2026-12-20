@@ -9,13 +9,13 @@ enum MovieWriterError: LocalizedError {
 }
 
 /// HEVC (optionally with alpha) + AAC writer fed in real time from the capture queue.
-/// All calls must come from the same serial queue.
+/// All calls must come from the same serial queue. Frames and sound are appended only when the
+/// writer is ready for them, so a slow encoder drops samples instead of falling behind.
 final class AssetMovieWriter: MovieWriting, @unchecked Sendable {
     let url: URL
     private let writer: AVAssetWriter
-    private let videoInput: AVAssetWriterInput
-    private let adaptor: AVAssetWriterInputPixelBufferAdaptor
-    private let audioInput: AVAssetWriterInput?
+    private let video: AVAssetWriterInput.PixelBufferReceiver
+    private let audio: AVAssetWriterInput.SampleBufferReceiver?
     private var startTime: CMTime?
     private var lastTime = CMTime.zero
     private var lastVideoTime = CMTime.negativeInfinity
@@ -38,18 +38,17 @@ final class AssetMovieWriter: MovieWriting, @unchecked Sendable {
             ]
         }
         let videoInput = AVAssetWriterInput(mediaType: .video, outputSettings: videoSettings)
-        videoInput.expectsMediaDataInRealTime = true
         guard writer.canAdd(videoInput) else { throw MovieWriterError.setup }
-        writer.add(videoInput)
-
-        let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: videoInput, sourcePixelBufferAttributes: [
+        // IOSurface-backed BGRA buffers, which Core Image renders into directly.
+        let attributes = CVPixelBufferCreationAttributes(CVPixelBufferAttributes(rawAttributes: [
             kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
             kCVPixelBufferWidthKey as String: width,
             kCVPixelBufferHeightKey as String: height,
-            kCVPixelBufferIOSurfacePropertiesKey as String: [String: Any]()
-        ])
+            kCVPixelBufferIOSurfacePropertiesKey as String: [String: String]()
+        ]))
+        video = writer.inputPixelBufferReceiver(for: videoInput, pixelBufferAttributes: attributes)
 
-        var audioInput: AVAssetWriterInput?
+        var audioReceiver: AVAssetWriterInput.SampleBufferReceiver?
         if audio {
             let input = AVAssetWriterInput(mediaType: .audio, outputSettings: [
                 AVFormatIDKey: kAudioFormatMPEG4AAC,
@@ -57,25 +56,21 @@ final class AssetMovieWriter: MovieWriting, @unchecked Sendable {
                 AVSampleRateKey: 48_000,
                 AVEncoderBitRateKey: 192_000
             ])
-            input.expectsMediaDataInRealTime = true
-            if writer.canAdd(input) {
-                writer.add(input)
-                audioInput = input
-            }
+            if writer.canAdd(input) { audioReceiver = writer.inputReceiver(for: input) }
         }
 
         self.url = url
         self.writer = writer
-        self.videoInput = videoInput
-        self.adaptor = adaptor
-        self.audioInput = audioInput
+        self.audio = audioReceiver
     }
 
     /// Starts the file on the first frame, then asks `render` to fill a pooled buffer.
     func appendVideo(at time: CMTime, render: (CVPixelBuffer) -> Void) {
         if startTime == nil {
             guard !failedToStart else { return }
-            guard writer.startWriting() else {
+            do {
+                try writer.start()
+            } catch {
                 failedToStart = true
                 return
             }
@@ -83,26 +78,22 @@ final class AssetMovieWriter: MovieWriting, @unchecked Sendable {
             startTime = time
         }
         // Frames must move forward in time; a repeated still frame can arrive out of order.
-        guard time > lastVideoTime else { return }
-        guard writer.status == .writing, videoInput.isReadyForMoreMediaData,
-              let pool = adaptor.pixelBufferPool else { return }
-
-        var buffer: CVPixelBuffer?
-        guard CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer) == kCVReturnSuccess, let buffer else { return }
-        render(buffer)
-        if adaptor.append(buffer, withPresentationTime: time) {
+        guard time > lastVideoTime, writer.status == .writing, let pool = video.pixelBufferPool,
+              let buffer = try? pool.makeMutablePixelBuffer() else { return }
+        buffer.withUnsafeBuffer { render($0) }
+        if (try? video.appendImmediately(CVReadOnlyPixelBuffer(buffer), with: time)) == true {
             lastVideoTime = time
             lastTime = CMTimeMaximum(lastTime, time)
         }
     }
 
     func appendAudio(_ sample: CMSampleBuffer) {
-        guard let startTime, let audioInput, writer.status == .writing,
-              audioInput.isReadyForMoreMediaData else { return }
+        guard let startTime, let audio, writer.status == .writing else { return }
         let time = CMSampleBufferGetPresentationTimeStamp(sample)
+        let duration = CMSampleBufferGetDuration(sample)
         guard time >= startTime else { return }
-        if audioInput.append(sample) {
-            lastTime = CMTimeMaximum(lastTime, time + CMSampleBufferGetDuration(sample))
+        if (try? audio.appendImmediately(CMReadySampleBuffer(unsafeBuffer: sample))) == true {
+            lastTime = CMTimeMaximum(lastTime, time + duration)
         }
     }
 
@@ -116,8 +107,8 @@ final class AssetMovieWriter: MovieWriting, @unchecked Sendable {
             completion(nil)
             return
         }
-        videoInput.markAsFinished()
-        audioInput?.markAsFinished()
+        video.finish()
+        audio?.finish()
         writer.endSession(atSourceTime: lastTime)
         writer.finishWriting { [writer] in
             if writer.status == .completed {

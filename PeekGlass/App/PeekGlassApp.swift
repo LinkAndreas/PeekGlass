@@ -16,6 +16,7 @@ struct PeekGlassApp: App {
             WelcomeWindow()
                 .environment(app.devices)
                 .environment(app.settings)
+                .defaultAppStorage(app.viewDefaults)
         }
         .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentSize)
@@ -28,6 +29,7 @@ struct PeekGlassApp: App {
             MirrorWindow(deviceID: $deviceID, makeSession: app.makeMirrorViewModel)
                 .environment(app.devices)
                 .environment(app.settings)
+                .defaultAppStorage(app.viewDefaults)
         }
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 320, height: 660)
@@ -37,6 +39,7 @@ struct PeekGlassApp: App {
         Settings {
             SettingsView(settings: app.settings, shutter: app.shutter, desktop: app.desktop)
                 .environment(app.devices)
+                .defaultAppStorage(app.viewDefaults)
         }
     }
 }

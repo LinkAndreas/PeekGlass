@@ -63,10 +63,11 @@ struct DeviceSettingsTab: View {
         return hoveredFrame == .custom ? settings.prefs.customFrameColor : hoveredFrame.color
     }
 
-    /// “Titanium · Black”: the frame shown and the full-screen background shown.
+    /// “Frame: Titanium · Background: Black”: the frame shown and the full-screen background
+    /// shown, labelled, since both are often a color (“Black · Black” said neither).
     private var caption: String {
         let frame = hoveredFrame ?? settings.prefs.frame
         let background = hoveredBackground ?? settings.prefs.fullScreenBackground
-        return "\(frame.title) · \(background.title(none: .black))"
+        return L10n.Settings.devicePreviewCaption(frame: frame.title, background: background.title(none: .black))
     }
 }
