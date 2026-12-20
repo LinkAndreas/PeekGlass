@@ -58,9 +58,10 @@ struct CapturesSettingsTab: View {
         return L10n.Settings.includeFrameUses(prefs.frame.title)
     }
 
-    /// “Sunset · 16:9”, or just the background when it is transparent.
+    /// “Sunset · 16:9”, or “Transparent” without a background (the picker's “None” alone
+    /// wouldn't say what the preview shows).
     private func caption(_ style: CaptureStyle) -> String {
-        let background = style.background.title(none: .transparent)
-        return style.isPlain ? background : "\(background) · \(style.aspect.shortTitle)"
+        guard !style.isPlain else { return L10n.Background.transparent }
+        return "\(style.background.title(none: .transparent)) · \(style.aspect.shortTitle)"
     }
 }
