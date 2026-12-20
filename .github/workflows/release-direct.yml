@@ -18,7 +18,7 @@ concurrency:
 jobs:
   notarize-and-release:
     name: Sign, notarize and attach DMG (macOS)
-    runs-on: [self-hosted, xcode-27]
+    runs-on: [self-hosted, macOS]
 
     steps:
       - name: Select the newest Xcode
