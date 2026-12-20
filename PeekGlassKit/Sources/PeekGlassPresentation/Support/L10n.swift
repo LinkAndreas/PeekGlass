@@ -310,10 +310,10 @@ enum L10n {
             String(localized: "settings.appearance.right", defaultValue: "Right", comment: "Camera side choice")
         }
         static var cameraSide: String {
-            String(localized: "settings.appearance.cameraSide", defaultValue: "Camera in landscape", comment: "Picker: which side the camera cutout is on in landscape")
+            String(localized: "settings.appearance.cameraSide", defaultValue: "Dynamic Island in landscape", comment: "Picker: which side the Dynamic Island (or notch) is on in landscape")
         }
         static var cameraSideFooter: String {
-            String(localized: "settings.appearance.cameraSideFooter", defaultValue: "Switch sides if the camera cutout shows on the wrong side.", comment: "Explains the picker above")
+            String(localized: "settings.appearance.cameraSideFooter", defaultValue: "The mirrored picture doesn’t say which way the device is turned. If the Dynamic Island or notch appears on the wrong side, choose the other side.", comment: "Explains the picker above: why PeekGlass can’t tell the side itself")
         }
         static var fullScreen: String {
             String(localized: "settings.appearance.fullScreen", defaultValue: "Full Screen", comment: "Section title")
