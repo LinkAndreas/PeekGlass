@@ -16,6 +16,7 @@ struct PreferencesRecordTests {
                                       captureBackgroundColor: RGBA(red: 0, green: 0.5, blue: 1),
                                       screenshotFolder: URL(fileURLWithPath: "/tmp/Shots", isDirectory: true),
                                       recordingFolder: URL(fileURLWithPath: "/tmp/Movies", isDirectory: true),
+                                      recordingFormat: .mov,
                                       copyScreenshotWhenSaving: false, playScreenshotSound: false)
         let data = try JSONEncoder().encode(PreferencesRecord(preferences))
         #expect(try JSONDecoder().decode(PreferencesRecord.self, from: data).preferences == preferences)
@@ -25,6 +26,27 @@ struct PreferencesRecordTests {
         let data = try JSONEncoder().encode(PreferencesRecord(Preferences(frame: .light)))
         let json = try #require(String(data: data, encoding: .utf8))
         #expect(json.contains(#""frame":"light""#))
+    }
+
+    @Test(arguments: RecordingFormat.allCases)
+    func recordingFormatRoundTrips(_ format: RecordingFormat) throws {
+        let data = try JSONEncoder().encode(PreferencesRecord(Preferences(recordingFormat: format)))
+        #expect(try JSONDecoder().decode(PreferencesRecord.self, from: data).preferences.recordingFormat == format)
+    }
+
+    @Test func recordingsAreMP4UnlessChosenOtherwise() throws {
+        #expect(Preferences().recordingFormat == .mp4)
+        let json = Data(#"{"recordingFormat":"avi"}"#.utf8)
+        #expect(try JSONDecoder().decode(PreferencesRecord.self, from: json).preferences.recordingFormat == .mp4)
+    }
+
+    /// Transparent corners survive only in a format that can hold them.
+    @Test func onlyMOVRecordingsKeepTransparency() {
+        let transparent = Preferences(frame: .dark)
+        #expect(transparent.capturesHaveTransparency)
+        #expect(!transparent.recordingsHaveTransparency)
+        #expect(Preferences(frame: .dark, recordingFormat: .mov).recordingsHaveTransparency)
+        #expect(!Preferences(frame: .dark, recordingFormat: .mp4H264).recordingsHaveTransparency)
     }
 
     @Test func missingAndUnknownValuesFallBackToDefaults() throws {

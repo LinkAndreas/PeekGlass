@@ -11,6 +11,7 @@ public struct Preferences: Equatable, Sendable {
                 includeFrameInCaptures: Bool = true, captureStyle: CaptureStyle = CaptureStyle(),
                 captureBackgroundColor: RGBA = Preferences.defaultBackgroundColor,
                 screenshotFolder: URL? = nil, recordingFolder: URL? = nil,
+                recordingFormat: RecordingFormat = .mp4,
                 copyScreenshotWhenSaving: Bool = true, playScreenshotSound: Bool = true) {
         self.frame = frame
         self.customFrameColor = customFrameColor
@@ -27,6 +28,7 @@ public struct Preferences: Equatable, Sendable {
         self.captureBackgroundColor = captureBackgroundColor
         self.screenshotFolder = screenshotFolder
         self.recordingFolder = recordingFolder
+        self.recordingFormat = recordingFormat
         self.copyScreenshotWhenSaving = copyScreenshotWhenSaving
         self.playScreenshotSound = playScreenshotSound
     }
@@ -69,6 +71,7 @@ public struct Preferences: Equatable, Sendable {
     public var screenshotFolder: URL?
     /// Where recordings are saved; `nil` means the standard place (Movies).
     public var recordingFolder: URL?
+    public var recordingFormat: RecordingFormat
     /// A saved screenshot is put on the clipboard too.
     public var copyScreenshotWhenSaving: Bool
     public var playScreenshotSound: Bool
@@ -86,6 +89,11 @@ public struct Preferences: Equatable, Sendable {
     public var capturesHaveTransparency: Bool {
         let capture = forCapture
         return capture.captureStyle.isPlain && capture.showBezel
+    }
+    /// Recordings keep the transparent areas only in a format that can hold them; otherwise
+    /// those areas are black.
+    public var recordingsHaveTransparency: Bool {
+        capturesHaveTransparency && recordingFormat.keepsTransparency
     }
     public var bezelColor: RGBA { frameColor ?? .black }
     /// The frame's color, or `nil` without a frame.
