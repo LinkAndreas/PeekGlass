@@ -18,6 +18,9 @@ public final class AVDeviceCapture: DeviceCapturing {
     private var deviceID: String?
     private var captureDevice: AVCaptureDevice?
     private var observers: [NSObjectProtocol] = []
+    /// Counts starts and stops on the session queue, so a retry left over from an earlier start
+    /// doesn't open a device after the window stopped or moved on to another.
+    private let generation = SessionGeneration()
 
     public init() {
         let frameQueue = DispatchQueue(label: "PeekGlass.frames", qos: .userInteractive)
@@ -62,25 +65,67 @@ public final class AVDeviceCapture: DeviceCapturing {
 
         let session = session
         let outputs: [AVCaptureOutput] = [videoOutput, audioDataOutput, audioPreview]
+        let queue = sessionQueue
+        let generation = generation
         sessionQueue.async {
-            session.beginConfiguration()
-            session.inputs.forEach(session.removeInput)
-            session.outputs.forEach(session.removeOutput)
-            do {
-                let input = try AVCaptureDeviceInput(device: device)
-                guard session.canAddInput(input) else { throw CaptureError.inputRejected }
-                session.addInput(input)
-                for output in outputs where session.canAddOutput(output) {
-                    session.addOutput(output)
-                }
-                session.commitConfiguration()
-                session.startRunning()
-            } catch {
-                session.commitConfiguration()
-                let message = error.localizedDescription
-                Task { @MainActor in onFailure(message) }
-            }
+            let current = generation.next()
+            Self.configure(session, device: device, outputs: outputs, attemptsLeft: Self.inputAttempts,
+                           queue: queue, isCurrent: { generation.value == current }, onFailure: onFailure)
         }
+    }
+
+    /// A device that is still connecting can refuse to become an input for a moment.
+    private nonisolated static let inputAttempts = 4
+    private nonisolated static let inputRetryDelay: DispatchTimeInterval = .milliseconds(750)
+
+    /// Runs on the session queue. Tries again a few times while the device isn't ready yet.
+    private nonisolated static func configure(_ session: AVCaptureSession, device: AVCaptureDevice,
+                                              outputs: [AVCaptureOutput], attemptsLeft: Int, queue: DispatchQueue,
+                                              isCurrent: @escaping () -> Bool,
+                                              onFailure: @escaping @MainActor (String) -> Void) {
+        guard isCurrent() else { return }
+        let input: AVCaptureDeviceInput
+        do {
+            input = try makeInput(device)
+        } catch {
+            if attemptsLeft > 1 {
+                queue.asyncAfter(deadline: .now() + inputRetryDelay) {
+                    configure(session, device: device, outputs: outputs, attemptsLeft: attemptsLeft - 1,
+                              queue: queue, isCurrent: isCurrent, onFailure: onFailure)
+                }
+            } else {
+                Task { @MainActor in onFailure(CaptureError.inputRejected.localizedDescription) }
+            }
+            return
+        }
+        session.beginConfiguration()
+        session.inputs.forEach(session.removeInput)
+        session.outputs.forEach(session.removeOutput)
+        do {
+            guard session.canAddInput(input) else { throw CaptureError.inputRejected }
+            session.addInput(input)
+            for output in outputs where session.canAddOutput(output) {
+                session.addOutput(output)
+            }
+            session.commitConfiguration()
+            session.startRunning()
+        } catch {
+            session.commitConfiguration()
+            let message = error.localizedDescription
+            Task { @MainActor in onFailure(message) }
+        }
+    }
+
+    /// `AVCaptureDeviceInput(device:)` raises an Objective-C exception, instead of throwing, when
+    /// the device can't be used right now (for instance while it is still connecting); uncaught,
+    /// that ends the app.
+    nonisolated static func makeInput(_ device: AVCaptureDevice) throws -> AVCaptureDeviceInput {
+        var result: Result<AVCaptureDeviceInput, Error>?
+        try catchObjCException {
+            result = Result { try AVCaptureDeviceInput(device: device) }
+        }
+        guard let result else { throw CaptureError.inputRejected }
+        return try result.get()
     }
 
     public func restartInput() {
@@ -89,7 +134,7 @@ public final class AVDeviceCapture: DeviceCapturing {
         let fallback = captureDevice
         sessionQueue.async {
             guard let device = AVCaptureDevice(uniqueID: deviceID) ?? fallback,
-                  let input = try? AVCaptureDeviceInput(device: device) else { return }
+                  let input = try? Self.makeInput(device) else { return }
             session.beginConfiguration()
             session.inputs.forEach(session.removeInput)
             if session.canAddInput(input) { session.addInput(input) }
@@ -100,7 +145,9 @@ public final class AVDeviceCapture: DeviceCapturing {
 
     public func stop() {
         let session = session
+        let generation = generation
         sessionQueue.async {
+            _ = generation.next()
             session.stopRunning()
             session.beginConfiguration()
             session.inputs.forEach(session.removeInput)
@@ -118,6 +165,16 @@ public final class AVDeviceCapture: DeviceCapturing {
                 MainActor.assumeIsolated { handler() }
             })
         }
+    }
+}
+
+/// A counter read and changed only on the session queue.
+private final class SessionGeneration: @unchecked Sendable {
+    private(set) var value = 0
+
+    func next() -> Int {
+        value += 1
+        return value
     }
 }
 
