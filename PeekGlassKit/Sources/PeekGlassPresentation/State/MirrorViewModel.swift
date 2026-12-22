@@ -201,7 +201,7 @@ public final class MirrorViewModel: RecordingStoppable {
     private func startRecording(prefs: Preferences) {
         guard canCapture else { return }
         let folder = saveFolder(chosen: prefs.recordingFolder, fallback: services.destinations.recordings)
-        let url = newCaptureURL(in: folder, fileExtension: "mov")
+        let url = newCaptureURL(in: folder, fileExtension: prefs.recordingFormat.fileExtension)
         do {
             try services.recorder.start(to: url, pictureSize: videoSize, preferences: prefs.forCapture)
             recordingStartedAt = Date()

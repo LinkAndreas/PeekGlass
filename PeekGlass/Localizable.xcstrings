@@ -12169,6 +12169,438 @@
         }
       }
     },
+    "settings.saving.formatMOV" : {
+      "comment" : "Recording format choice: QuickTime movie",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV"
+          }
+        }
+      }
+    },
+    "settings.saving.formatMOVFooter" : {
+      "comment" : "Explains the MOV recording format",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuickTime-Film. Behält transparente Ecken, wenn Aufnahmen keinen Hintergrund haben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuickTime movie. Keeps transparent corners when captures have no background."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Película QuickTime. Conserva las esquinas transparentes cuando las capturas no tienen fondo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Film QuickTime. Conserve les coins transparents lorsque les captures n’ont pas d’arrière-plan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filmato QuickTime. Mantiene gli angoli trasparenti quando le acquisizioni non hanno uno sfondo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuickTimeムービーです。キャプチャに背景がない場合、透明な角を保持します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuickTime 동영상입니다. 캡처에 배경이 없으면 투명한 모서리를 유지합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuickTime-film. Behoudt transparante hoeken als opnamen geen achtergrond hebben."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filme QuickTime. Mantém os cantos transparentes quando as capturas não têm fundo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фильм QuickTime. Сохраняет прозрачные углы, если у снимков нет фона."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuickTime 影片。截取内容无背景时保留透明边角。"
+          }
+        }
+      }
+    },
+    "settings.saving.formatMP4" : {
+      "comment" : "Recording format choice: MP4 with HEVC video",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4"
+          }
+        }
+      }
+    },
+    "settings.saving.formatMP4Footer" : {
+      "comment" : "Explains the MP4 recording format",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kleine Dateien, die auf aktuellen Geräten und den meisten Websites laufen. Transparente Ecken werden schwarz gefüllt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Small files that play on current devices and most websites. Transparent corners are filled with black."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivos pequeños que se reproducen en dispositivos actuales y en la mayoría de los sitios web. Las esquinas transparentes se rellenan de negro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fichiers légers lus par les appareils récents et la plupart des sites web. Les coins transparents sont remplis de noir."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File leggeri che si riproducono sui dispositivi attuali e sulla maggior parte dei siti web. Gli angoli trasparenti vengono riempiti di nero."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最新のデバイスやほとんどのWebサイトで再生できる小さなファイルです。透明な角は黒で塗りつぶされます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최신 기기와 대부분의 웹사이트에서 재생되는 작은 파일입니다. 투명한 모서리는 검은색으로 채워집니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kleine bestanden die afspelen op huidige apparaten en de meeste websites. Transparante hoeken worden zwart gevuld."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arquivos pequenos que reproduzem em dispositivos atuais e na maioria dos sites. Cantos transparentes são preenchidos de preto."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Компактные файлы, которые воспроизводятся на современных устройствах и большинстве сайтов. Прозрачные углы заливаются чёрным."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件较小，可在新款设备和大多数网站上播放。透明的边角将以黑色填充。"
+          }
+        }
+      }
+    },
+    "settings.saving.formatMP4H264" : {
+      "comment" : "Recording format choice: MP4 with H.264 video, the most compatible",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4 (H.264)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4 (H.264)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4 (H.264)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4 (H.264)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4 (H.264)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4 (H.264)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4 (H.264)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4 (H.264)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4 (H.264)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4 (H.264)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MP4 (H.264)"
+          }
+        }
+      }
+    },
+    "settings.saving.formatMP4H264Footer" : {
+      "comment" : "Explains the MP4 (H.264) recording format",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft fast überall, auch auf älteren Computern. Die Dateien sind größer. Transparente Ecken werden schwarz gefüllt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plays almost everywhere, also on older computers. Files are larger. Transparent corners are filled with black."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se reproduce casi en cualquier parte, también en ordenadores antiguos. Los archivos son más grandes. Las esquinas transparentes se rellenan de negro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lu presque partout, y compris sur les ordinateurs anciens. Les fichiers sont plus lourds. Les coins transparents sont remplis de noir."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si riproduce quasi ovunque, anche sui computer meno recenti. I file sono più grandi. Gli angoli trasparenti vengono riempiti di nero."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "古いコンピュータを含め、ほぼどこでも再生できます。ファイルは大きくなります。透明な角は黒で塗りつぶされます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오래된 컴퓨터를 포함해 거의 모든 곳에서 재생됩니다. 파일이 더 큽니다. 투명한 모서리는 검은색으로 채워집니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speelt bijna overal af, ook op oudere computers. Bestanden zijn groter. Transparante hoeken worden zwart gevuld."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduz em quase todo lugar, inclusive em computadores mais antigos. Os arquivos são maiores. Cantos transparentes são preenchidos de preto."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Воспроизводится почти везде, в том числе на старых компьютерах. Файлы больше. Прозрачные углы заливаются чёрным."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "几乎随处可播放，包括较旧的电脑。文件较大。透明的边角将以黑色填充。"
+          }
+        }
+      }
+    },
     "settings.saving.hearShutter" : {
       "comment" : "Button that plays the shutter sound once",
       "extractionState" : "manual",
@@ -12237,6 +12669,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "试听快门声"
+          }
+        }
+      }
+    },
+    "settings.saving.recordingFormat" : {
+      "comment" : "Section title above the recording file format picker",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufnahmeformat"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording Format"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formato de grabación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format d’enregistrement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formato di registrazione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "録画フォーマット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "녹화 포맷"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnameformaat"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formato de Gravação"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Формат записи"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "录制格式"
           }
         }
       }

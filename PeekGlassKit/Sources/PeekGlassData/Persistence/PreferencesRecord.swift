@@ -20,6 +20,7 @@ struct PreferencesRecord: Codable {
     var recordingFolder: String?
     var screenshotFolderBookmark: Data?
     var recordingFolderBookmark: Data?
+    var recordingFormat: String?
     var copyScreenshotWhenSaving: Bool?
     var playScreenshotSound: Bool?
     var captureStyle: CaptureStyleRecord?
@@ -44,6 +45,7 @@ struct PreferencesRecord: Codable {
         recordingFolder = container.lenient(String.self, forKey: .recordingFolder)
         screenshotFolderBookmark = container.lenient(Data.self, forKey: .screenshotFolderBookmark)
         recordingFolderBookmark = container.lenient(Data.self, forKey: .recordingFolderBookmark)
+        recordingFormat = container.lenient(String.self, forKey: .recordingFormat)
         copyScreenshotWhenSaving = container.lenient(Bool.self, forKey: .copyScreenshotWhenSaving)
         playScreenshotSound = container.lenient(Bool.self, forKey: .playScreenshotSound)
         captureStyle = container.lenient(CaptureStyleRecord.self, forKey: .captureStyle)
@@ -66,6 +68,7 @@ struct PreferencesRecord: Codable {
         case recordingFolder
         case screenshotFolderBookmark
         case recordingFolderBookmark
+        case recordingFormat
         case copyScreenshotWhenSaving
         case playScreenshotSound
         case captureStyle
@@ -89,6 +92,7 @@ struct PreferencesRecord: Codable {
         recordingFolder = preferences.recordingFolder?.path
         screenshotFolderBookmark = SecurityScopedBookmarks.data(for: preferences.screenshotFolder)
         recordingFolderBookmark = SecurityScopedBookmarks.data(for: preferences.recordingFolder)
+        recordingFormat = Self.formatKeys[preferences.recordingFormat]
         copyScreenshotWhenSaving = preferences.copyScreenshotWhenSaving
         playScreenshotSound = preferences.playScreenshotSound
         captureStyle = CaptureStyleRecord(preferences.captureStyle)
@@ -113,6 +117,9 @@ struct PreferencesRecord: Codable {
         if let bringToFrontOnConnect { preferences.bringToFrontOnConnect = bringToFrontOnConnect }
         preferences.screenshotFolder = Self.folder(screenshotFolderBookmark, path: screenshotFolder)
         preferences.recordingFolder = Self.folder(recordingFolderBookmark, path: recordingFolder)
+        if let recordingFormat, let format = Self.formatKeys.first(where: { $0.value == recordingFormat })?.key {
+            preferences.recordingFormat = format
+        }
         if let copyScreenshotWhenSaving { preferences.copyScreenshotWhenSaving = copyScreenshotWhenSaving }
         if let playScreenshotSound { preferences.playScreenshotSound = playScreenshotSound }
         if let captureStyle { preferences.captureStyle = captureStyle.style }
@@ -124,6 +131,9 @@ struct PreferencesRecord: Codable {
         .dark: "dark", .light: "light", .titanium: "titanium", .gold: "gold", .blue: "blue",
         .orange: "orange", .sage: "sage", .lavender: "lavender", .custom: "custom", .none: "none"
     ]
+
+    /// Stored names; never change them, or saved choices are lost.
+    private static let formatKeys: [RecordingFormat: String] = [.mp4: "mp4", .mp4H264: "mp4-h264", .mov: "mov"]
 
     private static func components(_ color: RGBA) -> [Double] {
         [color.red, color.green, color.blue]

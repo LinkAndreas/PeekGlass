@@ -12,7 +12,8 @@ public protocol MovieWriting: AnyObject, Sendable {
     func finish(_ completion: @escaping @Sendable (URL?) -> Void)
 }
 
-/// Creates a movie writer for a new recording.
+/// Creates a movie writer for a new recording. `alpha` keeps transparency; only formats that
+/// can hold it get it.
 public protocol MovieWriterMaking {
-    func makeWriter(url: URL, size: CGSize, alpha: Bool, audio: Bool) throws -> MovieWriting
+    func makeWriter(url: URL, size: CGSize, format: RecordingFormat, alpha: Bool, audio: Bool) throws -> MovieWriting
 }
