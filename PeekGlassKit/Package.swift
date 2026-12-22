@@ -18,7 +18,9 @@ let package = Package(
     targets: [
         .target(name: "PeekGlassDomain", swiftSettings: settings),
         .target(name: "PeekGlassShared", dependencies: ["PeekGlassDomain"], swiftSettings: settings),
-        .target(name: "PeekGlassData", dependencies: ["PeekGlassDomain", "PeekGlassShared"], swiftSettings: settings),
+        // Catches Objective-C exceptions that some AVFoundation calls raise instead of throwing.
+        .target(name: "PeekGlassObjC"),
+        .target(name: "PeekGlassData", dependencies: ["PeekGlassDomain", "PeekGlassShared", "PeekGlassObjC"], swiftSettings: settings),
         .target(name: "PeekGlassPresentation", dependencies: ["PeekGlassDomain", "PeekGlassShared"], swiftSettings: settings),
         .testTarget(name: "PeekGlassTests", dependencies: ["PeekGlassDomain", "PeekGlassData"], swiftSettings: settings),
     ]
