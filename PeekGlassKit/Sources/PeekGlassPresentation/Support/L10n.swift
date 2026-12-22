@@ -394,6 +394,27 @@ enum L10n {
         static var recordingsFolder: String {
             String(localized: "settings.saving.recordingsFolder", defaultValue: "Save Recordings To", comment: "Section title above the recording folder")
         }
+        static var recordingFormat: String {
+            String(localized: "settings.saving.recordingFormat", defaultValue: "Recording Format", comment: "Section title above the recording file format picker")
+        }
+        static var formatMP4: String {
+            String(localized: "settings.saving.formatMP4", defaultValue: "MP4", comment: "Recording format choice: MP4 with HEVC video")
+        }
+        static var formatMP4H264: String {
+            String(localized: "settings.saving.formatMP4H264", defaultValue: "MP4 (H.264)", comment: "Recording format choice: MP4 with H.264 video, the most compatible")
+        }
+        static var formatMOV: String {
+            String(localized: "settings.saving.formatMOV", defaultValue: "MOV", comment: "Recording format choice: QuickTime movie")
+        }
+        static var formatMP4Footer: String {
+            String(localized: "settings.saving.formatMP4Footer", defaultValue: "Small files that play on current devices and most websites. Transparent corners are filled with black.", comment: "Explains the MP4 recording format")
+        }
+        static var formatMP4H264Footer: String {
+            String(localized: "settings.saving.formatMP4H264Footer", defaultValue: "Plays almost everywhere, also on older computers. Files are larger. Transparent corners are filled with black.", comment: "Explains the MP4 (H.264) recording format")
+        }
+        static var formatMOVFooter: String {
+            String(localized: "settings.saving.formatMOVFooter", defaultValue: "QuickTime movie. Keeps transparent corners when captures have no background.", comment: "Explains the MOV recording format")
+        }
         static var afterScreenshot: String {
             String(localized: "settings.saving.afterScreenshot", defaultValue: "After Taking a Screenshot", comment: "Section title")
         }

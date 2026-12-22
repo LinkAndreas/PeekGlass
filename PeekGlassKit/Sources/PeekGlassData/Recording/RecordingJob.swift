@@ -21,8 +21,8 @@ final class RecordingJob: @unchecked Sendable {
         let size = CGSize(width: CVPixelBufferGetWidth(buffer), height: CVPixelBufferGetHeight(buffer))
         let layout = DeviceLayout(screenPixels: size, flip: prefs.flipLandscape)
         let screen = CIImage(cvPixelBuffer: buffer)
-        let image = fitted(renderer.render(screen: screen, layout: layout, prefs: prefs,
-                                           canvas: naturalCanvas(for: size, layout: layout)))
+        let image = opaque(fitted(renderer.render(screen: screen, layout: layout, prefs: prefs,
+                                                  canvas: naturalCanvas(for: size, layout: layout))))
         let bounds = CGRect(origin: .zero, size: canvas)
         writer.appendVideo(at: time) { output in
             renderer.context.render(image, to: output, bounds: bounds, colorSpace: FrameRenderer.colorSpace)
@@ -48,9 +48,16 @@ final class RecordingJob: @unchecked Sendable {
         let y = (canvas.height - extent.height * scale) / 2 - extent.minY * scale
         let placed = image.transformed(by: CGAffineTransform(a: scale, b: 0, c: 0, d: scale, tx: x, ty: y))
         // The rest of the movie's frame: clear when it keeps transparency, else black.
-        let base = CIImage(color: CIColor(red: 0, green: 0, blue: 0, alpha: prefs.capturesHaveTransparency ? 0 : 1))
+        let base = CIImage(color: CIColor(red: 0, green: 0, blue: 0, alpha: prefs.recordingsHaveTransparency ? 0 : 1))
             .cropped(to: CGRect(origin: .zero, size: canvas))
         return placed.composited(over: base)
+    }
+
+    /// Transparent corners and padding become black in a format that can't keep them, instead
+    /// of whatever the encoder makes of them.
+    private func opaque(_ image: CIImage) -> CIImage {
+        guard prefs.capturesHaveTransparency, !prefs.recordingsHaveTransparency else { return image }
+        return image.composited(over: CIImage(color: .black).cropped(to: CGRect(origin: .zero, size: canvas)))
     }
 
     func appendAudio(_ sample: CMSampleBuffer) {

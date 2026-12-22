@@ -8,7 +8,8 @@ enum MovieWriterError: LocalizedError {
                                            comment: "Shown when the movie file could not be prepared") }
 }
 
-/// HEVC (optionally with alpha) + AAC writer fed in real time from the capture queue.
+/// HEVC (optionally with alpha) or H.264 with AAC, in MP4 or a QuickTime movie, fed in real
+/// time from the capture queue.
 /// All calls must come from the same serial queue. Frames and sound are appended only when the
 /// writer is ready for them, so a slow encoder drops samples instead of falling behind.
 final class AssetMovieWriter: MovieWriting, @unchecked Sendable {
@@ -21,12 +22,18 @@ final class AssetMovieWriter: MovieWriting, @unchecked Sendable {
     private var lastVideoTime = CMTime.negativeInfinity
     private var failedToStart = false
 
-    init(url: URL, size: CGSize, alpha: Bool, audio: Bool) throws {
-        let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
+    init(url: URL, size: CGSize, format: RecordingFormat, alpha: Bool, audio: Bool) throws {
+        let writer = try AVAssetWriter(outputURL: url, fileType: format == .mov ? .mov : .mp4)
         let width = Int(size.width), height = Int(size.height)
+        // MP4 can't hold transparency.
+        let alpha = alpha && format.keepsTransparency
+        let codec: AVVideoCodecType = switch format {
+        case .mp4H264: .h264
+        case .mp4, .mov: alpha ? .hevcWithAlpha : .hevc
+        }
 
         var videoSettings: [String: Any] = [
-            AVVideoCodecKey: alpha ? AVVideoCodecType.hevcWithAlpha : AVVideoCodecType.hevc,
+            AVVideoCodecKey: codec,
             AVVideoWidthKey: width,
             AVVideoHeightKey: height
         ]
@@ -121,11 +128,11 @@ final class AssetMovieWriter: MovieWriting, @unchecked Sendable {
     }
 }
 
-/// Makes HEVC movie writers.
+/// Makes movie writers.
 public struct AssetMovieWriterFactory: MovieWriterMaking {
     public init() {}
 
-    public func makeWriter(url: URL, size: CGSize, alpha: Bool, audio: Bool) throws -> MovieWriting {
-        try AssetMovieWriter(url: url, size: size, alpha: alpha, audio: audio)
+    public func makeWriter(url: URL, size: CGSize, format: RecordingFormat, alpha: Bool, audio: Bool) throws -> MovieWriting {
+        try AssetMovieWriter(url: url, size: size, format: format, alpha: alpha, audio: audio)
     }
 }
